@@ -1,0 +1,118 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries",
+			"add_dependencies",
+			"pico_generate_pio_header"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_sd_card/CMakeLists.txt",
+			"C:/Users/biark/.pico-sdk/sdk/2.3.1/tools/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 11,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 278,
+				"parent" : 3
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pico_sd_card::@0b1f3129c9fb6ae3f142",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "pico_sd_card_headers::@ecc593e297bdaf4e01ad"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_dma::@0fb4e5fe7d96da9dd1e8"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_pio::@e01f79172179c7736f7b"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "pico_sd_card_headers::@ecc593e297bdaf4e01ad"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_dma::@0fb4e5fe7d96da9dd1e8"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_pio::@e01f79172179c7736f7b"
+		}
+	],
+	"interfaceSources" : 
+	[
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_sd_card/sd_card.c",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"name" : "pico_sd_card",
+	"orderDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "pico_sd_card_sd_card_pio_h::@0b1f3129c9fb6ae3f142"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "pico_extras/src/rp2_common/pico_sd_card",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_sd_card"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"interfaceSourceIndexes" : 
+			[
+				0
+			],
+			"name" : "Source Files",
+			"sourceIndexes" : []
+		}
+	],
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

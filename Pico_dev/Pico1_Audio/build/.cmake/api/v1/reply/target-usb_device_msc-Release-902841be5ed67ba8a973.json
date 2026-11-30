@@ -1,0 +1,80 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_device_msc/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 1,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 8,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "usb_device_msc::@41ba9e1eba00d00a510f",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "usb_device::@95875e95007123fb9eb0"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "usb_device::@95875e95007123fb9eb0"
+		}
+	],
+	"interfaceSources" : 
+	[
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_device_msc/usb_device_msc.c",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"name" : "usb_device_msc",
+	"paths" : 
+	{
+		"build" : "pico_extras/src/rp2_common/usb_device_msc",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_device_msc"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"interfaceSourceIndexes" : 
+			[
+				0
+			],
+			"name" : "Source Files",
+			"sourceIndexes" : []
+		}
+	],
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

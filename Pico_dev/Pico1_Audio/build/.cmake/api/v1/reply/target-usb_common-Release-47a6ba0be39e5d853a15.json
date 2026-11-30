@@ -1,0 +1,41 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_common/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 1,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "usb_common::@c509bc906b7d16ad7165",
+	"name" : "usb_common",
+	"paths" : 
+	{
+		"build" : "pico_extras/src/rp2_common/usb_common",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_common"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

@@ -1,0 +1,61 @@
+{
+	"abstract" : true,
+	"backtrace" : 4,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include",
+			"add_sub_list_files"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/post_init.cmake",
+			"C:/Users/biark/.pico-sdk/sdk/2.3.1/pico_sdk_init.cmake",
+			"C:/Users/biark/.pico-sdk/sdk/2.3.1/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 54,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 62,
+				"parent" : 1
+			},
+			{
+				"file" : 0,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 1,
+				"parent" : 3
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pico_extras_included::@61333d890cfc0aafb00f",
+	"name" : "pico_extras_included",
+	"paths" : 
+	{
+		"build" : "pico-sdk",
+		"source" : "C:/Users/biark/.pico-sdk/sdk/2.3.1"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

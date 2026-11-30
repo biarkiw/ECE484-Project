@@ -1,0 +1,59 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_util_buffer/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 1,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pico_util_buffer::@8616615a2b9e6b251335",
+	"interfaceSources" : 
+	[
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_util_buffer/buffer.c",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"name" : "pico_util_buffer",
+	"paths" : 
+	{
+		"build" : "pico_extras/src/common/pico_util_buffer",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_util_buffer"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"interfaceSourceIndexes" : 
+			[
+				0
+			],
+			"name" : "Source Files",
+			"sourceIndexes" : []
+		}
+	],
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

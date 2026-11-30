@@ -1,0 +1,117 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_device/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 1,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 9,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "usb_device::@95875e95007123fb9eb0",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "usb_common::@c509bc906b7d16ad7165"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_irq::@381ff19abb5cef8d2924"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_dma::@0fb4e5fe7d96da9dd1e8"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_pio::@e01f79172179c7736f7b"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "pico_fix_rp2040_usb_device_enumeration::@d991e5c4e714770d926b"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "usb_common::@c509bc906b7d16ad7165"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_irq::@381ff19abb5cef8d2924"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_dma::@0fb4e5fe7d96da9dd1e8"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_pio::@e01f79172179c7736f7b"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "pico_fix_rp2040_usb_device_enumeration::@d991e5c4e714770d926b"
+		}
+	],
+	"interfaceSources" : 
+	[
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_device/usb_device.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_device/usb_stream_helper.c",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"name" : "usb_device",
+	"paths" : 
+	{
+		"build" : "pico_extras/src/rp2_common/usb_device",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/usb_device"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"interfaceSourceIndexes" : 
+			[
+				0,
+				1
+			],
+			"name" : "Source Files",
+			"sourceIndexes" : []
+		}
+	],
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

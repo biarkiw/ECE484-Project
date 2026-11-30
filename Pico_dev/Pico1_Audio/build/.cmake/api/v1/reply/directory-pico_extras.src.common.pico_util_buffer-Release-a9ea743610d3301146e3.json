@@ -1,0 +1,19 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "pico_extras/src/common/pico_util_buffer",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_util_buffer"
+	}
+}

@@ -1,0 +1,41 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "_pico_extras_inclusion_marker::@c72fe6f108b6a1d3e98c",
+	"name" : "_pico_extras_inclusion_marker",
+	"paths" : 
+	{
+		"build" : "pico_extras",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

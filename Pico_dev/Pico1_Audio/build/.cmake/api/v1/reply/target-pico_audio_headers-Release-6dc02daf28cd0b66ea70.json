@@ -1,0 +1,62 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_audio/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pico_audio_headers::@a099f4e1b8ed1c6db4b0",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "pico_util_buffer::@8616615a2b9e6b251335"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "pico_util_buffer::@8616615a2b9e6b251335"
+		}
+	],
+	"name" : "pico_audio_headers",
+	"paths" : 
+	{
+		"build" : "pico_extras/src/common/pico_audio",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_audio"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

@@ -1,0 +1,118 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries",
+			"add_dependencies",
+			"pico_generate_pio_header"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_scanvideo/CMakeLists.txt",
+			"C:/Users/biark/.pico-sdk/sdk/2.3.1/tools/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 13,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 6,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 278,
+				"parent" : 3
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pico_scanvideo::@e43d9710235466bb041c",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "pico_base_headers::@33789676aab31f619839"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "pico_util_buffer::@8616615a2b9e6b251335"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_sync::@786cdbe0562c81b78078"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "pico_base_headers::@33789676aab31f619839"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "pico_util_buffer::@8616615a2b9e6b251335"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_sync::@786cdbe0562c81b78078"
+		}
+	],
+	"interfaceSources" : 
+	[
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_scanvideo/vga_modes.c",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"name" : "pico_scanvideo",
+	"orderDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "pico_scanvideo_scanvideo_pio_h::@e43d9710235466bb041c"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "pico_extras/src/common/pico_scanvideo",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_scanvideo"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"interfaceSourceIndexes" : 
+			[
+				0
+			],
+			"name" : "Source Files",
+			"sourceIndexes" : []
+		}
+	],
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

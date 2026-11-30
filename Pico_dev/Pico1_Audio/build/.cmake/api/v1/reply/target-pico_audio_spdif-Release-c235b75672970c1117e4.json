@@ -1,0 +1,131 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries",
+			"add_dependencies",
+			"pico_generate_pio_header"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_spdif/CMakeLists.txt",
+			"C:/Users/biark/.pico-sdk/sdk/2.3.1/tools/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 12,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 278,
+				"parent" : 3
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pico_audio_spdif::@e375f3a3d97eece01a66",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "hardware_dma::@0fb4e5fe7d96da9dd1e8"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_pio::@e01f79172179c7736f7b"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_irq::@381ff19abb5cef8d2924"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "pico_audio::@a099f4e1b8ed1c6db4b0"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "hardware_dma::@0fb4e5fe7d96da9dd1e8"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_pio::@e01f79172179c7736f7b"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "hardware_irq::@381ff19abb5cef8d2924"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "pico_audio::@a099f4e1b8ed1c6db4b0"
+		}
+	],
+	"interfaceSources" : 
+	[
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_spdif/audio_spdif.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_spdif/sample_encoding.cpp",
+			"sourceGroupIndex" : 0
+		}
+	],
+	"name" : "pico_audio_spdif",
+	"orderDependencies" : 
+	[
+		{
+			"backtrace" : 4,
+			"id" : "pico_audio_spdif_audio_spdif_pio_h::@e375f3a3d97eece01a66"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "pico_extras/src/rp2_common/pico_audio_spdif",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_spdif"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"interfaceSourceIndexes" : 
+			[
+				0,
+				1
+			],
+			"name" : "Source Files",
+			"sourceIndexes" : []
+		}
+	],
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

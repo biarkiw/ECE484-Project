@@ -1,0 +1,100 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_audio/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 8,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 19,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pico_audio::@a099f4e1b8ed1c6db4b0",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "pico_audio_headers::@a099f4e1b8ed1c6db4b0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "pico_sync::@04b15b98fcb37c7b0422"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "pico_audio_headers::@a099f4e1b8ed1c6db4b0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "pico_sync::@04b15b98fcb37c7b0422"
+		}
+	],
+	"interfaceSources" : 
+	[
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_audio/audio.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_audio/audio_utils.S",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"name" : "pico_audio",
+	"paths" : 
+	{
+		"build" : "pico_extras/src/common/pico_audio",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_audio"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"interfaceSourceIndexes" : 
+			[
+				0
+			],
+			"name" : "Source Files",
+			"sourceIndexes" : []
+		},
+		{
+			"interfaceSourceIndexes" : 
+			[
+				1
+			],
+			"name" : "",
+			"sourceIndexes" : []
+		}
+	],
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}

@@ -1,0 +1,19 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "pico_extras/src/rp2_common/pico_audio_i2s",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_i2s"
+	}
+}

@@ -1,0 +1,41 @@
+{
+	"abstract" : true,
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library"
+		],
+		"files" : 
+		[
+			"C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_sd_card/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"id" : "pico_sd_card_headers::@ecc593e297bdaf4e01ad",
+	"name" : "pico_sd_card_headers",
+	"paths" : 
+	{
+		"build" : "pico_extras/src/common/pico_sd_card",
+		"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_sd_card"
+	},
+	"sources" : [],
+	"type" : "INTERFACE_LIBRARY"
+}
