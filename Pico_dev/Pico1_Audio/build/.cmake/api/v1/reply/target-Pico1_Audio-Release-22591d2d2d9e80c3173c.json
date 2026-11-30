@@ -19,12 +19,13 @@
 			"add_dependencies",
 			"pico_generate_pio_header",
 			"add_custom_command",
-			"pico_add_dis_output",
 			"pico_add_uf2_output",
+			"pico_add_dis_output",
 			"target_compile_definitions",
 			"pico_set_program_name",
 			"pico_set_program_version",
-			"target_include_directories"
+			"target_include_directories",
+			"target_sources"
 		],
 		"files" : 
 		[
@@ -33,7 +34,6 @@
 			"C:/Users/biark/.pico-sdk/sdk/2.3.1/src/cmake/on_device.cmake",
 			"C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2040/boot_stage2/CMakeLists.txt",
 			"C:/Users/biark/.pico-sdk/sdk/2.3.1/tools/CMakeLists.txt",
-			"C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_i2s/CMakeLists.txt",
 			"C:/Users/biark/.pico-sdk/sdk/2.3.1/src/common/pico_binary_info/CMakeLists.txt"
 		],
 		"nodes" : 
@@ -50,7 +50,7 @@
 			{
 				"command" : 3,
 				"file" : 0,
-				"line" : 77,
+				"line" : 81,
 				"parent" : 0
 			},
 			{
@@ -68,7 +68,7 @@
 			{
 				"command" : 4,
 				"file" : 0,
-				"line" : 54,
+				"line" : 56,
 				"parent" : 0
 			},
 			{
@@ -89,7 +89,7 @@
 			{
 				"command" : 7,
 				"file" : 0,
-				"line" : 47,
+				"line" : 48,
 				"parent" : 0
 			},
 			{
@@ -99,40 +99,25 @@
 				"parent" : 9
 			},
 			{
-				"file" : 5
-			},
-			{
 				"command" : 7,
-				"file" : 5,
-				"line" : 4,
-				"parent" : 11
+				"file" : 0,
+				"line" : 49,
+				"parent" : 0
 			},
 			{
 				"command" : 6,
 				"file" : 4,
 				"line" : 278,
-				"parent" : 12
+				"parent" : 11
 			},
 			{
 				"command" : 4,
 				"file" : 0,
-				"line" : 66,
+				"line" : 70,
 				"parent" : 0
 			},
 			{
 				"command" : 9,
-				"file" : 2,
-				"line" : 76,
-				"parent" : 2
-			},
-			{
-				"command" : 8,
-				"file" : 2,
-				"line" : 60,
-				"parent" : 15
-			},
-			{
-				"command" : 10,
 				"file" : 2,
 				"line" : 111,
 				"parent" : 2
@@ -141,37 +126,49 @@
 				"command" : 8,
 				"file" : 4,
 				"line" : 645,
-				"parent" : 17
+				"parent" : 14
+			},
+			{
+				"command" : 10,
+				"file" : 2,
+				"line" : 76,
+				"parent" : 2
+			},
+			{
+				"command" : 8,
+				"file" : 2,
+				"line" : 60,
+				"parent" : 16
 			},
 			{
 				"command" : 11,
 				"file" : 0,
-				"line" : 73,
+				"line" : 77,
 				"parent" : 0
 			},
 			{
 				"command" : 12,
-				"file" : 0,
-				"line" : 43,
-				"parent" : 0
-			},
-			{
-				"command" : 11,
-				"file" : 6,
-				"line" : 18,
-				"parent" : 20
-			},
-			{
-				"command" : 13,
 				"file" : 0,
 				"line" : 44,
 				"parent" : 0
 			},
 			{
 				"command" : 11,
-				"file" : 6,
+				"file" : 5,
+				"line" : 18,
+				"parent" : 19
+			},
+			{
+				"command" : 13,
+				"file" : 0,
+				"line" : 45,
+				"parent" : 0
+			},
+			{
+				"command" : 11,
+				"file" : 5,
 				"line" : 48,
-				"parent" : 22
+				"parent" : 21
 			},
 			{
 				"command" : 11,
@@ -188,7 +185,13 @@
 			{
 				"command" : 14,
 				"file" : 0,
-				"line" : 61,
+				"line" : 64,
+				"parent" : 0
+			},
+			{
+				"command" : 15,
+				"file" : 0,
+				"line" : 42,
 				"parent" : 0
 			}
 		]
@@ -206,22 +209,26 @@
 		},
 		{
 			"backtrace" : 5,
-			"id" : "pico_audio_i2s::@54354557063177904464"
+			"id" : "pico_audio::@a099f4e1b8ed1c6db4b0"
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 5,
+			"id" : "hardware_irq::@381ff19abb5cef8d2924"
+		},
+		{
+			"backtrace" : 13,
 			"id" : "hardware_adc::@7313017c71190d9e4bbf"
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 13,
 			"id" : "hardware_clocks::@252b8e5380721ae85cc3"
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 13,
 			"id" : "hardware_dma::@0fb4e5fe7d96da9dd1e8"
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 13,
 			"id" : "hardware_pio::@e01f79172179c7736f7b"
 		}
 	],
@@ -453,7 +460,7 @@
 					"define" : "PICO_32BIT=1"
 				},
 				{
-					"backtrace" : 19,
+					"backtrace" : 18,
 					"define" : "PICO_AUDIO_I2S_MONO_INPUT=1"
 				},
 				{
@@ -497,11 +504,11 @@
 					"define" : "PICO_PLATFORM_STRING=\"rp2040\""
 				},
 				{
-					"backtrace" : 21,
+					"backtrace" : 20,
 					"define" : "PICO_PROGRAM_NAME=\"Pico1_Audio\""
 				},
 				{
-					"backtrace" : 23,
+					"backtrace" : 22,
 					"define" : "PICO_PROGRAM_VERSION_STRING=\"0.1\""
 				},
 				{
@@ -513,7 +520,7 @@
 					"define" : "PICO_RP2040_USB_DEVICE_UFRAME_FIX=1"
 				},
 				{
-					"backtrace" : 24,
+					"backtrace" : 23,
 					"define" : "PICO_TARGET_NAME=\"Pico1_Audio\""
 				},
 				{
@@ -536,11 +543,15 @@
 			"includes" : 
 			[
 				{
-					"backtrace" : 25,
+					"backtrace" : 24,
 					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build"
 				},
 				{
-					"backtrace" : 26,
+					"backtrace" : 25,
+					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/custom_i2s/include"
+				},
+				{
+					"backtrace" : 25,
 					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio"
 				},
 				{
@@ -550,14 +561,6 @@
 				{
 					"backtrace" : 5,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/lib/tinyusb/src"
-				},
-				{
-					"backtrace" : 5,
-					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico_extras/src/rp2_common/pico_audio_i2s"
-				},
-				{
-					"backtrace" : 5,
-					"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_i2s/include"
 				},
 				{
 					"backtrace" : 5,
@@ -873,19 +876,19 @@
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_thread_local/include"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 13,
+					"isSystem" : true,
+					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_adc/include"
+				},
+				{
+					"backtrace" : 13,
 					"isSystem" : true,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_dma/include"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 13,
 					"isSystem" : true,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_pio/include"
-				},
-				{
-					"backtrace" : 14,
-					"isSystem" : true,
-					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_adc/include"
 				}
 			],
 			"language" : "CXX",
@@ -900,8 +903,8 @@
 			"sourceIndexes" : 
 			[
 				0,
-				54,
-				90
+				55,
+				88
 			]
 		},
 		{
@@ -1114,7 +1117,7 @@
 					"define" : "PICO_32BIT=1"
 				},
 				{
-					"backtrace" : 19,
+					"backtrace" : 18,
 					"define" : "PICO_AUDIO_I2S_MONO_INPUT=1"
 				},
 				{
@@ -1158,11 +1161,11 @@
 					"define" : "PICO_PLATFORM_STRING=\"rp2040\""
 				},
 				{
-					"backtrace" : 21,
+					"backtrace" : 20,
 					"define" : "PICO_PROGRAM_NAME=\"Pico1_Audio\""
 				},
 				{
-					"backtrace" : 23,
+					"backtrace" : 22,
 					"define" : "PICO_PROGRAM_VERSION_STRING=\"0.1\""
 				},
 				{
@@ -1174,7 +1177,7 @@
 					"define" : "PICO_RP2040_USB_DEVICE_UFRAME_FIX=1"
 				},
 				{
-					"backtrace" : 24,
+					"backtrace" : 23,
 					"define" : "PICO_TARGET_NAME=\"Pico1_Audio\""
 				},
 				{
@@ -1197,11 +1200,15 @@
 			"includes" : 
 			[
 				{
-					"backtrace" : 25,
+					"backtrace" : 24,
 					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build"
 				},
 				{
-					"backtrace" : 26,
+					"backtrace" : 25,
+					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/custom_i2s/include"
+				},
+				{
+					"backtrace" : 25,
 					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio"
 				},
 				{
@@ -1211,14 +1218,6 @@
 				{
 					"backtrace" : 5,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/lib/tinyusb/src"
-				},
-				{
-					"backtrace" : 5,
-					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico_extras/src/rp2_common/pico_audio_i2s"
-				},
-				{
-					"backtrace" : 5,
-					"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_i2s/include"
 				},
 				{
 					"backtrace" : 5,
@@ -1534,19 +1533,19 @@
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_thread_local/include"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 13,
+					"isSystem" : true,
+					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_adc/include"
+				},
+				{
+					"backtrace" : 13,
 					"isSystem" : true,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_dma/include"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 13,
 					"isSystem" : true,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_pio/include"
-				},
-				{
-					"backtrace" : 14,
-					"isSystem" : true,
-					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_adc/include"
 				}
 			],
 			"language" : "C",
@@ -1565,11 +1564,11 @@
 				3,
 				4,
 				5,
-				7,
+				6,
 				8,
 				9,
 				10,
-				12,
+				11,
 				13,
 				14,
 				15,
@@ -1591,20 +1590,20 @@
 				31,
 				32,
 				33,
-				35,
+				34,
 				36,
 				37,
 				38,
 				39,
-				43,
+				40,
 				44,
-				48,
+				45,
 				49,
-				51,
-				53,
-				55,
+				50,
+				52,
+				54,
 				56,
-				58,
+				57,
 				59,
 				60,
 				61,
@@ -1634,8 +1633,8 @@
 				85,
 				86,
 				87,
-				88,
-				89,
+				90,
+				91,
 				92,
 				93
 			]
@@ -1850,7 +1849,7 @@
 					"define" : "PICO_32BIT=1"
 				},
 				{
-					"backtrace" : 19,
+					"backtrace" : 18,
 					"define" : "PICO_AUDIO_I2S_MONO_INPUT=1"
 				},
 				{
@@ -1894,11 +1893,11 @@
 					"define" : "PICO_PLATFORM_STRING=\"rp2040\""
 				},
 				{
-					"backtrace" : 21,
+					"backtrace" : 20,
 					"define" : "PICO_PROGRAM_NAME=\"Pico1_Audio\""
 				},
 				{
-					"backtrace" : 23,
+					"backtrace" : 22,
 					"define" : "PICO_PROGRAM_VERSION_STRING=\"0.1\""
 				},
 				{
@@ -1910,7 +1909,7 @@
 					"define" : "PICO_RP2040_USB_DEVICE_UFRAME_FIX=1"
 				},
 				{
-					"backtrace" : 24,
+					"backtrace" : 23,
 					"define" : "PICO_TARGET_NAME=\"Pico1_Audio\""
 				},
 				{
@@ -1933,11 +1932,15 @@
 			"includes" : 
 			[
 				{
-					"backtrace" : 25,
+					"backtrace" : 24,
 					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build"
 				},
 				{
-					"backtrace" : 26,
+					"backtrace" : 25,
+					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/custom_i2s/include"
+				},
+				{
+					"backtrace" : 25,
 					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio"
 				},
 				{
@@ -1947,14 +1950,6 @@
 				{
 					"backtrace" : 5,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/lib/tinyusb/src"
-				},
-				{
-					"backtrace" : 5,
-					"path" : "C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico_extras/src/rp2_common/pico_audio_i2s"
-				},
-				{
-					"backtrace" : 5,
-					"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_i2s/include"
 				},
 				{
 					"backtrace" : 5,
@@ -2270,37 +2265,37 @@
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_thread_local/include"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 13,
+					"isSystem" : true,
+					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_adc/include"
+				},
+				{
+					"backtrace" : 13,
 					"isSystem" : true,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_dma/include"
 				},
 				{
-					"backtrace" : 5,
+					"backtrace" : 13,
 					"isSystem" : true,
 					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_pio/include"
-				},
-				{
-					"backtrace" : 14,
-					"isSystem" : true,
-					"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_adc/include"
 				}
 			],
 			"language" : "ASM",
 			"sourceIndexes" : 
 			[
-				6,
-				11,
-				34,
-				40,
+				7,
+				12,
+				35,
 				41,
 				42,
-				45,
+				43,
 				46,
 				47,
-				50,
-				52,
-				57,
-				91
+				48,
+				51,
+				53,
+				58,
+				89
 			]
 		}
 	],
@@ -2311,12 +2306,12 @@
 			"id" : "Pico1_Audio_blink_pio_h::@6890427a1f51a3e7e1df"
 		},
 		{
-			"backtrace" : 5,
-			"id" : "bs2_default_library::@efaae0dfea37ab6992ce"
+			"backtrace" : 12,
+			"id" : "Pico1_Audio_audio_i2s_pio_h::@6890427a1f51a3e7e1df"
 		},
 		{
-			"backtrace" : 13,
-			"id" : "pico_audio_i2s_audio_i2s_pio_h::@54354557063177904464"
+			"backtrace" : 5,
+			"id" : "bs2_default_library::@efaae0dfea37ab6992ce"
 		}
 	],
 	"id" : "Pico1_Audio::@6890427a1f51a3e7e1df",
@@ -3188,22 +3183,26 @@
 		},
 		{
 			"backtrace" : 5,
-			"id" : "pico_audio_i2s::@54354557063177904464"
+			"id" : "pico_audio::@a099f4e1b8ed1c6db4b0"
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 5,
+			"id" : "hardware_irq::@381ff19abb5cef8d2924"
+		},
+		{
+			"backtrace" : 13,
 			"id" : "hardware_adc::@7313017c71190d9e4bbf"
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 13,
 			"id" : "hardware_clocks::@252b8e5380721ae85cc3"
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 13,
 			"id" : "hardware_dma::@0fb4e5fe7d96da9dd1e8"
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 13,
 			"id" : "hardware_pio::@e01f79172179c7736f7b"
 		}
 	],
@@ -3212,7 +3211,11 @@
 	"orderDependencies" : 
 	[
 		{
-			"backtrace" : 16,
+			"backtrace" : 15,
+			"id" : "picotool::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 17,
 			"id" : "Pico1_Audio::@6890427a1f51a3e7e1df"
 		},
 		{
@@ -3220,8 +3223,8 @@
 			"id" : "Pico1_Audio_blink_pio_h::@6890427a1f51a3e7e1df"
 		},
 		{
-			"backtrace" : 18,
-			"id" : "picotool::@6890427a1f51a3e7e1df"
+			"backtrace" : 12,
+			"id" : "Pico1_Audio_audio_i2s_pio_h::@6890427a1f51a3e7e1df"
 		}
 	],
 	"paths" : 
@@ -3241,11 +3244,11 @@
 				3,
 				4,
 				5,
-				7,
+				6,
 				8,
 				9,
 				10,
-				12,
+				11,
 				13,
 				14,
 				15,
@@ -3267,21 +3270,21 @@
 				31,
 				32,
 				33,
-				35,
+				34,
 				36,
 				37,
 				38,
 				39,
-				43,
+				40,
 				44,
-				48,
+				45,
 				49,
-				51,
-				53,
+				50,
+				52,
 				54,
 				55,
 				56,
-				58,
+				57,
 				59,
 				60,
 				61,
@@ -3312,8 +3315,8 @@
 				86,
 				87,
 				88,
-				89,
 				90,
+				91,
 				92,
 				93
 			]
@@ -3322,19 +3325,19 @@
 			"name" : "",
 			"sourceIndexes" : 
 			[
-				6,
-				11,
-				34,
-				40,
+				7,
+				12,
+				35,
 				41,
 				42,
-				45,
+				43,
 				46,
 				47,
-				50,
-				52,
-				57,
-				91
+				48,
+				51,
+				53,
+				58,
+				89
 			]
 		}
 	],
@@ -3344,6 +3347,12 @@
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
 			"path" : "Pico1_Audio.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 26,
+			"compileGroupIndex" : 1,
+			"path" : "custom_i2s/audio_i2s.c",
 			"sourceGroupIndex" : 0
 		},
 		{
@@ -3864,24 +3873,6 @@
 		},
 		{
 			"backtrace" : 5,
-			"compileGroupIndex" : 1,
-			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_i2s/audio_i2s.c",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 5,
-			"compileGroupIndex" : 1,
-			"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_dma/dma.c",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 5,
-			"compileGroupIndex" : 1,
-			"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_pio/pio.c",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 5,
 			"compileGroupIndex" : 0,
 			"path" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_audio/audio.cpp",
 			"sourceGroupIndex" : 0
@@ -3899,9 +3890,21 @@
 			"sourceGroupIndex" : 0
 		},
 		{
-			"backtrace" : 14,
+			"backtrace" : 13,
 			"compileGroupIndex" : 1,
 			"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_adc/adc.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 13,
+			"compileGroupIndex" : 1,
+			"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_dma/dma.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 13,
+			"compileGroupIndex" : 1,
+			"path" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/hardware_pio/pio.c",
 			"sourceGroupIndex" : 0
 		}
 	],

@@ -21,7 +21,7 @@
 			{
 				"command" : 1,
 				"file" : 1,
-				"line" : 47,
+				"line" : 49,
 				"parent" : 0
 			},
 			{
@@ -43,8 +43,8 @@
 		"major" : 2,
 		"minor" : 10
 	},
-	"id" : "Pico1_Audio_blink_pio_h::@6890427a1f51a3e7e1df",
-	"name" : "Pico1_Audio_blink_pio_h",
+	"id" : "Pico1_Audio_audio_i2s_pio_h::@6890427a1f51a3e7e1df",
+	"name" : "Pico1_Audio_audio_i2s_pio_h",
 	"orderDependencies" : 
 	[
 		{
@@ -80,19 +80,19 @@
 		{
 			"backtrace" : 2,
 			"isGenerated" : true,
-			"path" : "build/CMakeFiles/Pico1_Audio_blink_pio_h",
+			"path" : "build/CMakeFiles/Pico1_Audio_audio_i2s_pio_h",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 0,
 			"isGenerated" : true,
-			"path" : "build/CMakeFiles/Pico1_Audio_blink_pio_h.rule",
+			"path" : "build/CMakeFiles/Pico1_Audio_audio_i2s_pio_h.rule",
 			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 0,
 			"isGenerated" : true,
-			"path" : "build/blink.pio.h.rule",
+			"path" : "build/audio_i2s.pio.h.rule",
 			"sourceGroupIndex" : 1
 		}
 	],

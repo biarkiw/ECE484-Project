@@ -347,7 +347,7 @@ Pico1_Audio_IS_TOP_LEVEL:STATIC=ON
 Pico1_Audio_SOURCE_DIR:STATIC=C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio
 
 //No help, variable specified on the command line.
-Python3_EXECUTABLE:UNINITIALIZED=c:/Users/biark/AppData/Roaming/uv/python/cpython-3.15.2-windows-x86_64-none/python.exe
+Python3_EXECUTABLE:UNINITIALIZED=c:/Users/biark/AppData/Local/Python/pythoncore-3.15-64/python.exe
 
 //Value Computed by CMake
 pico_extras_BINARY_DIR:STATIC=C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico_extras
@@ -544,7 +544,7 @@ DOXYGEN_DOT_EXECUTABLE-ADVANCED:INTERNAL=1
 DOXYGEN_EXECUTABLE-ADVANCED:INTERNAL=1
 FAMILY_MCUS:INTERNAL=RP2040
 //Details about finding Python3
-FIND_PACKAGE_MESSAGE_DETAILS_Python3:INTERNAL=[c:/Users/biark/AppData/Roaming/uv/python/cpython-3.15.2-windows-x86_64-none/python.exe][found components: Interpreter ][v3.15.2()]
+FIND_PACKAGE_MESSAGE_DETAILS_Python3:INTERNAL=[c:/Users/biark/AppData/Local/Python/pythoncore-3.15-64/python.exe][found components: Interpreter ][v3.15.2()]
 PICO_32BIT:INTERNAL=1
 PICO_ARM:INTERNAL=1
 PICO_BOOT_STAGE2_DIR:INTERNAL=C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2040/boot_stage2
@@ -578,10 +578,10 @@ PICO_TOOLS_DIR:INTERNAL=C:/Users/biark/.pico-sdk/sdk/2.3.1/tools
 _Python3_Compiler_REASON_FAILURE:INTERNAL=
 //Development reason failure
 _Python3_Development_REASON_FAILURE:INTERNAL=
-_Python3_EXECUTABLE:INTERNAL=c:/Users/biark/AppData/Roaming/uv/python/cpython-3.15.2-windows-x86_64-none/python.exe
+_Python3_EXECUTABLE:INTERNAL=c:/Users/biark/AppData/Local/Python/pythoncore-3.15-64/python.exe
 //Python3 Properties
-_Python3_INTERPRETER_PROPERTIES:INTERNAL=Python;3;15;2;32;64;;;abi3;c:\Users\biark\AppData\Roaming\uv\python\cpython-3.15.2-windows-x86_64-none\Lib;c:\Users\biark\AppData\Roaming\uv\python\cpython-3.15.2-windows-x86_64-none\Lib;c:\Users\biark\AppData\Roaming\uv\python\cpython-3.15.2-windows-x86_64-none\Lib\site-packages;c:\Users\biark\AppData\Roaming\uv\python\cpython-3.15.2-windows-x86_64-none\Lib\site-packages
-_Python3_INTERPRETER_SIGNATURE:INTERNAL=80ab8faa3b7d539c344e6d571e62b749
+_Python3_INTERPRETER_PROPERTIES:INTERNAL=Python;3;15;2;32;64;;;abi3;c:\Users\biark\AppData\Local\Python\pythoncore-3.15-64\Lib;c:\Users\biark\AppData\Local\Python\pythoncore-3.15-64\Lib;c:\Users\biark\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages;c:\Users\biark\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages
+_Python3_INTERPRETER_SIGNATURE:INTERNAL=be5de48b7d5e559197366e5f3774a8ad
 //NumPy reason failure
 _Python3_NumPy_REASON_FAILURE:INTERNAL=
 

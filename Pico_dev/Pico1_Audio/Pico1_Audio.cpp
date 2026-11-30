@@ -1,6 +1,12 @@
 #include <stdio.h>
 #include <math.h>
 
+#define PICO_AUDIO_I2S_DATA_PIN 5
+#define PICO_AUDIO_I2S_BCLK_PIN 6
+#define PICO_AUDIO_I2S_LRCLK_PIN 4
+#define PICO_AUDIO_I2S_PIO_SM 1
+#define PICO_AUDIO_I2S_LRCLK_PIO_SM 2
+
 #include "pico/audio_i2s.h"
 #include "pico/stdlib.h"
 #include "hardware/dma.h"
@@ -8,9 +14,6 @@
 #include "hardware/adc.h"
 #include "hardware/clocks.h"
 #include "hardware/structs/clocks.h"
-
-#define PICO_AUDIO_I2S_DATA_PIN 20
-#define PICO_AUDIO_I2S_CLOCK_PIN_BASE 21
 
 #define SINE_WAVE_TABLE_LEN 2048
 #define SAMPLES_PER_BUFFER 256
@@ -54,9 +57,11 @@ struct audio_buffer_pool *init_audio() {
 
     struct audio_i2s_config config = {
         .data_pin = PICO_AUDIO_I2S_DATA_PIN,
-        .clock_pin_base = PICO_AUDIO_I2S_CLOCK_PIN_BASE,
+        .bclk_pin = PICO_AUDIO_I2S_BCLK_PIN,
+        .lrclk_pin = PICO_AUDIO_I2S_LRCLK_PIN,
         .dma_channel = 1,
-        .pio_sm = 1,
+        .pio_sm = PICO_AUDIO_I2S_PIO_SM,
+        .lrclk_pio_sm = PICO_AUDIO_I2S_LRCLK_PIO_SM,
     };
 
     const struct audio_format *output_format =

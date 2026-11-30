@@ -39,12 +39,14 @@ pico_sdk_init()
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(Pico1_Audio Pico1_Audio.cpp )
+target_sources(Pico1_Audio PRIVATE custom_i2s/audio_i2s.c)
 
 pico_set_program_name(Pico1_Audio "Pico1_Audio")
 pico_set_program_version(Pico1_Audio "0.1")
 
 # Generate PIO header
 pico_generate_pio_header(Pico1_Audio ${CMAKE_CURRENT_LIST_DIR}/blink.pio)
+pico_generate_pio_header(Pico1_Audio ${CMAKE_CURRENT_LIST_DIR}/custom_i2s/audio_i2s.pio)
 
 # Modify the below lines to enable/disable output over UART/USB
 pico_enable_stdio_uart(Pico1_Audio 0)
@@ -53,12 +55,14 @@ pico_enable_stdio_usb(Pico1_Audio 1)
 # Add the standard library to the build
 target_link_libraries(Pico1_Audio
         pico_stdlib
-        pico_audio_i2s
+        pico_audio
+        hardware_irq
         #pico_extras
         )
 
 # Add the standard include files to the build
 target_include_directories(Pico1_Audio PRIVATE
+        ${CMAKE_CURRENT_LIST_DIR}/custom_i2s/include
         ${CMAKE_CURRENT_LIST_DIR}
 )
 

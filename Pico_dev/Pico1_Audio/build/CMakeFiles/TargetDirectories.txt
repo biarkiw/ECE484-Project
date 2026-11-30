@@ -1,5 +1,6 @@
 C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/Pico1_Audio.dir
 C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/Pico1_Audio_blink_pio_h.dir
+C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/Pico1_Audio_audio_i2s_pio_h.dir
 C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/edit_cache.dir
 C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/rebuild_cache.dir
 C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico_extras/CMakeFiles/edit_cache.dir

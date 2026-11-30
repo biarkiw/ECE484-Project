@@ -7,14 +7,14 @@
 				{
 					"directoryIndex" : 21,
 					"id" : "Python3::Interpreter::@efaae0dfea37ab6992ce",
-					"jsonFile" : "target-Python3__Interpreter-Release-db4888cba068c69cd0ad.json",
+					"jsonFile" : "target-Python3__Interpreter-Release-32431bd23def7d4a54af.json",
 					"name" : "Python3::Interpreter",
 					"projectIndex" : 2
 				},
 				{
 					"directoryIndex" : 21,
 					"id" : "Python3::InterpreterMultiConfig::@efaae0dfea37ab6992ce",
-					"jsonFile" : "target-Python3__InterpreterMultiConfig-Release-50070af09c8e3290fe82.json",
+					"jsonFile" : "target-Python3__InterpreterMultiConfig-Release-cd08d2b0d248dfc66120.json",
 					"name" : "Python3::InterpreterMultiConfig",
 					"projectIndex" : 2
 				},
@@ -2401,7 +2401,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "picotool::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-picotool-Release-8c594a4013ef48fa41aa.json",
+					"jsonFile" : "target-picotool-Release-4487de4b6c4c0e56bc07.json",
 					"name" : "picotool",
 					"projectIndex" : 0
 				},
@@ -2429,7 +2429,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "pioasm::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-pioasm-Release-8444ede55b8ae9b1f850.json",
+					"jsonFile" : "target-pioasm-Release-ea87e6ecab6dfddea2b3.json",
 					"name" : "pioasm",
 					"projectIndex" : 0
 				},
@@ -2620,7 +2620,8 @@
 					"targetIndexes" : 
 					[
 						0,
-						1
+						1,
+						2
 					]
 				},
 				{
@@ -3056,9 +3057,9 @@
 					"source" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2040/boot_stage2",
 					"targetIndexes" : 
 					[
-						2,
 						3,
-						4
+						4,
+						5
 					]
 				},
 				{
@@ -4151,7 +4152,7 @@
 					"source" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_cyw43_driver",
 					"targetIndexes" : 
 					[
-						5
+						6
 					]
 				},
 				{
@@ -4429,7 +4430,7 @@
 					"source" : "C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_status_led",
 					"targetIndexes" : 
 					[
-						12
+						13
 					]
 				},
 				{
@@ -4563,7 +4564,7 @@
 					"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/common/pico_scanvideo",
 					"targetIndexes" : 
 					[
-						10
+						11
 					]
 				},
 				{
@@ -4684,7 +4685,7 @@
 					"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_i2s",
 					"targetIndexes" : 
 					[
-						6
+						7
 					]
 				},
 				{
@@ -4704,7 +4705,7 @@
 					"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_pwm",
 					"targetIndexes" : 
 					[
-						7
+						8
 					]
 				},
 				{
@@ -4724,7 +4725,7 @@
 					"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_audio_spdif",
 					"targetIndexes" : 
 					[
-						8
+						9
 					]
 				},
 				{
@@ -4744,7 +4745,7 @@
 					"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_sd_card",
 					"targetIndexes" : 
 					[
-						11
+						12
 					]
 				},
 				{
@@ -4764,7 +4765,7 @@
 					"source" : "C:/Users/biark/.pico-sdk/pico-extras/src/rp2_common/pico_scanvideo_dpi",
 					"targetIndexes" : 
 					[
-						9
+						10
 					]
 				},
 				{
@@ -4847,7 +4848,8 @@
 					"targetIndexes" : 
 					[
 						0,
-						1
+						1,
+						2
 					]
 				},
 				{
@@ -5358,7 +5360,6 @@
 					"parentIndex" : 0,
 					"targetIndexes" : 
 					[
-						2,
 						3,
 						4,
 						5,
@@ -5368,7 +5369,8 @@
 						9,
 						10,
 						11,
-						12
+						12,
+						13
 					]
 				}
 			],
@@ -5377,14 +5379,21 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "Pico1_Audio::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Pico1_Audio-Release-8394035cbb4122b7c0d8.json",
+					"jsonFile" : "target-Pico1_Audio-Release-22591d2d2d9e80c3173c.json",
 					"name" : "Pico1_Audio",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
+					"id" : "Pico1_Audio_audio_i2s_pio_h::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Pico1_Audio_audio_i2s_pio_h-Release-7610498353f1bd1e9075.json",
+					"name" : "Pico1_Audio_audio_i2s_pio_h",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
 					"id" : "Pico1_Audio_blink_pio_h::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Pico1_Audio_blink_pio_h-Release-8cb73ce441f8a235a7b1.json",
+					"jsonFile" : "target-Pico1_Audio_blink_pio_h-Release-9345b37963e21d7e8dba.json",
 					"name" : "Pico1_Audio_blink_pio_h",
 					"projectIndex" : 0
 				},

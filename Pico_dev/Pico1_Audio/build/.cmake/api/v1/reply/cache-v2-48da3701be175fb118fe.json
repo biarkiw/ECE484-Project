@@ -1439,7 +1439,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "[c:/Users/biark/AppData/Roaming/uv/python/cpython-3.15.2-windows-x86_64-none/python.exe][found components: Interpreter ][v3.15.2()]"
+			"value" : "[c:/Users/biark/AppData/Local/Python/pythoncore-3.15-64/python.exe][found components: Interpreter ][v3.15.2()]"
 		},
 		{
 			"name" : "PICO_32BIT",
@@ -2075,7 +2075,7 @@
 				}
 			],
 			"type" : "UNINITIALIZED",
-			"value" : "c:/Users/biark/AppData/Roaming/uv/python/cpython-3.15.2-windows-x86_64-none/python.exe"
+			"value" : "c:/Users/biark/AppData/Local/Python/pythoncore-3.15-64/python.exe"
 		},
 		{
 			"name" : "_Python3_Compiler_REASON_FAILURE",
@@ -2111,7 +2111,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "c:/Users/biark/AppData/Roaming/uv/python/cpython-3.15.2-windows-x86_64-none/python.exe"
+			"value" : "c:/Users/biark/AppData/Local/Python/pythoncore-3.15-64/python.exe"
 		},
 		{
 			"name" : "_Python3_INTERPRETER_PROPERTIES",
@@ -2123,7 +2123,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "Python;3;15;2;32;64;;;abi3;c:\\Users\\biark\\AppData\\Roaming\\uv\\python\\cpython-3.15.2-windows-x86_64-none\\Lib;c:\\Users\\biark\\AppData\\Roaming\\uv\\python\\cpython-3.15.2-windows-x86_64-none\\Lib;c:\\Users\\biark\\AppData\\Roaming\\uv\\python\\cpython-3.15.2-windows-x86_64-none\\Lib\\site-packages;c:\\Users\\biark\\AppData\\Roaming\\uv\\python\\cpython-3.15.2-windows-x86_64-none\\Lib\\site-packages"
+			"value" : "Python;3;15;2;32;64;;;abi3;c:\\Users\\biark\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib;c:\\Users\\biark\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib;c:\\Users\\biark\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages;c:\\Users\\biark\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib\\site-packages"
 		},
 		{
 			"name" : "_Python3_INTERPRETER_SIGNATURE",
@@ -2135,7 +2135,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "80ab8faa3b7d539c344e6d571e62b749"
+			"value" : "be5de48b7d5e559197366e5f3774a8ad"
 		},
 		{
 			"name" : "_Python3_NumPy_REASON_FAILURE",
