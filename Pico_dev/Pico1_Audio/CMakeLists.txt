@@ -28,6 +28,9 @@ set(PICO_BOARD pico CACHE STRING "Board type")
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
+# Pull in Raspberry Pi Pico Extras
+include(pico_extras_import.cmake)
+
 project(Pico1_Audio C CXX ASM)
 
 # Initialise the Raspberry Pi Pico SDK
@@ -49,7 +52,10 @@ pico_enable_stdio_usb(Pico1_Audio 1)
 
 # Add the standard library to the build
 target_link_libraries(Pico1_Audio
-        pico_stdlib)
+        pico_stdlib
+        pico_audio_i2s
+        #pico_extras
+        )
 
 # Add the standard include files to the build
 target_include_directories(Pico1_Audio PRIVATE
@@ -58,9 +64,15 @@ target_include_directories(Pico1_Audio PRIVATE
 
 # Add any user requested libraries
 target_link_libraries(Pico1_Audio 
+        hardware_adc
+        hardware_clocks
         hardware_dma
         hardware_pio
         )
+
+target_compile_definitions(Pico1_Audio PRIVATE
+        PICO_AUDIO_I2S_MONO_INPUT=1
+)
 
 pico_add_extra_outputs(Pico1_Audio)
 

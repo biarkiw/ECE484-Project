@@ -1,8 +1,21 @@
 #include <stdio.h>
+#include <math.h>
+
+#include "pico/audio_i2s.h"
 #include "pico/stdlib.h"
 #include "hardware/dma.h"
 #include "hardware/pio.h"
 #include "hardware/adc.h"
+#include "hardware/clocks.h"
+#include "hardware/structs/clocks.h"
+
+#define PICO_AUDIO_I2S_DATA_PIN 20
+#define PICO_AUDIO_I2S_CLOCK_PIN_BASE 21
+
+#define SINE_WAVE_TABLE_LEN 2048
+#define SAMPLES_PER_BUFFER 256
+
+static int16_t sine_wave_table[SINE_WAVE_TABLE_LEN];
 
 // Data will be copied from src to dst
 const char src[] = "Hello, world! (from DMA)";
@@ -21,11 +34,52 @@ void blink_pin_forever(PIO pio, uint sm, uint offset, uint pin, uint freq) {
     pio->txf[sm] = (125000000 / (2 * freq)) - 3;
 }
 
+struct audio_buffer_pool *init_audio() {
+    static audio_format_t audio_format = {
+        .sample_freq = 24000,
+        .format = AUDIO_BUFFER_FORMAT_PCM_S16,
+        .channel_count = 1,
+    };
 
+    static struct audio_buffer_format producer_format = {
+        .format = &audio_format,
+        .sample_stride = 2,
+    };
+
+    struct audio_buffer_pool *producer_pool = audio_new_producer_pool(
+        &producer_format,
+        3,
+        SAMPLES_PER_BUFFER
+    );
+
+    struct audio_i2s_config config = {
+        .data_pin = PICO_AUDIO_I2S_DATA_PIN,
+        .clock_pin_base = PICO_AUDIO_I2S_CLOCK_PIN_BASE,
+        .dma_channel = 1,
+        .pio_sm = 1,
+    };
+
+    const struct audio_format *output_format =
+        audio_i2s_setup(&audio_format, &config);
+    if (!output_format) {
+        panic("PicoAudio: Unable to open I2S device.\n");
+    }
+
+    bool ok = audio_i2s_connect(producer_pool);
+    assert(ok);
+    audio_i2s_set_enabled(true);
+
+    return producer_pool;
+}
 
 int main()
 {
     stdio_init_all();
+
+    for (int i = 0; i < SINE_WAVE_TABLE_LEN; i++) {
+        sine_wave_table[i] =
+            32767 * cosf(i * 2 * (float)(M_PI / SINE_WAVE_TABLE_LEN));
+    }
 
     // Get a free channel, panic() if there are none
     int chan = dma_claim_unused_channel(true);
@@ -69,8 +123,23 @@ int main()
     #endif
     // For more pio examples see https://github.com/raspberrypi/pico-examples/tree/master/pio
 
+    struct audio_buffer_pool *ap = init_audio();
+    uint32_t step = 0x200000;
+    uint32_t pos = 0;
+    uint32_t pos_max = 0x10000 * SINE_WAVE_TABLE_LEN;
+    uint vol = 128;
+
     while (true) {
-        printf("Hello, world!\n");
-        sleep_ms(1000);
+        struct audio_buffer *buffer = take_audio_buffer(ap, true);
+        int16_t *samples = (int16_t *)buffer->buffer->bytes;
+
+        for (uint i = 0; i < buffer->max_sample_count; i++) {
+            samples[i] = (vol * sine_wave_table[pos >> 16u]) >> 8u;
+            pos += step;
+            if (pos >= pos_max) pos -= pos_max;
+        }
+
+        buffer->sample_count = buffer->max_sample_count;
+        give_audio_buffer(ap, buffer);
     }
 }
