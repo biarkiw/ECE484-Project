@@ -18,6 +18,10 @@
 #define SINE_WAVE_TABLE_LEN 2048
 #define SAMPLES_PER_BUFFER 256
 
+int16_t Pot1 = 0;
+int16_t Pot2 = 0;
+int16_t Pot3 = 0;
+
 static int16_t sine_wave_table[SINE_WAVE_TABLE_LEN];
 
 // Data will be copied from src to dst
@@ -35,6 +39,17 @@ void blink_pin_forever(PIO pio, uint sm, uint offset, uint pin, uint freq) {
     // PIO counter program takes 3 more cycles in total than we pass as
     // input (wait for n + 1; mov; jmp)
     pio->txf[sm] = (125000000 / (2 * freq)) - 3;
+}
+
+static void poll_potentiometers() {
+    adc_select_input(0);
+    Pot1 = adc_read();
+
+    adc_select_input(1);
+    Pot2 = adc_read();
+
+    adc_select_input(2);
+    Pot3 = adc_read();
 }
 
 struct audio_buffer_pool *init_audio() {
@@ -80,6 +95,11 @@ struct audio_buffer_pool *init_audio() {
 int main()
 {
     stdio_init_all();
+
+    adc_init();
+    adc_gpio_init(26);
+    adc_gpio_init(27);
+    adc_gpio_init(28);
 
     for (int i = 0; i < SINE_WAVE_TABLE_LEN; i++) {
         sine_wave_table[i] =
@@ -135,6 +155,8 @@ int main()
     uint vol = 128;
 
     while (true) {
+        poll_potentiometers();
+
         struct audio_buffer *buffer = take_audio_buffer(ap, true);
         int16_t *samples = (int16_t *)buffer->buffer->bytes;
 
