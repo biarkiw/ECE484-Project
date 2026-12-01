@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <math.h>
 
-#define PICO_AUDIO_I2S_DATA_PIN 5
-#define PICO_AUDIO_I2S_BCLK_PIN 6
-#define PICO_AUDIO_I2S_LRCLK_PIN 4
+#define PICO_AUDIO_I2S_DATA_PIN 3
+#define PICO_AUDIO_I2S_BCLK_PIN 4
+#define PICO_AUDIO_I2S_LRCLK_PIN 2
 #define PICO_AUDIO_I2S_PIO_SM 1
 #define PICO_AUDIO_I2S_LRCLK_PIO_SM 2
 
