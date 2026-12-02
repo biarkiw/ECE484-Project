@@ -1775,7 +1775,7 @@ build pico-sdk/src/rp2040/boot_stage2/bs2_default.bin | ${cmake_ninja_workdir}pi
 # Custom command for pico-sdk\src\rp2040\boot_stage2\bs2_default_padded_checksummed.S
 
 build pico-sdk/src/rp2040/boot_stage2/bs2_default_padded_checksummed.S | ${cmake_ninja_workdir}pico-sdk/src/rp2040/boot_stage2/bs2_default_padded_checksummed.S: CUSTOM_COMMAND pico-sdk/src/rp2040/boot_stage2/bs2_default.bin || pico-sdk/src/rp2040/boot_stage2/bs2_default.elf
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\biark\Documents\Projects\ECE484-Project\Pico_dev\Pico1_Audio\build\pico-sdk\src\rp2040\boot_stage2 && c:\Users\biark\AppData\Local\Python\pythoncore-3.15-64\python.exe C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2040/boot_stage2/pad_checksum -s 0xffffffff C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/boot_stage2/bs2_default.bin C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/boot_stage2/bs2_default_padded_checksummed.S"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\biark\Documents\Projects\ECE484-Project\Pico_dev\Pico1_Audio\build\pico-sdk\src\rp2040\boot_stage2 && c:\Users\biark\AppData\Roaming\uv\python\cpython-3.15.2-windows-x86_64-none\python.exe C:/Users/biark/.pico-sdk/sdk/2.3.1/src/rp2040/boot_stage2/pad_checksum -s 0xffffffff C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/boot_stage2/bs2_default.bin C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/boot_stage2/bs2_default_padded_checksummed.S"
   DESC = Generating bs2_default_padded_checksummed.S
   restat = 1
 

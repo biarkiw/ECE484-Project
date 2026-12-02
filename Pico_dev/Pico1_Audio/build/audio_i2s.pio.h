@@ -75,7 +75,7 @@ static __pio_const uint16_t audio_i2s_lrclk_program_instructions[] = {
     0xf05e, //  4: set    y, 30           side 1
     0x1085, //  5: jmp    y--, 5          side 1
     0xe05e, //  6: set    y, 30           side 0
-    0x0003, //  7: jmp    3               side 0
+    0x0083, //  7: jmp    y--, 3          side 0
             //     .wrap
 };
 

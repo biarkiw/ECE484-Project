@@ -55,7 +55,7 @@ lrclk_low:
 lrclk_high_loop:
     jmp y-- lrclk_high_loop side 1
     set y, 30 side 0
-    jmp lrclk_low side 0
+    jmp y-- lrclk_low side 0
 
 % c-sdk {
 
