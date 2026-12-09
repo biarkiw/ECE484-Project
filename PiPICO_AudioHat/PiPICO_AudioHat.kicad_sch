@@ -10156,7 +10156,7 @@
 				)
 			)
 		)
-		(property "Value" "R_Small"
+		(property "Value" "100"
 			(at 135.89 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
