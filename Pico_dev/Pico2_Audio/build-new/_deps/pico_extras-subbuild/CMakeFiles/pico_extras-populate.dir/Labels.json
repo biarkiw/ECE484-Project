@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/CMakeFiles/pico_extras-populate"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/CMakeFiles/pico_extras-populate.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/CMakeFiles/pico_extras-populate-complete.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-build.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-configure.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-download.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-install.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-mkdir.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-patch.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-test.rule"
+		},
+		{
+			"file" : "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"pico_extras-populate"
+		],
+		"name" : "pico_extras-populate"
+	}
+}

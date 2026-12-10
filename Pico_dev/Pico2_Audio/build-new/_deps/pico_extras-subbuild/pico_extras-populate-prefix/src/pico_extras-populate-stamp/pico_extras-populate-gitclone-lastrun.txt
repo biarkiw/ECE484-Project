@@ -1,0 +1,15 @@
+# This is a generated file and its contents are an internal implementation detail.
+# The download step will be re-executed if anything in this file changes.
+# No other meaning or use of this file is supported.
+
+method=git
+command=/usr/bin/cmake;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/tmp/pico_extras-populate-gitclone.cmake
+source_dir=/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-src
+work_dir=/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps
+repository=https://github.com/raspberrypi/pico-extras
+remote=origin
+init_submodules=TRUE
+recurse_submodules=--recursive
+submodules=
+CMP0097=NEW
+      

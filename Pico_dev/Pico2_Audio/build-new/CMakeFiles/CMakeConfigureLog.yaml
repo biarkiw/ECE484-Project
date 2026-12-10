@@ -1,0 +1,2576 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/FindGit.cmake:111 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:1889 (find_package)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:1622 (__FetchContent_populateSubbuild)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:2160:EVAL:2 (__FetchContent_doPopulation)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:2160 (cmake_language)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:1993:EVAL:1 (__FetchContent_Populate)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:1993 (cmake_language)"
+      - "pico_extras_import.cmake:35 (FetchContent_Populate)"
+      - "CMakeLists.txt:31 (include)"
+    mode: "program"
+    variable: "GIT_EXECUTABLE"
+    description: "Git command line client"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "git"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.local/bin/git"
+      - "/home/biarki/bin/git"
+      - "/app/bin/git"
+    found: "/usr/bin/git"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.local/bin/uname"
+      - "/home/biarki/bin/uname"
+      - "/app/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:12 (find_program)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_gcc_common.cmake:25 (pico_find_compiler_with_triples)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_riscv_gcc_common.cmake:1 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_riscv_gcc.cmake:29 (include)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:152 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "PICO_COMPILER_CC"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-gcc"
+      - "riscv32-unknown-elf-gcc"
+      - "riscv32-corev-elf-gcc"
+      - "riscv-none-elf-gcc"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:12 (find_program)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_gcc_common.cmake:27 (pico_find_compiler_with_triples)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_riscv_gcc_common.cmake:1 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_riscv_gcc.cmake:29 (include)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:152 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "PICO_COMPILER_CXX"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-g++"
+      - "riscv32-unknown-elf-g++"
+      - "riscv32-corev-elf-g++"
+      - "riscv-none-elf-g++"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:12 (find_program)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_gcc_common.cmake:29 (pico_find_compiler_with_triples)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_riscv_gcc_common.cmake:1 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_riscv_gcc.cmake:29 (include)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:152 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "PICO_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-objcopy"
+      - "riscv32-unknown-elf-objcopy"
+      - "riscv32-corev-elf-objcopy"
+      - "riscv-none-elf-objcopy"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-objcopy"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:12 (find_program)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_gcc_common.cmake:30 (pico_find_compiler_with_triples)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_riscv_gcc_common.cmake:1 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_riscv_gcc.cmake:29 (include)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:152 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "PICO_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-objdump"
+      - "riscv32-unknown-elf-objdump"
+      - "riscv32-corev-elf-objdump"
+      - "riscv-none-elf-objdump"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-objdump"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:213 (message)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      The target system is: PICO -  - hazard3
+      The host system is: Linux - 7.3.8-300.fc45.x86_64 - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake:5 (find_program)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Program used to build from build.ninja files."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ninja-build"
+      - "ninja"
+      - "samu"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.local/bin/ninja-build"
+      - "/home/biarki/.local/bin/ninja"
+      - "/home/biarki/.local/bin/samu"
+      - "/home/biarki/bin/ninja-build"
+      - "/home/biarki/bin/ninja"
+      - "/home/biarki/bin/samu"
+      - "/app/bin/ninja-build"
+      - "/app/bin/ninja"
+      - "/app/bin/samu"
+      - "/usr/bin/ninja-build"
+    found: "/usr/bin/ninja"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/usr/share/cmake-4.4/Modules/"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/"
+    found: "/usr/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc 
+      Build flags: -mcpu=hazard3-rp2350;-mstrict-align;-ftls-model=local-exec
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is GNU, found in:
+        /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/4.4.5/CompilerIdC/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-ar"
+      - "ar"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-ranlib"
+      - "ranlib"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-strip"
+      - "strip"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-strip"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-ld"
+      - "ld"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ld"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-nm"
+      - "nm"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-nm"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-readelf"
+      - "readelf"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-readelf"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-dlltool"
+      - "dlltool"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-dlltool"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-dlltool"
+      - "/home/biarki/bin/riscv32-pico-elf-dlltool"
+      - "/app/bin/riscv32-pico-elf-dlltool"
+      - "/usr/bin/riscv32-pico-elf-dlltool"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-dlltool"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-dlltool"
+      - "/usr/local/sbin/riscv32-pico-elf-dlltool"
+      - "/usr/local/bin/riscv32-pico-elf-dlltool"
+      - "/usr/sbin/riscv32-pico-elf-dlltool"
+      - "/sbin/riscv32-pico-elf-dlltool"
+      - "/bin/riscv32-pico-elf-dlltool"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-dlltool"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/dlltool"
+      - "/home/biarki/.local/bin/dlltool"
+      - "/home/biarki/bin/dlltool"
+      - "/app/bin/dlltool"
+      - "/usr/bin/dlltool"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/dlltool"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/sbin/dlltool"
+      - "/sbin/dlltool"
+      - "/bin/dlltool"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-addr2line"
+      - "addr2line"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-tapi"
+      - "tapi"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-tapi"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-tapi"
+      - "/home/biarki/bin/riscv32-pico-elf-tapi"
+      - "/app/bin/riscv32-pico-elf-tapi"
+      - "/usr/bin/riscv32-pico-elf-tapi"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-tapi"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-tapi"
+      - "/usr/local/sbin/riscv32-pico-elf-tapi"
+      - "/usr/local/bin/riscv32-pico-elf-tapi"
+      - "/usr/sbin/riscv32-pico-elf-tapi"
+      - "/sbin/riscv32-pico-elf-tapi"
+      - "/bin/riscv32-pico-elf-tapi"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-tapi"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/tapi"
+      - "/home/biarki/.local/bin/tapi"
+      - "/home/biarki/bin/tapi"
+      - "/app/bin/tapi"
+      - "/usr/bin/tapi"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/tapi"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/sbin/tapi"
+      - "/sbin/tapi"
+      - "/bin/tapi"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-gcc-ar-16.1"
+      - "riscv32-pico-elf-gcc-ar-16"
+      - "riscv32-pico-elf-gcc-ar16"
+      - "riscv32-pico-elf-gcc-ar"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/app/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/usr/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ar-16.1"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/sbin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ar-16.1"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/app/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/usr/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ar-16"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ar-16"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ar-16"
+      - "/sbin/riscv32-pico-elf-gcc-ar-16"
+      - "/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ar-16"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar16"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ar16"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ar16"
+      - "/app/bin/riscv32-pico-elf-gcc-ar16"
+      - "/usr/bin/riscv32-pico-elf-gcc-ar16"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ar16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ar16"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ar16"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ar16"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ar16"
+      - "/sbin/riscv32-pico-elf-gcc-ar16"
+      - "/bin/riscv32-pico-elf-gcc-ar16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ar16"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-gcc-ranlib-16.1"
+      - "riscv32-pico-elf-gcc-ranlib-16"
+      - "riscv32-pico-elf-gcc-ranlib16"
+      - "riscv32-pico-elf-gcc-ranlib"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/app/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/usr/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/sbin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/app/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/usr/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-16"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/sbin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-16"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/app/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/usr/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ranlib16"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ranlib16"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ranlib16"
+      - "/sbin/riscv32-pico-elf-gcc-ranlib16"
+      - "/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ranlib16"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/usr/share/cmake-4.4/Modules/"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/"
+    found: "/usr/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++ 
+      Build flags: -mcpu=hazard3-rp2350;-mstrict-align;-ftls-model=local-exec
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/4.4.5/CompilerIdCXX/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-gcc-ar-16.1"
+      - "riscv32-pico-elf-gcc-ar-16"
+      - "riscv32-pico-elf-gcc-ar16"
+      - "riscv32-pico-elf-gcc-ar"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/app/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/usr/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ar-16.1"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/sbin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/bin/riscv32-pico-elf-gcc-ar-16.1"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ar-16.1"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/app/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/usr/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ar-16"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ar-16"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ar-16"
+      - "/sbin/riscv32-pico-elf-gcc-ar-16"
+      - "/bin/riscv32-pico-elf-gcc-ar-16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ar-16"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar16"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ar16"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ar16"
+      - "/app/bin/riscv32-pico-elf-gcc-ar16"
+      - "/usr/bin/riscv32-pico-elf-gcc-ar16"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ar16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ar16"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ar16"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ar16"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ar16"
+      - "/sbin/riscv32-pico-elf-gcc-ar16"
+      - "/bin/riscv32-pico-elf-gcc-ar16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ar16"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-gcc-ranlib-16.1"
+      - "riscv32-pico-elf-gcc-ranlib-16"
+      - "riscv32-pico-elf-gcc-ranlib16"
+      - "riscv32-pico-elf-gcc-ranlib"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/app/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/usr/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/sbin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/bin/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-16.1"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/app/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/usr/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-16"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/sbin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/bin/riscv32-pico-elf-gcc-ranlib-16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-16"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/app/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/usr/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ranlib16"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ranlib16"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ranlib16"
+      - "/sbin/riscv32-pico-elf-gcc-ranlib16"
+      - "/bin/riscv32-pico-elf-gcc-ranlib16"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ranlib16"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/CMakeScratch/TryCompile-Pckmdp"
+      binary: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/CMakeScratch/TryCompile-Pckmdp"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "-mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec"
+      CMAKE_C_FLAGS_DEBUG: "-Og -g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1/cmake"
+      PICO_SDK_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/CMakeScratch/TryCompile-Pckmdp'
+        
+        Run Build Command(s): /usr/bin/ninja -v cmTC_8ea4c
+        [1/2] /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc   -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec  -std=gnu11   -v -o CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-4.4/Modules/CMakeCCompilerABI.c
+        Using built-in specs.
+        COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc
+        Target: riscv32-pico-elf
+        Configured with: /home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc/configure --target=riscv32-pico-elf --prefix=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install --disable-shared --disable-threads --enable-languages=c,c++ --with-pkgversion=g40a0c160a --with-system-zlib --enable-tls --with-newlib --with-sysroot=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install/riscv32-pico-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc --enable-multilib --with-multilib-generator='rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--;        rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb-ilp32--;        rv32ima_zicsr_zifencei_zilsd_zba_zbb_zbs_zbkb_zbkx_zca_zcb_zclsd_zcmp_zibi-ilp32---hazard3_sim' --with-abi=ilp32 --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp --with-isa-spec=20191213 --with-specs='%{!mcmodel*:-mcmodel=medlow}' 'CFLAGS_FOR_TARGET=-Os -mstrict-align -mtune=hazard3   -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 16.1.0 (g40a0c160a) 
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_8ea4c.dir/'
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/cc1 -quiet -v -imultilib . -iprefix /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/ -isysroot /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf /usr/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_8ea4c.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=hazard3-rp2350 -mstrict-align -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mabi=ilp32 -misa-spec=20191213 -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mcmodel=medlow -std=gnu11 -version -ftls-model=local-exec -o /tmp/ccSMNAhv.s
+        GNU C11 (g40a0c160a) version 16.1.0 (riscv32-pico-elf)
+        	compiled by GNU C version 11.4.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version none
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/include"
+        ignoring nonexistent directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/usr/local/include"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include
+        End of search list.
+        Compiler executable checksum: 32003fd85b46b3b68397ee9cb1d8e17e
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_8ea4c.dir/'
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/as -v --traditional-format -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mabi=ilp32 -misa-spec=20191213 -o CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o /tmp/ccSMNAhv.s
+        GNU assembler version 2.46 (riscv32-pico-elf) using BFD version (GNU Binutils) 2.46
+        COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/
+        LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.'
+        [2/2] : && /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec -Wl,--build-id=none -nostdlib  -v CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o -o cmTC_8ea4c.elf   && :
+        Using built-in specs.
+        COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc
+        COLLECT_LTO_WRAPPER=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/lto-wrapper
+        Target: riscv32-pico-elf
+        Configured with: /home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc/configure --target=riscv32-pico-elf --prefix=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install --disable-shared --disable-threads --enable-languages=c,c++ --with-pkgversion=g40a0c160a --with-system-zlib --enable-tls --with-newlib --with-sysroot=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install/riscv32-pico-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc --enable-multilib --with-multilib-generator='rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--;        rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb-ilp32--;        rv32ima_zicsr_zifencei_zilsd_zba_zbb_zbs_zbkb_zbkx_zca_zcb_zclsd_zcmp_zibi-ilp32---hazard3_sim' --with-abi=ilp32 --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp --with-isa-spec=20191213 --with-specs='%{!mcmodel*:-mcmodel=medlow}' 'CFLAGS_FOR_TARGET=-Os -mstrict-align -mtune=hazard3   -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 16.1.0 (g40a0c160a) 
+        COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/
+        LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_8ea4c.elf' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'cmTC_8ea4c.elf.'
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/collect2 --sysroot=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf -melf32lriscv -X -o cmTC_8ea4c.elf -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0 -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib --build-id=none CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o
+        /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/bin/ld: warning: cannot find entry symbol _start; defaulting to 000100b4
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_8ea4c.elf' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'cmTC_8ea4c.elf.'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include]
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed]
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include]
+        end of search list found
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include-fixed]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include]
+        implicit include dirs: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include-fixed;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
+        ignore line: [Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/CMakeScratch/TryCompile-Pckmdp']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/ninja -v cmTC_8ea4c]
+        ignore line: [[1/2] /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc   -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec  -std=gnu11   -v -o CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-4.4/Modules/CMakeCCompilerABI.c]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc]
+        ignore line: [Target: riscv32-pico-elf]
+        ignore line: [Configured with: /home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc/configure --target=riscv32-pico-elf --prefix=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install --disable-shared --disable-threads --enable-languages=c c++ --with-pkgversion=g40a0c160a --with-system-zlib --enable-tls --with-newlib --with-sysroot=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install/riscv32-pico-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc --enable-multilib --with-multilib-generator='rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--]
+        ignore line: [        rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb-ilp32--]
+        ignore line: [        rv32ima_zicsr_zifencei_zilsd_zba_zbb_zbs_zbkb_zbkx_zca_zcb_zclsd_zcmp_zibi-ilp32---hazard3_sim' --with-abi=ilp32 --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp --with-isa-spec=20191213 --with-specs='%{!mcmodel*:-mcmodel=medlow}' 'CFLAGS_FOR_TARGET=-Os -mstrict-align -mtune=hazard3   -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 16.1.0 (g40a0c160a) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_8ea4c.dir/']
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/cc1 -quiet -v -imultilib . -iprefix /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/ -isysroot /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf /usr/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_8ea4c.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=hazard3-rp2350 -mstrict-align -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mabi=ilp32 -misa-spec=20191213 -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mcmodel=medlow -std=gnu11 -version -ftls-model=local-exec -o /tmp/ccSMNAhv.s]
+        ignore line: [GNU C11 (g40a0c160a) version 16.1.0 (riscv32-pico-elf)]
+        ignore line: [	compiled by GNU C version 11.4.0  GMP version 6.2.1  MPFR version 4.1.0  MPC version 1.2.1  isl version none]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/include"]
+        ignore line: [ignoring nonexistent directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 32003fd85b46b3b68397ee9cb1d8e17e]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_8ea4c.dir/']
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/as -v --traditional-format -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mabi=ilp32 -misa-spec=20191213 -o CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o /tmp/ccSMNAhv.s]
+        ignore line: [GNU assembler version 2.46 (riscv32-pico-elf) using BFD version (GNU Binutils) 2.46]
+        ignore line: [COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.']
+        ignore line: [[2/2] : && /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec -Wl --build-id=none -nostdlib  -v CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o -o cmTC_8ea4c.elf   && :]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc]
+        ignore line: [COLLECT_LTO_WRAPPER=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/lto-wrapper]
+        ignore line: [Target: riscv32-pico-elf]
+        ignore line: [Configured with: /home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc/configure --target=riscv32-pico-elf --prefix=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install --disable-shared --disable-threads --enable-languages=c c++ --with-pkgversion=g40a0c160a --with-system-zlib --enable-tls --with-newlib --with-sysroot=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install/riscv32-pico-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc --enable-multilib --with-multilib-generator='rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--]
+        ignore line: [        rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb-ilp32--]
+        ignore line: [        rv32ima_zicsr_zifencei_zilsd_zba_zbb_zbs_zbkb_zbkx_zca_zcb_zclsd_zcmp_zibi-ilp32---hazard3_sim' --with-abi=ilp32 --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp --with-isa-spec=20191213 --with-specs='%{!mcmodel*:-mcmodel=medlow}' 'CFLAGS_FOR_TARGET=-Os -mstrict-align -mtune=hazard3   -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 16.1.0 (g40a0c160a) ]
+        ignore line: [COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_8ea4c.elf' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'cmTC_8ea4c.elf.']
+        link line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/collect2 --sysroot=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf -melf32lriscv -X -o cmTC_8ea4c.elf -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0 -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib --build-id=none CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o]
+          arg [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/collect2] ==> ignore
+          arg [--sysroot=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf] ==> ignore
+          arg [-melf32lriscv] ==> ignore
+          arg [-X] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_8ea4c.elf] ==> ignore
+          arg [-L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0] ==> dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0]
+          arg [-L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc] ==> dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc]
+          arg [-L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib] ==> dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib]
+          arg [-L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib] ==> dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib]
+          arg [--build-id=none] ==> ignore
+          arg [CMakeFiles/cmTC_8ea4c.dir/CMakeCCompilerABI.c.o] ==> ignore
+        ignore line: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/bin/ld: warning: cannot find entry symbol _start]
+        ignore line: [ defaulting to 000100b4]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_8ea4c.elf' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'cmTC_8ea4c.elf.']
+        ignore line: []
+        ignore line: []
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/lib]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/lib]
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/CMakeScratch/TryCompile-1hv7g0"
+      binary: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/CMakeScratch/TryCompile-1hv7g0"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec"
+      CMAKE_CXX_FLAGS_DEBUG: "-Og -g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1/cmake"
+      PICO_SDK_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/CMakeScratch/TryCompile-1hv7g0'
+        
+        Run Build Command(s): /usr/bin/ninja -v cmTC_d2de9
+        [1/2] /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++   -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec  -std=gnu++17   -v -o CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++
+        Target: riscv32-pico-elf
+        Configured with: /home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc/configure --target=riscv32-pico-elf --prefix=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install --disable-shared --disable-threads --enable-languages=c,c++ --with-pkgversion=g40a0c160a --with-system-zlib --enable-tls --with-newlib --with-sysroot=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install/riscv32-pico-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc --enable-multilib --with-multilib-generator='rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--;        rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb-ilp32--;        rv32ima_zicsr_zifencei_zilsd_zba_zbb_zbs_zbkb_zbkx_zca_zcb_zclsd_zcmp_zibi-ilp32---hazard3_sim' --with-abi=ilp32 --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp --with-isa-spec=20191213 --with-specs='%{!mcmodel*:-mcmodel=medlow}' 'CFLAGS_FOR_TARGET=-Os -mstrict-align -mtune=hazard3   -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 16.1.0 (g40a0c160a) 
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_d2de9.dir/'
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/cc1plus -quiet -v -imultilib . -iprefix /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/ -isysroot /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf /usr/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_d2de9.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=hazard3-rp2350 -mstrict-align -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mabi=ilp32 -misa-spec=20191213 -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mcmodel=medlow -std=gnu++17 -version -ftls-model=local-exec -o /tmp/ccXGu8za.s
+        GNU C++17 (g40a0c160a) version 16.1.0 (riscv32-pico-elf)
+        	compiled by GNU C version 11.4.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version none
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf/."
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/backward"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/include"
+        ignoring nonexistent directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/usr/local/include"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf/.
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/backward
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include
+        End of search list.
+        Compiler executable checksum: b85dd2f6c87e794b6309dca68d923bc1
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_d2de9.dir/'
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/as -v --traditional-format -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mabi=ilp32 -misa-spec=20191213 -o CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccXGu8za.s
+        GNU assembler version 2.46 (riscv32-pico-elf) using BFD version (GNU Binutils) 2.46
+        COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/
+        LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.'
+        [2/2] : && /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++ -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec -Wl,--build-id=none -nostdlib  -v CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_d2de9.elf   && :
+        Using built-in specs.
+        COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++
+        COLLECT_LTO_WRAPPER=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/lto-wrapper
+        Target: riscv32-pico-elf
+        Configured with: /home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc/configure --target=riscv32-pico-elf --prefix=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install --disable-shared --disable-threads --enable-languages=c,c++ --with-pkgversion=g40a0c160a --with-system-zlib --enable-tls --with-newlib --with-sysroot=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install/riscv32-pico-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc --enable-multilib --with-multilib-generator='rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--;        rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb-ilp32--;        rv32ima_zicsr_zifencei_zilsd_zba_zbb_zbs_zbkb_zbkx_zca_zcb_zclsd_zcmp_zibi-ilp32---hazard3_sim' --with-abi=ilp32 --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp --with-isa-spec=20191213 --with-specs='%{!mcmodel*:-mcmodel=medlow}' 'CFLAGS_FOR_TARGET=-Os -mstrict-align -mtune=hazard3   -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 16.1.0 (g40a0c160a) 
+        COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/
+        LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_d2de9.elf' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'cmTC_d2de9.elf.'
+         /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/collect2 --sysroot=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf -melf32lriscv -X -o cmTC_d2de9.elf -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0 -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib --build-id=none CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o
+        /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/bin/ld: warning: cannot find entry symbol _start; defaulting to 000100b4
+        COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_d2de9.elf' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'cmTC_d2de9.elf.'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0]
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf/.]
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/backward]
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include]
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed]
+          add: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include]
+        end of search list found
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf/.] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/backward] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0/backward]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include-fixed]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include]
+        implicit include dirs: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0/backward;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include-fixed;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build-new/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
+        ignore line: [Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/CMakeFiles/CMakeScratch/TryCompile-1hv7g0']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/ninja -v cmTC_d2de9]
+        ignore line: [[1/2] /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++   -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec  -std=gnu++17   -v -o CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++]
+        ignore line: [Target: riscv32-pico-elf]
+        ignore line: [Configured with: /home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc/configure --target=riscv32-pico-elf --prefix=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install --disable-shared --disable-threads --enable-languages=c c++ --with-pkgversion=g40a0c160a --with-system-zlib --enable-tls --with-newlib --with-sysroot=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install/riscv32-pico-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc --enable-multilib --with-multilib-generator='rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--]
+        ignore line: [        rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb-ilp32--]
+        ignore line: [        rv32ima_zicsr_zifencei_zilsd_zba_zbb_zbs_zbkb_zbkx_zca_zcb_zclsd_zcmp_zibi-ilp32---hazard3_sim' --with-abi=ilp32 --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp --with-isa-spec=20191213 --with-specs='%{!mcmodel*:-mcmodel=medlow}' 'CFLAGS_FOR_TARGET=-Os -mstrict-align -mtune=hazard3   -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 16.1.0 (g40a0c160a) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_d2de9.dir/']
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/cc1plus -quiet -v -imultilib . -iprefix /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/ -isysroot /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf /usr/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_d2de9.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=hazard3-rp2350 -mstrict-align -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mabi=ilp32 -misa-spec=20191213 -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mcmodel=medlow -std=gnu++17 -version -ftls-model=local-exec -o /tmp/ccXGu8za.s]
+        ignore line: [GNU C++17 (g40a0c160a) version 16.1.0 (riscv32-pico-elf)]
+        ignore line: [	compiled by GNU C version 11.4.0  GMP version 6.2.1  MPFR version 4.1.0  MPC version 1.2.1  isl version none]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf/."]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/backward"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/include"]
+        ignore line: [ignoring nonexistent directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/../../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf/.]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include/c++/16.1.0/backward]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/include-fixed]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: b85dd2f6c87e794b6309dca68d923bc1]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_d2de9.dir/']
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/as -v --traditional-format -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm -mabi=ilp32 -misa-spec=20191213 -o CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccXGu8za.s]
+        ignore line: [GNU assembler version 2.46 (riscv32-pico-elf) using BFD version (GNU Binutils) 2.46]
+        ignore line: [COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [[2/2] : && /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++ -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec -Wl --build-id=none -nostdlib  -v CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_d2de9.elf   && :]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/lto-wrapper]
+        ignore line: [Target: riscv32-pico-elf]
+        ignore line: [Configured with: /home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc/configure --target=riscv32-pico-elf --prefix=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install --disable-shared --disable-threads --enable-languages=c c++ --with-pkgversion=g40a0c160a --with-system-zlib --enable-tls --with-newlib --with-sysroot=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/riscv-install/riscv32-pico-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=/home/runner/work/pico-sdk-tools/pico-sdk-tools/build/gcc --enable-multilib --with-multilib-generator='rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--]
+        ignore line: [        rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb-ilp32--]
+        ignore line: [        rv32ima_zicsr_zifencei_zilsd_zba_zbb_zbs_zbkb_zbkx_zca_zcb_zclsd_zcmp_zibi-ilp32---hazard3_sim' --with-abi=ilp32 --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp --with-isa-spec=20191213 --with-specs='%{!mcmodel*:-mcmodel=medlow}' 'CFLAGS_FOR_TARGET=-Os -mstrict-align -mtune=hazard3   -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 16.1.0 (g40a0c160a) ]
+        ignore line: [COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib/:/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_d2de9.elf' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'cmTC_d2de9.elf.']
+        link line: [ /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/collect2 --sysroot=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf -melf32lriscv -X -o cmTC_d2de9.elf -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0 -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib -L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib --build-id=none CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o]
+          arg [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../libexec/gcc/riscv32-pico-elf/16.1.0/collect2] ==> ignore
+          arg [--sysroot=/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf] ==> ignore
+          arg [-melf32lriscv] ==> ignore
+          arg [-X] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_d2de9.elf] ==> ignore
+          arg [-L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0] ==> dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0]
+          arg [-L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc] ==> dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc]
+          arg [-L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib] ==> dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib]
+          arg [-L/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib] ==> dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib]
+          arg [--build-id=none] ==> ignore
+          arg [CMakeFiles/cmTC_d2de9.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+        ignore line: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/bin/ld: warning: cannot find entry symbol _start]
+        ignore line: [ defaulting to 000100b4]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=hazard3-rp2350' '-mstrict-align' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_d2de9.elf' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mabi=ilp32' '-misa-spec=20191213' '-march=rv32imacb_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcb_zcmp_zba_zbb_zbkb_zbs_xh3bextm' '-mcmodel=medlow' '-dumpdir' 'cmTC_d2de9.elf.']
+        ignore line: []
+        ignore line: []
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../lib/gcc/riscv32-pico-elf/16.1.0/../../../../riscv32-pico-elf/lib] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/lib]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/../riscv32-pico-elf/lib] ==> [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/lib]
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: [/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:1328 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:174 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:33 (project)"
+    message: |
+      Checking whether the ASM compiler is GNU using "--version" matched "(GNU assembler)|(GCC)|(Free Software Foundation)":
+      riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+      Copyright (C) 2026 Free Software Foundation, Inc.
+      This is free software; see the source for copying conditions.  There is NO
+      warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:271 (include)"
+      - "CMakeLists.txt:33 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-gcc-ar-"
+      - "riscv32-pico-elf-gcc-ar-"
+      - "riscv32-pico-elf-gcc-ar"
+      - "riscv32-pico-elf-gcc-ar"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar-"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ar-"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ar-"
+      - "/app/bin/riscv32-pico-elf-gcc-ar-"
+      - "/usr/bin/riscv32-pico-elf-gcc-ar-"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ar-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ar-"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ar-"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ar-"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ar-"
+      - "/sbin/riscv32-pico-elf-gcc-ar-"
+      - "/bin/riscv32-pico-elf-gcc-ar-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ar-"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar-"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ar-"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ar-"
+      - "/app/bin/riscv32-pico-elf-gcc-ar-"
+      - "/usr/bin/riscv32-pico-elf-gcc-ar-"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ar-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ar-"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ar-"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ar-"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ar-"
+      - "/sbin/riscv32-pico-elf-gcc-ar-"
+      - "/bin/riscv32-pico-elf-gcc-ar-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ar-"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:271 (include)"
+      - "CMakeLists.txt:33 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-pico-elf-gcc-ranlib-"
+      - "riscv32-pico-elf-gcc-ranlib-"
+      - "riscv32-pico-elf-gcc-ranlib"
+      - "riscv32-pico-elf-gcc-ranlib"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/app/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/usr/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ranlib-"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ranlib-"
+      - "/sbin/riscv32-pico-elf-gcc-ranlib-"
+      - "/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-"
+      - "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/home/biarki/.local/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/home/biarki/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/app/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/usr/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-"
+      - "/usr/local/sbin/riscv32-pico-elf-gcc-ranlib-"
+      - "/usr/local/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/usr/sbin/riscv32-pico-elf-gcc-ranlib-"
+      - "/sbin/riscv32-pico-elf-gcc-ranlib-"
+      - "/bin/riscv32-pico-elf-gcc-ranlib-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/riscv32-pico-elf-gcc-ranlib-"
+    found: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/FindPython/Support.cmake:2244 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/FindPython3.cmake:699 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2350/boot_stage2/CMakeLists.txt:68 (find_package)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2350/boot_stage2/CMakeLists.txt:103 (pico_define_boot_stage2)"
+    mode: "program"
+    variable: "_Python3_EXECUTABLE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: false
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python3.15"
+      - "python3.14"
+      - "python3.13"
+      - "python3.12"
+      - "python3.11"
+      - "python3.10"
+      - "python3.9"
+      - "python3.8"
+      - "python3.7"
+      - "python3.6"
+      - "python3.5"
+      - "python3.4"
+      - "python3.3"
+      - "python3.2"
+      - "python3.1"
+      - "python3.0"
+      - "python3"
+      - "python"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/FindPython/Support.cmake:2256 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/FindPython3.cmake:699 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2350/boot_stage2/CMakeLists.txt:68 (find_package)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2350/boot_stage2/CMakeLists.txt:103 (pico_define_boot_stage2)"
+    mode: "program"
+    variable: "_Python3_EXECUTABLE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "python3.15"
+      - "python3.14"
+      - "python3.13"
+      - "python3.12"
+      - "python3.11"
+      - "python3.10"
+      - "python3.9"
+      - "python3.8"
+      - "python3.7"
+      - "python3.6"
+      - "python3.5"
+      - "python3.4"
+      - "python3.3"
+      - "python3.2"
+      - "python3.1"
+      - "python3.0"
+      - "python3"
+      - "python"
+    candidate_directories:
+      - "/home/biarki/.local/bin/bin/"
+      - "/home/biarki/.local/bin/Scripts/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/bin/"
+      - "/home/biarki/bin/Scripts/"
+      - "/home/biarki/bin/"
+      - "/app/bin/bin/"
+      - "/app/bin/Scripts/"
+      - "/app/bin/"
+      - "/usr/bin/bin/"
+      - "/usr/bin/Scripts/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/Scripts/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/Scripts/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/bin/"
+      - "/usr/local/sbin/Scripts/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/bin/"
+      - "/usr/local/bin/Scripts/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/bin/"
+      - "/usr/sbin/Scripts/"
+      - "/usr/sbin/"
+      - "/sbin/bin/"
+      - "/sbin/Scripts/"
+      - "/sbin/"
+      - "/bin/bin/"
+      - "/bin/Scripts/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/Scripts/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+      - "/usr/local/bin/bin/"
+      - "/usr/local/bin/Scripts/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/bin/"
+      - "/usr/local/sbin/Scripts/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/local/Scripts/"
+      - "/usr/local/"
+      - "/usr/bin/bin/"
+      - "/usr/bin/Scripts/"
+      - "/usr/bin/"
+      - "/usr/sbin/bin/"
+      - "/usr/sbin/Scripts/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/usr/Scripts/"
+      - "/usr/"
+      - "/bin/bin/"
+      - "/bin/Scripts/"
+      - "/bin/"
+      - "/sbin/bin/"
+      - "/sbin/Scripts/"
+      - "/sbin/"
+      - "/usr/X11R6/bin/bin/"
+      - "/usr/X11R6/bin/Scripts/"
+      - "/usr/X11R6/bin/"
+      - "/usr/X11R6/sbin/bin/"
+      - "/usr/X11R6/sbin/Scripts/"
+      - "/usr/X11R6/sbin/"
+      - "/usr/X11R6/bin/"
+      - "/usr/X11R6/Scripts/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/bin/bin/"
+      - "/usr/pkg/bin/Scripts/"
+      - "/usr/pkg/bin/"
+      - "/usr/pkg/sbin/bin/"
+      - "/usr/pkg/sbin/Scripts/"
+      - "/usr/pkg/sbin/"
+      - "/usr/pkg/bin/"
+      - "/usr/pkg/Scripts/"
+      - "/usr/pkg/"
+      - "/opt/bin/bin/"
+      - "/opt/bin/Scripts/"
+      - "/opt/bin/"
+      - "/opt/sbin/bin/"
+      - "/opt/sbin/Scripts/"
+      - "/opt/sbin/"
+      - "/opt/bin/"
+      - "/opt/Scripts/"
+      - "/opt/"
+    searched_directories:
+      - "/home/biarki/.local/bin/bin/python3.15"
+      - "/home/biarki/.local/bin/bin/python3.14"
+      - "/home/biarki/.local/bin/bin/python3.13"
+      - "/home/biarki/.local/bin/bin/python3.12"
+      - "/home/biarki/.local/bin/bin/python3.11"
+      - "/home/biarki/.local/bin/bin/python3.10"
+      - "/home/biarki/.local/bin/bin/python3.9"
+      - "/home/biarki/.local/bin/bin/python3.8"
+      - "/home/biarki/.local/bin/bin/python3.7"
+      - "/home/biarki/.local/bin/bin/python3.6"
+      - "/home/biarki/.local/bin/bin/python3.5"
+      - "/home/biarki/.local/bin/bin/python3.4"
+      - "/home/biarki/.local/bin/bin/python3.3"
+      - "/home/biarki/.local/bin/bin/python3.2"
+      - "/home/biarki/.local/bin/bin/python3.1"
+      - "/home/biarki/.local/bin/bin/python3.0"
+      - "/home/biarki/.local/bin/bin/python3"
+      - "/home/biarki/.local/bin/bin/python"
+      - "/home/biarki/.local/bin/Scripts/python3.15"
+      - "/home/biarki/.local/bin/Scripts/python3.14"
+      - "/home/biarki/.local/bin/Scripts/python3.13"
+      - "/home/biarki/.local/bin/Scripts/python3.12"
+      - "/home/biarki/.local/bin/Scripts/python3.11"
+      - "/home/biarki/.local/bin/Scripts/python3.10"
+      - "/home/biarki/.local/bin/Scripts/python3.9"
+      - "/home/biarki/.local/bin/Scripts/python3.8"
+      - "/home/biarki/.local/bin/Scripts/python3.7"
+      - "/home/biarki/.local/bin/Scripts/python3.6"
+      - "/home/biarki/.local/bin/Scripts/python3.5"
+      - "/home/biarki/.local/bin/Scripts/python3.4"
+      - "/home/biarki/.local/bin/Scripts/python3.3"
+      - "/home/biarki/.local/bin/Scripts/python3.2"
+      - "/home/biarki/.local/bin/Scripts/python3.1"
+      - "/home/biarki/.local/bin/Scripts/python3.0"
+      - "/home/biarki/.local/bin/Scripts/python3"
+      - "/home/biarki/.local/bin/Scripts/python"
+      - "/home/biarki/.local/bin/python3.15"
+      - "/home/biarki/.local/bin/python3.14"
+      - "/home/biarki/.local/bin/python3.13"
+      - "/home/biarki/.local/bin/python3.12"
+      - "/home/biarki/.local/bin/python3.11"
+      - "/home/biarki/.local/bin/python3.10"
+      - "/home/biarki/.local/bin/python3.9"
+      - "/home/biarki/.local/bin/python3.8"
+      - "/home/biarki/.local/bin/python3.7"
+      - "/home/biarki/.local/bin/python3.6"
+      - "/home/biarki/.local/bin/python3.5"
+      - "/home/biarki/.local/bin/python3.4"
+      - "/home/biarki/.local/bin/python3.3"
+      - "/home/biarki/.local/bin/python3.2"
+      - "/home/biarki/.local/bin/python3.1"
+      - "/home/biarki/.local/bin/python3.0"
+      - "/home/biarki/.local/bin/python3"
+      - "/home/biarki/.local/bin/python"
+      - "/home/biarki/bin/bin/python3.15"
+      - "/home/biarki/bin/bin/python3.14"
+      - "/home/biarki/bin/bin/python3.13"
+      - "/home/biarki/bin/bin/python3.12"
+      - "/home/biarki/bin/bin/python3.11"
+      - "/home/biarki/bin/bin/python3.10"
+      - "/home/biarki/bin/bin/python3.9"
+      - "/home/biarki/bin/bin/python3.8"
+      - "/home/biarki/bin/bin/python3.7"
+      - "/home/biarki/bin/bin/python3.6"
+      - "/home/biarki/bin/bin/python3.5"
+      - "/home/biarki/bin/bin/python3.4"
+      - "/home/biarki/bin/bin/python3.3"
+      - "/home/biarki/bin/bin/python3.2"
+      - "/home/biarki/bin/bin/python3.1"
+      - "/home/biarki/bin/bin/python3.0"
+      - "/home/biarki/bin/bin/python3"
+      - "/home/biarki/bin/bin/python"
+      - "/home/biarki/bin/Scripts/python3.15"
+      - "/home/biarki/bin/Scripts/python3.14"
+      - "/home/biarki/bin/Scripts/python3.13"
+      - "/home/biarki/bin/Scripts/python3.12"
+      - "/home/biarki/bin/Scripts/python3.11"
+      - "/home/biarki/bin/Scripts/python3.10"
+      - "/home/biarki/bin/Scripts/python3.9"
+      - "/home/biarki/bin/Scripts/python3.8"
+      - "/home/biarki/bin/Scripts/python3.7"
+      - "/home/biarki/bin/Scripts/python3.6"
+      - "/home/biarki/bin/Scripts/python3.5"
+      - "/home/biarki/bin/Scripts/python3.4"
+      - "/home/biarki/bin/Scripts/python3.3"
+      - "/home/biarki/bin/Scripts/python3.2"
+      - "/home/biarki/bin/Scripts/python3.1"
+      - "/home/biarki/bin/Scripts/python3.0"
+      - "/home/biarki/bin/Scripts/python3"
+      - "/home/biarki/bin/Scripts/python"
+      - "/home/biarki/bin/python3.15"
+      - "/home/biarki/bin/python3.14"
+      - "/home/biarki/bin/python3.13"
+      - "/home/biarki/bin/python3.12"
+      - "/home/biarki/bin/python3.11"
+      - "/home/biarki/bin/python3.10"
+      - "/home/biarki/bin/python3.9"
+      - "/home/biarki/bin/python3.8"
+      - "/home/biarki/bin/python3.7"
+      - "/home/biarki/bin/python3.6"
+      - "/home/biarki/bin/python3.5"
+      - "/home/biarki/bin/python3.4"
+      - "/home/biarki/bin/python3.3"
+      - "/home/biarki/bin/python3.2"
+      - "/home/biarki/bin/python3.1"
+      - "/home/biarki/bin/python3.0"
+      - "/home/biarki/bin/python3"
+      - "/home/biarki/bin/python"
+      - "/app/bin/bin/python3.15"
+      - "/app/bin/bin/python3.14"
+      - "/app/bin/bin/python3.13"
+      - "/app/bin/bin/python3.12"
+      - "/app/bin/bin/python3.11"
+      - "/app/bin/bin/python3.10"
+      - "/app/bin/bin/python3.9"
+      - "/app/bin/bin/python3.8"
+      - "/app/bin/bin/python3.7"
+      - "/app/bin/bin/python3.6"
+      - "/app/bin/bin/python3.5"
+      - "/app/bin/bin/python3.4"
+      - "/app/bin/bin/python3.3"
+      - "/app/bin/bin/python3.2"
+      - "/app/bin/bin/python3.1"
+      - "/app/bin/bin/python3.0"
+      - "/app/bin/bin/python3"
+      - "/app/bin/bin/python"
+      - "/app/bin/Scripts/python3.15"
+      - "/app/bin/Scripts/python3.14"
+      - "/app/bin/Scripts/python3.13"
+      - "/app/bin/Scripts/python3.12"
+      - "/app/bin/Scripts/python3.11"
+      - "/app/bin/Scripts/python3.10"
+      - "/app/bin/Scripts/python3.9"
+      - "/app/bin/Scripts/python3.8"
+      - "/app/bin/Scripts/python3.7"
+      - "/app/bin/Scripts/python3.6"
+      - "/app/bin/Scripts/python3.5"
+      - "/app/bin/Scripts/python3.4"
+      - "/app/bin/Scripts/python3.3"
+      - "/app/bin/Scripts/python3.2"
+      - "/app/bin/Scripts/python3.1"
+      - "/app/bin/Scripts/python3.0"
+      - "/app/bin/Scripts/python3"
+      - "/app/bin/Scripts/python"
+      - "/app/bin/python3.15"
+      - "/app/bin/python3.14"
+      - "/app/bin/python3.13"
+      - "/app/bin/python3.12"
+      - "/app/bin/python3.11"
+      - "/app/bin/python3.10"
+      - "/app/bin/python3.9"
+      - "/app/bin/python3.8"
+      - "/app/bin/python3.7"
+      - "/app/bin/python3.6"
+      - "/app/bin/python3.5"
+      - "/app/bin/python3.4"
+      - "/app/bin/python3.3"
+      - "/app/bin/python3.2"
+      - "/app/bin/python3.1"
+      - "/app/bin/python3.0"
+      - "/app/bin/python3"
+      - "/app/bin/python"
+      - "/usr/bin/bin/python3.15"
+      - "/usr/bin/bin/python3.14"
+      - "/usr/bin/bin/python3.13"
+      - "/usr/bin/bin/python3.12"
+      - "/usr/bin/bin/python3.11"
+      - "/usr/bin/bin/python3.10"
+      - "/usr/bin/bin/python3.9"
+      - "/usr/bin/bin/python3.8"
+      - "/usr/bin/bin/python3.7"
+      - "/usr/bin/bin/python3.6"
+      - "/usr/bin/bin/python3.5"
+      - "/usr/bin/bin/python3.4"
+      - "/usr/bin/bin/python3.3"
+      - "/usr/bin/bin/python3.2"
+      - "/usr/bin/bin/python3.1"
+      - "/usr/bin/bin/python3.0"
+      - "/usr/bin/bin/python3"
+      - "/usr/bin/bin/python"
+      - "/usr/bin/Scripts/python3.15"
+      - "/usr/bin/Scripts/python3.14"
+      - "/usr/bin/Scripts/python3.13"
+      - "/usr/bin/Scripts/python3.12"
+      - "/usr/bin/Scripts/python3.11"
+      - "/usr/bin/Scripts/python3.10"
+      - "/usr/bin/Scripts/python3.9"
+      - "/usr/bin/Scripts/python3.8"
+      - "/usr/bin/Scripts/python3.7"
+      - "/usr/bin/Scripts/python3.6"
+      - "/usr/bin/Scripts/python3.5"
+      - "/usr/bin/Scripts/python3.4"
+      - "/usr/bin/Scripts/python3.3"
+      - "/usr/bin/Scripts/python3.2"
+      - "/usr/bin/Scripts/python3.1"
+      - "/usr/bin/Scripts/python3.0"
+      - "/usr/bin/Scripts/python3"
+      - "/usr/bin/Scripts/python"
+      - "/usr/bin/python3.15"
+    found: "/usr/bin/python3.14"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_thread_local/CMakeLists.txt:53 (try_compile)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_thread_local/CMakeLists.txt:85 (pico_detect_tls_type)"
+    directories:
+      source: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/pico-sdk/src/rp2_common/pico_thread_local/CMakeFiles/CMakeTmp"
+      binary: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/pico-sdk/src/rp2_common/pico_thread_local/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "-mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec"
+      CMAKE_C_FLAGS_DEBUG: "-Og -g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1/cmake"
+      PICO_SDK_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1"
+    buildResult:
+      variable: "CAN_COMPILE_TLS"
+      cached: true
+      stdout: |
+        Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/pico-sdk/src/rp2_common/pico_thread_local/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/ninja -v cmTC_251dd
+        [1/2] /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc   -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec  -std=gnu11 -o CMakeFiles/cmTC_251dd.dir/tls_check.c.o -c /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/pico-sdk/src/rp2_common/pico_thread_local/tls_check.c
+        [2/2] : && /usr/bin/cmake -E rm -f libcmTC_251dd.a && /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ar qc libcmTC_251dd.a  CMakeFiles/cmTC_251dd.dir/tls_check.c.o && /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ranlib libcmTC_251dd.a && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_clib_interface/CMakeLists.txt:64 (try_compile)"
+    directories:
+      source: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/pico-sdk/src/rp2_common/pico_clib_interface/CMakeFiles/CMakeTmp"
+      binary: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/pico-sdk/src/rp2_common/pico_clib_interface/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "-mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec"
+      CMAKE_C_FLAGS_DEBUG: "-Og -g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1/cmake"
+      PICO_SDK_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1"
+    buildResult:
+      variable: "CLIB_MATCHED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/pico-sdk/src/rp2_common/pico_clib_interface/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/ninja -v cmTC_53b7b
+        [1/2] /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc -Dnewlib=1  -mcpu=hazard3-rp2350  -mstrict-align -ftls-model=local-exec  -std=gnu11 -o CMakeFiles/cmTC_53b7b.dir/clib_check.c.o -c /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/pico-sdk/src/rp2_common/pico_clib_interface/clib_check.c
+        [2/2] : && /usr/bin/cmake -E rm -f libcmTC_53b7b.a && /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ar qc libcmTC_53b7b.a  CMakeFiles/cmTC_53b7b.dir/clib_check.c.o && /home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ranlib libcmTC_53b7b.a && :
+        
+      exitCode: 0
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/FindDoxygen.cmake:771 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/FindDoxygen.cmake:956 (_Doxygen_find_doxygen)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/docs/CMakeLists.txt:1 (find_package)"
+    mode: "program"
+    variable: "DOXYGEN_EXECUTABLE"
+    description: "Doxygen documentation generation tool (https://www.doxygen.nl)"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "doxygen"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/usr/"
+      - "/bin/"
+      - "/sbin/"
+      - "/usr/X11R6/bin/"
+      - "/usr/X11R6/sbin/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/bin/"
+      - "/usr/pkg/sbin/"
+      - "/usr/pkg/"
+      - "/opt/bin/"
+      - "/opt/sbin/"
+      - "/opt/"
+      - "/Applications/Doxygen.app/Contents/Resources/"
+      - "/Applications/Doxygen.app/Contents/MacOS/"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/"
+    searched_directories:
+      - "/home/biarki/.local/bin/doxygen"
+      - "/home/biarki/bin/doxygen"
+      - "/app/bin/doxygen"
+    found: "/usr/bin/doxygen"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/FindDoxygen.cmake:859 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/FindDoxygen.cmake:960 (_Doxygen_find_dot)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/docs/CMakeLists.txt:1 (find_package)"
+    mode: "program"
+    variable: "DOXYGEN_DOT_EXECUTABLE"
+    description: "Dot tool for use with Doxygen"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "dot"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/usr/"
+      - "/bin/"
+      - "/sbin/"
+      - "/usr/X11R6/bin/"
+      - "/usr/X11R6/sbin/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/bin/"
+      - "/usr/pkg/sbin/"
+      - "/usr/pkg/"
+      - "/opt/bin/"
+      - "/opt/sbin/"
+      - "/opt/"
+      - "/ATT/Graphviz/bin/"
+      - "C:/Program Files/ATT/Graphviz/bin/"
+      - "/Applications/Graphviz.app/Contents/MacOS/"
+      - "/Applications/Utilities/Graphviz.app/Contents/MacOS/"
+      - "/Applications/Doxygen.app/Contents/Resources/"
+      - "/Applications/Doxygen.app/Contents/MacOS/"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/"
+    searched_directories:
+      - "/home/biarki/.local/bin/dot"
+      - "/home/biarki/bin/dot"
+      - "/app/bin/dot"
+      - "/usr/bin/dot"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/dot"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/dot"
+      - "/usr/local/sbin/dot"
+      - "/usr/local/bin/dot"
+      - "/usr/sbin/dot"
+      - "/sbin/dot"
+      - "/bin/dot"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/dot"
+      - "/usr/local/bin/dot"
+      - "/usr/local/sbin/dot"
+      - "/usr/local/dot"
+      - "/usr/bin/dot"
+      - "/usr/sbin/dot"
+      - "/usr/dot"
+      - "/bin/dot"
+      - "/sbin/dot"
+      - "/usr/X11R6/bin/dot"
+      - "/usr/X11R6/sbin/dot"
+      - "/usr/X11R6/dot"
+      - "/usr/pkg/bin/dot"
+      - "/usr/pkg/sbin/dot"
+      - "/usr/pkg/dot"
+      - "/opt/bin/dot"
+      - "/opt/sbin/dot"
+      - "/opt/dot"
+      - "/ATT/Graphviz/bin/dot"
+      - "C:/Program Files/ATT/Graphviz/bin/dot"
+      - "/Applications/Graphviz.app/Contents/MacOS/dot"
+      - "/Applications/Utilities/Graphviz.app/Contents/MacOS/dot"
+      - "/Applications/Doxygen.app/Contents/Resources/dot"
+      - "/Applications/Doxygen.app/Contents/MacOS/dot"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/dot"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/dot"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0"
+...

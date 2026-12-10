@@ -1,0 +1,21 @@
+# ninja log v7
+0	16	1796803306600654060	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-mkdir	76b6f695e189d01a
+0	16	1796803306600654060	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-mkdir	76b6f695e189d01a
+16	953	1796803307537646889	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-download	c2cff76f7e124e94
+16	953	1796803307537646889	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-download	c2cff76f7e124e94
+953	1412	1796803307538646881	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-update	95c1f899b053cea3
+953	1412	1796803307538646881	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-update	95c1f899b053cea3
+1412	1426	1796803308010643269	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-patch	5fd57dd9672c7a30
+1412	1426	1796803308010643269	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-patch	5fd57dd9672c7a30
+1426	1440	1796803308024643162	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-configure	74f4dee8f0622143
+1426	1440	1796803308024643162	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-configure	74f4dee8f0622143
+1440	1453	1796803308037643062	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-build	9f4fcf322f654c81
+1440	1453	1796803308037643062	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-build	9f4fcf322f654c81
+1453	1467	1796803308051642955	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-install	859e2e45184ecd3e
+1453	1467	1796803308051642955	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-install	859e2e45184ecd3e
+1467	1481	1796803308065642848	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-test	8e1e0f25553e09d2
+1467	1481	1796803308065642848	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-test	8e1e0f25553e09d2
+1481	1500	1796803308084642703	CMakeFiles/pico_extras-populate-complete	65b6ca344574dc1
+1481	1500	1796803308084642703	pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-done	65b6ca344574dc1
+1481	1500	1796803308084642703	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/CMakeFiles/pico_extras-populate-complete	65b6ca344574dc1
+1481	1500	1796803308084642703	/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/pico_extras-populate-prefix/src/pico_extras-populate-stamp/pico_extras-populate-done	65b6ca344574dc1

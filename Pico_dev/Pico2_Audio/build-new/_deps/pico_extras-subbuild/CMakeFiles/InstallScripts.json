@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-new/_deps/pico_extras-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
