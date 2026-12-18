@@ -57,6 +57,12 @@ lrclk_high_loop:
     set y, 30 side 0
     jmp y-- lrclk_low side 0
 
+.program gpio_clock
+.wrap_target
+    set pins, 1
+    set pins, 0
+.wrap
+
 % c-sdk {
 
 static inline void audio_i2s_program_init(PIO pio, uint sm, uint offset, uint data_pin, uint bclk_pin) {

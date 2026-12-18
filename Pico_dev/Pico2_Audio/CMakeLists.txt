@@ -67,6 +67,7 @@ target_link_libraries(Pico2_Audio
         hardware_adc
         hardware_clocks
         hardware_dma
+        hardware_i2c
         hardware_pio
         )
 
