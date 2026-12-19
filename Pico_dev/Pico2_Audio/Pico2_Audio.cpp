@@ -15,6 +15,7 @@
 #include "hardware/clocks.h"
 #include "hardware/i2c.h"
 #include "audio_i2s.pio.h"
+#include <string.h>
 
 #define SINE_WAVE_TABLE_LEN 2048
 #define SAMPLES_PER_BUFFER 256
@@ -86,18 +87,43 @@ static void lcd_write_command(uint8_t command) {
     lcd_i2c_write(payload, sizeof(payload));
 }
 
-static void lcd_write_string(const char *text) {
-    uint8_t payload[LCD_COLUMNS + 1] = {0x40};
-    size_t length = 0;
-    while (length < LCD_COLUMNS && text[length] != '\0') {
-        ++length;
+static void lcd_format_line(char *output, const char *text) {
+    size_t i = 0;
+    for (; i < LCD_COLUMNS && text[i] != '\0'; ++i) {
+        output[i] = text[i];
     }
+    for (; i < LCD_COLUMNS; ++i) {
+        output[i] = ' ';
+    }
+}
 
-    lcd_write_command(0x80);
+static void lcd_write_line(const char *text, uint8_t address) {
+    uint8_t payload[LCD_COLUMNS + 1] = {0x40};
+    lcd_write_command(address);
     for (size_t i = 0; i < LCD_COLUMNS; ++i) {
-        payload[i + 1] = i < length ? (uint8_t)text[i] : ' ';
+        payload[i + 1] = (uint8_t)text[i];
     }
     lcd_i2c_write(payload, sizeof(payload));
+}
+
+static void lcd_write_lines(const char *line1, const char *line2) {
+    static char previous_line1[LCD_COLUMNS] = {};
+    static char previous_line2[LCD_COLUMNS] = {};
+    char formatted_line1[LCD_COLUMNS];
+    char formatted_line2[LCD_COLUMNS];
+
+    lcd_format_line(formatted_line1, line1);
+    lcd_format_line(formatted_line2, line2);
+    if (memcmp(formatted_line1, previous_line1, LCD_COLUMNS) == 0 &&
+        memcmp(formatted_line2, previous_line2, LCD_COLUMNS) == 0) {
+        return;
+    }
+
+    lcd_write_line(formatted_line1, 0x80);
+    lcd_write_line(formatted_line2, 0xC0);
+
+    memcpy(previous_line1, formatted_line1, LCD_COLUMNS);
+    memcpy(previous_line2, formatted_line2, LCD_COLUMNS);
 }
 
 static void init_display() {
@@ -213,7 +239,7 @@ int main()
 
     while (true) {
         poll_potentiometers();
-        lcd_write_string("Hello World!");
+        lcd_write_lines("Hello World!", "by Biarki");
 
         struct audio_buffer *buffer = take_audio_buffer(ap, true);
         int16_t *samples = (int16_t *)buffer->buffer->bytes;
