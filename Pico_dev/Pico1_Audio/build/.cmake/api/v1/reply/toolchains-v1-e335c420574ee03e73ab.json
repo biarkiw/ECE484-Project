@@ -1,0 +1,108 @@
+{
+	"kind" : "toolchains",
+	"toolchains" : 
+	[
+		{
+			"compiler" : 
+			{
+				"id" : "GNU",
+				"implicit" : {},
+				"path" : "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc",
+				"version" : ""
+			},
+			"language" : "ASM",
+			"sourceFileExtensions" : 
+			[
+				"s",
+				"S",
+				"asm"
+			]
+		},
+		{
+			"compiler" : 
+			{
+				"id" : "GNU",
+				"implicit" : 
+				{
+					"includeDirectories" : 
+					[
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include-fixed",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include"
+					],
+					"linkDirectories" : 
+					[
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib"
+					],
+					"linkFrameworkDirectories" : [],
+					"linkLibraries" : []
+				},
+				"path" : "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc",
+				"version" : "15.2.1"
+			},
+			"language" : "C",
+			"sourceFileExtensions" : 
+			[
+				"c",
+				"m"
+			]
+		},
+		{
+			"compiler" : 
+			{
+				"id" : "GNU",
+				"implicit" : 
+				{
+					"includeDirectories" : 
+					[
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1/backward",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include-fixed",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include"
+					],
+					"linkDirectories" : 
+					[
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc",
+						"/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib"
+					],
+					"linkFrameworkDirectories" : [],
+					"linkLibraries" : []
+				},
+				"path" : "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++",
+				"version" : "15.2.1"
+			},
+			"language" : "CXX",
+			"sourceFileExtensions" : 
+			[
+				"C",
+				"M",
+				"c++",
+				"cc",
+				"cpp",
+				"cxx",
+				"mm",
+				"mpp",
+				"CPP",
+				"ixx",
+				"cppm",
+				"ccm",
+				"cxxm",
+				"c++m"
+			]
+		}
+	],
+	"version" : 
+	{
+		"major" : 1,
+		"minor" : 1
+	}
+}

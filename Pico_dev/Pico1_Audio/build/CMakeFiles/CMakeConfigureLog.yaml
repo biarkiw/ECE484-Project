@@ -3909,3 +3909,2333 @@ events:
         - "C:/Program Files (x86)/Pico1_Audio"
       CMAKE_FIND_ROOT_PATH: "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/FindGit.cmake:111 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:1889 (find_package)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:1622 (__FetchContent_populateSubbuild)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:2160:EVAL:2 (__FetchContent_doPopulation)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:2160 (cmake_language)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:1993:EVAL:1 (__FetchContent_Populate)"
+      - "/usr/share/cmake-4.4/Modules/FetchContent.cmake:1993 (cmake_language)"
+      - "pico_extras_import.cmake:35 (FetchContent_Populate)"
+      - "CMakeLists.txt:33 (include)"
+    mode: "program"
+    variable: "GIT_EXECUTABLE"
+    description: "Git command line client"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "git"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.local/bin/git"
+      - "/home/biarki/bin/git"
+      - "/app/bin/git"
+    found: "/usr/bin/git"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.local/bin/uname"
+      - "/home/biarki/bin/uname"
+      - "/app/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:12 (find_program)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_gcc_common.cmake:25 (pico_find_compiler_with_triples)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_arm_gcc_common.cmake:20 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_arm_cortex_m0plus_gcc.cmake:7 (include)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:152 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "PICO_COMPILER_CC"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:12 (find_program)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_gcc_common.cmake:27 (pico_find_compiler_with_triples)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_arm_gcc_common.cmake:20 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_arm_cortex_m0plus_gcc.cmake:7 (include)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:152 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "PICO_COMPILER_CXX"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-g++"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:12 (find_program)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_gcc_common.cmake:29 (pico_find_compiler_with_triples)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_arm_gcc_common.cmake:20 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_arm_cortex_m0plus_gcc.cmake:7 (include)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:152 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "PICO_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-objcopy"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-objcopy"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:12 (find_program)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/find_compiler.cmake:39 (pico_find_compiler)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_gcc_common.cmake:30 (pico_find_compiler_with_triples)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/util/pico_arm_gcc_common.cmake:20 (include)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_arm_cortex_m0plus_gcc.cmake:7 (include)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:152 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "PICO_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-objdump"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-objdump"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake:213 (message)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      The target system is: PICO -  - cortex-m0plus
+      The host system is: Linux - 7.3.9-300.fc45.x86_64 - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake:5 (find_program)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Program used to build from build.ninja files."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ninja-build"
+      - "ninja"
+      - "samu"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.local/bin/ninja-build"
+      - "/home/biarki/.local/bin/ninja"
+      - "/home/biarki/.local/bin/samu"
+      - "/home/biarki/bin/ninja-build"
+      - "/home/biarki/bin/ninja"
+      - "/home/biarki/bin/samu"
+      - "/app/bin/ninja-build"
+      - "/app/bin/ninja"
+      - "/app/bin/samu"
+      - "/usr/bin/ninja-build"
+    found: "/usr/bin/ninja"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/usr/share/cmake-4.4/Modules/"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/"
+    found: "/usr/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc 
+      Build flags: -mcpu=cortex-m0plus;-mthumb;-mfloat-abi=soft;-ftls-model=local-exec
+      Id flags:  
+      
+      The output was:
+      1
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-exit.o): in function `exit':
+      exit.c:(.text.exit+0x16): undefined reference to `_exit'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_exit): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-exit.o)
+      exit.c:(.text.exit+0x16): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-closer.o): in function `_close_r':
+      closer.c:(.text._close_r+0xc): undefined reference to `_close'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_close): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-closer.o)
+      closer.c:(.text._close_r+0xc): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+      lseekr.c:(.text._lseek_r+0x10): undefined reference to `_lseek'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_lseek): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-lseekr.o)
+      lseekr.c:(.text._lseek_r+0x10): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-readr.o): in function `_read_r':
+      readr.c:(.text._read_r+0x10): undefined reference to `_read'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_read): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-readr.o)
+      readr.c:(.text._read_r+0x10): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-writer.o): in function `_write_r':
+      writer.c:(.text._write_r+0x10): undefined reference to `_write'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_write): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-writer.o)
+      writer.c:(.text._write_r+0x10): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-sbrkr.o): in function `_sbrk_r':
+      sbrkr.c:(.text._sbrk_r+0xc): undefined reference to `_sbrk'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_sbrk): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-sbrkr.o)
+      sbrkr.c:(.text._sbrk_r+0xc): dangerous relocation: unsupported relocation
+      collect2: error: ld returned 1 exit status
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/usr/share/cmake-4.4/Modules/"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/"
+    found: "/usr/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc 
+      Build flags: -mcpu=cortex-m0plus;-mthumb;-mfloat-abi=soft;-ftls-model=local-exec
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.o"
+      
+      The C compiler identification is GNU, found in:
+        /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/4.4.5/CompilerIdC/CMakeCCompilerId.o
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-ar"
+      - "ar"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-ranlib"
+      - "ranlib"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-strip"
+      - "strip"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-strip"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-ld"
+      - "ld"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ld"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-nm"
+      - "nm"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-nm"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-readelf"
+      - "readelf"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-readelf"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-dlltool"
+      - "dlltool"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-dlltool"
+      - "/home/biarki/.local/bin/arm-none-eabi-dlltool"
+      - "/home/biarki/bin/arm-none-eabi-dlltool"
+      - "/app/bin/arm-none-eabi-dlltool"
+      - "/usr/bin/arm-none-eabi-dlltool"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-dlltool"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-dlltool"
+      - "/usr/local/sbin/arm-none-eabi-dlltool"
+      - "/usr/local/bin/arm-none-eabi-dlltool"
+      - "/usr/sbin/arm-none-eabi-dlltool"
+      - "/sbin/arm-none-eabi-dlltool"
+      - "/bin/arm-none-eabi-dlltool"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-dlltool"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/dlltool"
+      - "/home/biarki/.local/bin/dlltool"
+      - "/home/biarki/bin/dlltool"
+      - "/app/bin/dlltool"
+      - "/usr/bin/dlltool"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/dlltool"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/sbin/dlltool"
+      - "/sbin/dlltool"
+      - "/bin/dlltool"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-addr2line"
+      - "addr2line"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-tapi"
+      - "tapi"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-tapi"
+      - "/home/biarki/.local/bin/arm-none-eabi-tapi"
+      - "/home/biarki/bin/arm-none-eabi-tapi"
+      - "/app/bin/arm-none-eabi-tapi"
+      - "/usr/bin/arm-none-eabi-tapi"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-tapi"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-tapi"
+      - "/usr/local/sbin/arm-none-eabi-tapi"
+      - "/usr/local/bin/arm-none-eabi-tapi"
+      - "/usr/sbin/arm-none-eabi-tapi"
+      - "/sbin/arm-none-eabi-tapi"
+      - "/bin/arm-none-eabi-tapi"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-tapi"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/tapi"
+      - "/home/biarki/.local/bin/tapi"
+      - "/home/biarki/bin/tapi"
+      - "/app/bin/tapi"
+      - "/usr/bin/tapi"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/tapi"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/sbin/tapi"
+      - "/sbin/tapi"
+      - "/bin/tapi"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ar-15.2"
+      - "arm-none-eabi-gcc-ar-15"
+      - "arm-none-eabi-gcc-ar15"
+      - "arm-none-eabi-gcc-ar"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/app/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/usr/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ar-15.2"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-15.2"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-15.2"
+      - "/sbin/arm-none-eabi-gcc-ar-15.2"
+      - "/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ar-15.2"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar-15"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ar-15"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ar-15"
+      - "/app/bin/arm-none-eabi-gcc-ar-15"
+      - "/usr/bin/arm-none-eabi-gcc-ar-15"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ar-15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ar-15"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-15"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-15"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-15"
+      - "/sbin/arm-none-eabi-gcc-ar-15"
+      - "/bin/arm-none-eabi-gcc-ar-15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ar-15"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar15"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ar15"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ar15"
+      - "/app/bin/arm-none-eabi-gcc-ar15"
+      - "/usr/bin/arm-none-eabi-gcc-ar15"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ar15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ar15"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar15"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar15"
+      - "/usr/sbin/arm-none-eabi-gcc-ar15"
+      - "/sbin/arm-none-eabi-gcc-ar15"
+      - "/bin/arm-none-eabi-gcc-ar15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ar15"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ranlib-15.2"
+      - "arm-none-eabi-gcc-ranlib-15"
+      - "arm-none-eabi-gcc-ranlib15"
+      - "arm-none-eabi-gcc-ranlib"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/app/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ranlib-15.2"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/sbin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ranlib-15.2"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/app/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ranlib-15"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-15"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-15"
+      - "/sbin/arm-none-eabi-gcc-ranlib-15"
+      - "/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ranlib-15"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib15"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ranlib15"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ranlib15"
+      - "/app/bin/arm-none-eabi-gcc-ranlib15"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib15"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ranlib15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ranlib15"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib15"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib15"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib15"
+      - "/sbin/arm-none-eabi-gcc-ranlib15"
+      - "/bin/arm-none-eabi-gcc-ranlib15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ranlib15"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/usr/share/cmake-4.4/Modules/"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/"
+    found: "/usr/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++ 
+      Build flags: -mcpu=cortex-m0plus;-mthumb;-mfloat-abi=soft;-ftls-model=local-exec
+      Id flags:  
+      
+      The output was:
+      1
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-exit.o): in function `exit':
+      exit.c:(.text.exit+0x16): undefined reference to `_exit'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_exit): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-exit.o)
+      exit.c:(.text.exit+0x16): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-closer.o): in function `_close_r':
+      closer.c:(.text._close_r+0xc): undefined reference to `_close'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_close): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-closer.o)
+      closer.c:(.text._close_r+0xc): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-lseekr.o): in function `_lseek_r':
+      lseekr.c:(.text._lseek_r+0x10): undefined reference to `_lseek'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_lseek): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-lseekr.o)
+      lseekr.c:(.text._lseek_r+0x10): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-readr.o): in function `_read_r':
+      readr.c:(.text._read_r+0x10): undefined reference to `_read'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_read): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-readr.o)
+      readr.c:(.text._read_r+0x10): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-writer.o): in function `_write_r':
+      writer.c:(.text._write_r+0x10): undefined reference to `_write'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_write): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-writer.o)
+      writer.c:(.text._write_r+0x10): dangerous relocation: unsupported relocation
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-sbrkr.o): in function `_sbrk_r':
+      sbrkr.c:(.text._sbrk_r+0xc): undefined reference to `_sbrk'
+      /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: (_sbrk): Unknown destination type (ARM/Thumb) in /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a(libc_a-sbrkr.o)
+      sbrkr.c:(.text._sbrk_r+0xc): dangerous relocation: unsupported relocation
+      collect2: error: ld returned 1 exit status
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/usr/share/cmake-4.4/Modules/"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/cmake/"
+    found: "/usr/share/cmake-4.4/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++ 
+      Build flags: -mcpu=cortex-m0plus;-mthumb;-mfloat-abi=soft;-ftls-model=local-exec
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.o"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/4.4.5/CompilerIdCXX/CMakeCXXCompilerId.o
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ar-15.2"
+      - "arm-none-eabi-gcc-ar-15"
+      - "arm-none-eabi-gcc-ar15"
+      - "arm-none-eabi-gcc-ar"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/app/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/usr/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ar-15.2"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-15.2"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-15.2"
+      - "/sbin/arm-none-eabi-gcc-ar-15.2"
+      - "/bin/arm-none-eabi-gcc-ar-15.2"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ar-15.2"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar-15"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ar-15"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ar-15"
+      - "/app/bin/arm-none-eabi-gcc-ar-15"
+      - "/usr/bin/arm-none-eabi-gcc-ar-15"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ar-15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ar-15"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-15"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-15"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-15"
+      - "/sbin/arm-none-eabi-gcc-ar-15"
+      - "/bin/arm-none-eabi-gcc-ar-15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ar-15"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar15"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ar15"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ar15"
+      - "/app/bin/arm-none-eabi-gcc-ar15"
+      - "/usr/bin/arm-none-eabi-gcc-ar15"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ar15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ar15"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar15"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar15"
+      - "/usr/sbin/arm-none-eabi-gcc-ar15"
+      - "/sbin/arm-none-eabi-gcc-ar15"
+      - "/bin/arm-none-eabi-gcc-ar15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ar15"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ranlib-15.2"
+      - "arm-none-eabi-gcc-ranlib-15"
+      - "arm-none-eabi-gcc-ranlib15"
+      - "arm-none-eabi-gcc-ranlib"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/app/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ranlib-15.2"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/sbin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/bin/arm-none-eabi-gcc-ranlib-15.2"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ranlib-15.2"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/app/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ranlib-15"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-15"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-15"
+      - "/sbin/arm-none-eabi-gcc-ranlib-15"
+      - "/bin/arm-none-eabi-gcc-ranlib-15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ranlib-15"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib15"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ranlib15"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ranlib15"
+      - "/app/bin/arm-none-eabi-gcc-ranlib15"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib15"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ranlib15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ranlib15"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib15"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib15"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib15"
+      - "/sbin/arm-none-eabi-gcc-ranlib15"
+      - "/bin/arm-none-eabi-gcc-ranlib15"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ranlib15"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/CMakeScratch/TryCompile-cmGMkB"
+      binary: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/CMakeScratch/TryCompile-cmGMkB"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "-mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec"
+      CMAKE_C_FLAGS_DEBUG: "-Og -g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1/cmake"
+      PICO_SDK_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/CMakeScratch/TryCompile-cmGMkB'
+        
+        Run Build Command(s): /usr/bin/ninja -v cmTC_746a9
+        [1/2] /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc   -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec  -std=gnu11   -v -o CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-4.4/Modules/CMakeCCompilerABI.c
+        Using built-in specs.
+        COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc
+        Target: arm-none-eabi
+        Configured with: /data/jenkins/workspace/GNU-toolchain/arm-15/src/gcc/configure --target=arm-none-eabi --prefix=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install --with-gmp=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpfr=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpc=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-isl=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --disable-shared --disable-nls --disable-threads --enable-checking=release --enable-languages=c,c++,fortran --with-newlib --with-gnu-as --with-headers=yes --with-gnu-ld --with-native-system-header-dir=/include --with-sysroot=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install/arm-none-eabi --with-bugurl=https://gitlab.arm.com/tooling/gnu-devtools-for-arm/-/issues/ --with-multilib-list=aprofile,rmprofile --with-pkgversion='Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.1 20251203 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_746a9.dir/'
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/cc1 -quiet -v -imultilib thumb/v6-m/nofp -iprefix /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/ -isysroot /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi -D__USES_INITFINI__ /usr/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_746a9.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -mlibarch=armv6s-m -march=armv6s-m -std=gnu11 -version -ftls-model=local-exec -o /tmp/ccF71yrL.s
+        GNU C11 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) version 15.2.1 20251203 (arm-none-eabi)
+        	compiled by GNU C version 9.2.1 20191120 (Red Hat 9.2.1-2), GMP version 6.2.1, MPFR version 3.1.6, MPC version 1.0.3, isl version isl-0.15-1-g835ea3a-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/include"
+        ignoring nonexistent directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/usr/local/include"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/include-fixed"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include
+        End of search list.
+        Compiler executable checksum: b188e82d73c14327741f71b398212fe0
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_746a9.dir/'
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/as -v -march=armv6s-m -mfloat-abi=soft -meabi=5 -o CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o /tmp/ccF71yrL.s
+        GNU assembler version 2.45.1 (arm-none-eabi) using BFD version (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 2.45.1.20251203
+        COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/
+        LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.'
+        [2/2] : && /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec -Wl,--build-id=none -nostdlib  -v CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o -o cmTC_746a9.elf   && :
+        Using built-in specs.
+        COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc
+        COLLECT_LTO_WRAPPER=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper
+        Target: arm-none-eabi
+        Configured with: /data/jenkins/workspace/GNU-toolchain/arm-15/src/gcc/configure --target=arm-none-eabi --prefix=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install --with-gmp=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpfr=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpc=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-isl=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --disable-shared --disable-nls --disable-threads --enable-checking=release --enable-languages=c,c++,fortran --with-newlib --with-gnu-as --with-headers=yes --with-gnu-ld --with-native-system-header-dir=/include --with-sysroot=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install/arm-none-eabi --with-bugurl=https://gitlab.arm.com/tooling/gnu-devtools-for-arm/-/issues/ --with-multilib-list=aprofile,rmprofile --with-pkgversion='Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.1 20251203 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 
+        COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/
+        LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_746a9.elf' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'cmTC_746a9.elf.'
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/collect2 -plugin /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/liblto_plugin.so -plugin-opt=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccGGwfyj.res --sysroot=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi -X -o cmTC_746a9.elf -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1 -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib --build-id=none CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o
+        /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: warning: cannot find entry symbol _start; defaulting to 00008000
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_746a9.elf' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'cmTC_746a9.elf.'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include]
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed]
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include]
+        end of search list found
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include-fixed]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include]
+        implicit include dirs: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include-fixed;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
+        ignore line: [Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/CMakeScratch/TryCompile-cmGMkB']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/ninja -v cmTC_746a9]
+        ignore line: [[1/2] /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc   -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec  -std=gnu11   -v -o CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-4.4/Modules/CMakeCCompilerABI.c]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc]
+        ignore line: [Target: arm-none-eabi]
+        ignore line: [Configured with: /data/jenkins/workspace/GNU-toolchain/arm-15/src/gcc/configure --target=arm-none-eabi --prefix=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install --with-gmp=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpfr=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpc=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-isl=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --disable-shared --disable-nls --disable-threads --enable-checking=release --enable-languages=c,c++,fortran --with-newlib --with-gnu-as --with-headers=yes --with-gnu-ld --with-native-system-header-dir=/include --with-sysroot=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install/arm-none-eabi --with-bugurl=https://gitlab.arm.com/tooling/gnu-devtools-for-arm/-/issues/ --with-multilib-list=aprofile,rmprofile --with-pkgversion='Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.1 20251203 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_746a9.dir/']
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/cc1 -quiet -v -imultilib thumb/v6-m/nofp -iprefix /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/ -isysroot /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi -D__USES_INITFINI__ /usr/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_746a9.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -mlibarch=armv6s-m -march=armv6s-m -std=gnu11 -version -ftls-model=local-exec -o /tmp/ccF71yrL.s]
+        ignore line: [GNU C11 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) version 15.2.1 20251203 (arm-none-eabi)]
+        ignore line: [	compiled by GNU C version 9.2.1 20191120 (Red Hat 9.2.1-2)  GMP version 6.2.1  MPFR version 3.1.6  MPC version 1.0.3  isl version isl-0.15-1-g835ea3a-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/include"]
+        ignore line: [ignoring nonexistent directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/include-fixed"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: b188e82d73c14327741f71b398212fe0]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_746a9.dir/']
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/as -v -march=armv6s-m -mfloat-abi=soft -meabi=5 -o CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o /tmp/ccF71yrL.s]
+        ignore line: [GNU assembler version 2.45.1 (arm-none-eabi) using BFD version (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 2.45.1.20251203]
+        ignore line: [COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/]
+        ignore line: [LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu11' '-v' '-o' 'CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.']
+        ignore line: [[2/2] : && /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec -Wl --build-id=none -nostdlib  -v CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o -o cmTC_746a9.elf   && :]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc]
+        ignore line: [COLLECT_LTO_WRAPPER=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper]
+        ignore line: [Target: arm-none-eabi]
+        ignore line: [Configured with: /data/jenkins/workspace/GNU-toolchain/arm-15/src/gcc/configure --target=arm-none-eabi --prefix=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install --with-gmp=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpfr=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpc=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-isl=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --disable-shared --disable-nls --disable-threads --enable-checking=release --enable-languages=c,c++,fortran --with-newlib --with-gnu-as --with-headers=yes --with-gnu-ld --with-native-system-header-dir=/include --with-sysroot=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install/arm-none-eabi --with-bugurl=https://gitlab.arm.com/tooling/gnu-devtools-for-arm/-/issues/ --with-multilib-list=aprofile,rmprofile --with-pkgversion='Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.1 20251203 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) ]
+        ignore line: [COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/]
+        ignore line: [LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_746a9.elf' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'cmTC_746a9.elf.']
+        link line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/collect2 -plugin /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/liblto_plugin.so -plugin-opt=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccGGwfyj.res --sysroot=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi -X -o cmTC_746a9.elf -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1 -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib --build-id=none CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o]
+          arg [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccGGwfyj.res] ==> ignore
+          arg [--sysroot=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi] ==> ignore
+          arg [-X] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_746a9.elf] ==> ignore
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib]
+          arg [--build-id=none] ==> ignore
+          arg [CMakeFiles/cmTC_746a9.dir/CMakeCCompilerABI.c.o] ==> ignore
+        ignore line: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: warning: cannot find entry symbol _start]
+        ignore line: [ defaulting to 00008000]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_746a9.elf' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'cmTC_746a9.elf.']
+        ignore line: []
+        ignore line: []
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib]
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/CMakeScratch/TryCompile-Zy6hfP"
+      binary: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/CMakeScratch/TryCompile-Zy6hfP"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec"
+      CMAKE_CXX_FLAGS_DEBUG: "-Og -g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1/cmake"
+      PICO_SDK_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/CMakeScratch/TryCompile-Zy6hfP'
+        
+        Run Build Command(s): /usr/bin/ninja -v cmTC_f99de
+        [1/2] /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++   -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec  -std=gnu++17   -v -o CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++
+        Target: arm-none-eabi
+        Configured with: /data/jenkins/workspace/GNU-toolchain/arm-15/src/gcc/configure --target=arm-none-eabi --prefix=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install --with-gmp=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpfr=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpc=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-isl=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --disable-shared --disable-nls --disable-threads --enable-checking=release --enable-languages=c,c++,fortran --with-newlib --with-gnu-as --with-headers=yes --with-gnu-ld --with-native-system-header-dir=/include --with-sysroot=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install/arm-none-eabi --with-bugurl=https://gitlab.arm.com/tooling/gnu-devtools-for-arm/-/issues/ --with-multilib-list=aprofile,rmprofile --with-pkgversion='Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.1 20251203 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_f99de.dir/'
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/cc1plus -quiet -v -imultilib thumb/v6-m/nofp -iprefix /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/ -isysroot /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi -D__USES_INITFINI__ /usr/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_f99de.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -mlibarch=armv6s-m -march=armv6s-m -std=gnu++17 -version -ftls-model=local-exec -o /tmp/ccv2ce8M.s
+        GNU C++17 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) version 15.2.1 20251203 (arm-none-eabi)
+        	compiled by GNU C version 9.2.1 20191120 (Red Hat 9.2.1-2), GMP version 6.2.1, MPFR version 3.1.6, MPC version 1.0.3, isl version isl-0.15-1-g835ea3a-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/backward"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/include"
+        ignoring nonexistent directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/usr/local/include"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/include-fixed"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include"
+        ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/backward
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include
+        End of search list.
+        Compiler executable checksum: 11dcbadfa8b298132a6bf615d82ed1e4
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_f99de.dir/'
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/as -v -march=armv6s-m -mfloat-abi=soft -meabi=5 -o CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccv2ce8M.s
+        GNU assembler version 2.45.1 (arm-none-eabi) using BFD version (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 2.45.1.20251203
+        COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/
+        LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.'
+        [2/2] : && /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++ -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec -Wl,--build-id=none -nostdlib  -v CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_f99de.elf   && :
+        Using built-in specs.
+        COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++
+        COLLECT_LTO_WRAPPER=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper
+        Target: arm-none-eabi
+        Configured with: /data/jenkins/workspace/GNU-toolchain/arm-15/src/gcc/configure --target=arm-none-eabi --prefix=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install --with-gmp=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpfr=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpc=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-isl=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --disable-shared --disable-nls --disable-threads --enable-checking=release --enable-languages=c,c++,fortran --with-newlib --with-gnu-as --with-headers=yes --with-gnu-ld --with-native-system-header-dir=/include --with-sysroot=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install/arm-none-eabi --with-bugurl=https://gitlab.arm.com/tooling/gnu-devtools-for-arm/-/issues/ --with-multilib-list=aprofile,rmprofile --with-pkgversion='Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.1 20251203 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 
+        COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/
+        LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_f99de.elf' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'cmTC_f99de.elf.'
+         /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/collect2 -plugin /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/liblto_plugin.so -plugin-opt=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccBgdv3W.res --sysroot=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi -X -o cmTC_f99de.elf -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1 -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib --build-id=none CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o
+        /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: warning: cannot find entry symbol _start; defaulting to 00008000
+        COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_f99de.elf' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'cmTC_f99de.elf.'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1]
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp]
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/backward]
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include]
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed]
+          add: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include]
+        end of search list found
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/backward] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1/backward]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include-fixed]
+        collapse include dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include]
+        implicit include dirs: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1/backward;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include-fixed;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "build/_deps/pico_extras-src/CMakeLists.txt:12 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
+        ignore line: [Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/CMakeFiles/CMakeScratch/TryCompile-Zy6hfP']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/ninja -v cmTC_f99de]
+        ignore line: [[1/2] /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++   -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec  -std=gnu++17   -v -o CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++]
+        ignore line: [Target: arm-none-eabi]
+        ignore line: [Configured with: /data/jenkins/workspace/GNU-toolchain/arm-15/src/gcc/configure --target=arm-none-eabi --prefix=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install --with-gmp=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpfr=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpc=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-isl=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --disable-shared --disable-nls --disable-threads --enable-checking=release --enable-languages=c,c++,fortran --with-newlib --with-gnu-as --with-headers=yes --with-gnu-ld --with-native-system-header-dir=/include --with-sysroot=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install/arm-none-eabi --with-bugurl=https://gitlab.arm.com/tooling/gnu-devtools-for-arm/-/issues/ --with-multilib-list=aprofile,rmprofile --with-pkgversion='Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.1 20251203 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_f99de.dir/']
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/cc1plus -quiet -v -imultilib thumb/v6-m/nofp -iprefix /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/ -isysroot /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi -D__USES_INITFINI__ /usr/share/cmake-4.4/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_f99de.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -mlibarch=armv6s-m -march=armv6s-m -std=gnu++17 -version -ftls-model=local-exec -o /tmp/ccv2ce8M.s]
+        ignore line: [GNU C++17 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) version 15.2.1 20251203 (arm-none-eabi)]
+        ignore line: [	compiled by GNU C version 9.2.1 20191120 (Red Hat 9.2.1-2)  GMP version 6.2.1  MPFR version 3.1.6  MPC version 1.0.3  isl version isl-0.15-1-g835ea3a-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/backward"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/include"]
+        ignore line: [ignoring nonexistent directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/include-fixed"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/../../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include"]
+        ignore line: [ignoring duplicate directory "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/backward]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed]
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 11dcbadfa8b298132a6bf615d82ed1e4]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_f99de.dir/']
+        ignore line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/as -v -march=armv6s-m -mfloat-abi=soft -meabi=5 -o CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccv2ce8M.s]
+        ignore line: [GNU assembler version 2.45.1 (arm-none-eabi) using BFD version (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 2.45.1.20251203]
+        ignore line: [COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/]
+        ignore line: [LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-std=gnu++17' '-v' '-o' 'CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [[2/2] : && /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++ -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec -Wl --build-id=none -nostdlib  -v CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_f99de.elf   && :]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper]
+        ignore line: [Target: arm-none-eabi]
+        ignore line: [Configured with: /data/jenkins/workspace/GNU-toolchain/arm-15/src/gcc/configure --target=arm-none-eabi --prefix=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install --with-gmp=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpfr=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-mpc=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --with-isl=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/host-tools --disable-shared --disable-nls --disable-threads --enable-checking=release --enable-languages=c,c++,fortran --with-newlib --with-gnu-as --with-headers=yes --with-gnu-ld --with-native-system-header-dir=/include --with-sysroot=/data/jenkins/workspace/GNU-toolchain/arm-15/build-arm-none-eabi/install/arm-none-eabi --with-bugurl=https://gitlab.arm.com/tooling/gnu-devtools-for-arm/-/issues/ --with-multilib-list=aprofile,rmprofile --with-pkgversion='Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.1 20251203 (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) ]
+        ignore line: [COMPILER_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/]
+        ignore line: [LIBRARY_PATH=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/:/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_f99de.elf' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'cmTC_f99de.elf.']
+        link line: [ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/collect2 -plugin /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/liblto_plugin.so -plugin-opt=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccBgdv3W.res --sysroot=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi -X -o cmTC_f99de.elf -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1 -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib -L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib --build-id=none CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o]
+          arg [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../libexec/gcc/arm-none-eabi/15.2.1/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccBgdv3W.res] ==> ignore
+          arg [--sysroot=/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi] ==> ignore
+          arg [-X] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_f99de.elf] ==> ignore
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib]
+          arg [-L/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib] ==> dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib]
+          arg [--build-id=none] ==> ignore
+          arg [CMakeFiles/cmTC_f99de.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+        ignore line: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/bin/ld: warning: cannot find entry symbol _start]
+        ignore line: [ defaulting to 00008000]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cortex-m0plus' '-mthumb' '-mfloat-abi=soft' '-ftls-model=local-exec' '-nostdlib' '-v' '-o' 'cmTC_f99de.elf' '-mlibarch=armv6s-m' '-march=armv6s-m' '-dumpdir' 'cmTC_f99de.elf.']
+        ignore line: []
+        ignore line: []
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib/thumb/v6-m/nofp] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib/thumb/v6-m/nofp] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/lib] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib]
+        collapse library dir [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/../arm-none-eabi/lib] ==> [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib]
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: [/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc;/home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake:1328 (message)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:174 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:35 (project)"
+    message: |
+      Checking whether the ASM compiler is GNU using "--version" matched "(GNU assembler)|(GCC)|(Free Software Foundation)":
+      arm-none-eabi-gcc (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 15.2.1 20251203
+      Copyright (C) 2025 Free Software Foundation, Inc.
+      This is free software; see the source for copying conditions.  There is NO
+      warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:271 (include)"
+      - "CMakeLists.txt:35 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ar-"
+      - "arm-none-eabi-gcc-ar-"
+      - "arm-none-eabi-gcc-ar"
+      - "arm-none-eabi-gcc-ar"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar-"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ar-"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ar-"
+      - "/app/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/bin/arm-none-eabi-gcc-ar-"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ar-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ar-"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-"
+      - "/sbin/arm-none-eabi-gcc-ar-"
+      - "/bin/arm-none-eabi-gcc-ar-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ar-"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar-"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ar-"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ar-"
+      - "/app/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/bin/arm-none-eabi-gcc-ar-"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ar-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ar-"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ar-"
+      - "/usr/local/bin/arm-none-eabi-gcc-ar-"
+      - "/usr/sbin/arm-none-eabi-gcc-ar-"
+      - "/sbin/arm-none-eabi-gcc-ar-"
+      - "/bin/arm-none-eabi-gcc-ar-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ar-"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/CMakeDetermineASMCompiler.cmake:271 (include)"
+      - "CMakeLists.txt:35 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "arm-none-eabi-gcc-ranlib-"
+      - "arm-none-eabi-gcc-ranlib-"
+      - "arm-none-eabi-gcc-ranlib"
+      - "arm-none-eabi-gcc-ranlib"
+    candidate_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/"
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+    searched_directories:
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ranlib-"
+      - "/app/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ranlib-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/bin/arm-none-eabi-gcc-ranlib-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ranlib-"
+      - "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/biarki/.local/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/biarki/bin/arm-none-eabi-gcc-ranlib-"
+      - "/app/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/bin/arm-none-eabi-gcc-ranlib-"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/arm-none-eabi-gcc-ranlib-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/local/bin/arm-none-eabi-gcc-ranlib-"
+      - "/usr/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/sbin/arm-none-eabi-gcc-ranlib-"
+      - "/bin/arm-none-eabi-gcc-ranlib-"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/arm-none-eabi-gcc-ranlib-"
+    found: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_thread_local/CMakeLists.txt:53 (try_compile)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_thread_local/CMakeLists.txt:85 (pico_detect_tls_type)"
+    directories:
+      source: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_thread_local/CMakeFiles/CMakeTmp"
+      binary: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_thread_local/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "-mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec"
+      CMAKE_C_FLAGS_DEBUG: "-Og -g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1/cmake"
+      PICO_SDK_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1"
+    buildResult:
+      variable: "CAN_COMPILE_TLS"
+      cached: true
+      stdout: |
+        Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_thread_local/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/ninja -v cmTC_37fb0
+        [1/2] /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc   -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec  -std=gnu11 -o CMakeFiles/cmTC_37fb0.dir/tls_check.c.o -c /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_thread_local/tls_check.c
+        [2/2] : && /usr/bin/cmake -E rm -f libcmTC_37fb0.a && /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ar qc libcmTC_37fb0.a  CMakeFiles/cmTC_37fb0.dir/tls_check.c.o && /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ranlib libcmTC_37fb0.a && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2_common/pico_clib_interface/CMakeLists.txt:64 (try_compile)"
+    directories:
+      source: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_clib_interface/CMakeFiles/CMakeTmp"
+      binary: "/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_clib_interface/CMakeFiles/CMakeTmp"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "-mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec"
+      CMAKE_C_FLAGS_DEBUG: "-Og -g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1/cmake"
+      PICO_SDK_PATH: "/home/biarki/.pico-sdk/sdk/2.3.1"
+    buildResult:
+      variable: "CLIB_MATCHED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_clib_interface/CMakeFiles/CMakeTmp'
+        
+        Run Build Command(s): /usr/bin/ninja -v cmTC_0306f
+        [1/2] /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc -Dnewlib=1  -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft -ftls-model=local-exec  -std=gnu11 -o CMakeFiles/cmTC_0306f.dir/clib_check.c.o -c /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_clib_interface/clib_check.c
+        [2/2] : && /usr/bin/cmake -E rm -f libcmTC_0306f.a && /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ar qc libcmTC_0306f.a  CMakeFiles/cmTC_0306f.dir/clib_check.c.o && /home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ranlib libcmTC_0306f.a && :
+        
+      exitCode: 0
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/FindDoxygen.cmake:771 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/FindDoxygen.cmake:956 (_Doxygen_find_doxygen)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/docs/CMakeLists.txt:1 (find_package)"
+    mode: "program"
+    variable: "DOXYGEN_EXECUTABLE"
+    description: "Doxygen documentation generation tool (https://www.doxygen.nl)"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "doxygen"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/usr/"
+      - "/bin/"
+      - "/sbin/"
+      - "/usr/X11R6/bin/"
+      - "/usr/X11R6/sbin/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/bin/"
+      - "/usr/pkg/sbin/"
+      - "/usr/pkg/"
+      - "/opt/bin/"
+      - "/opt/sbin/"
+      - "/opt/"
+      - "/Applications/Doxygen.app/Contents/Resources/"
+      - "/Applications/Doxygen.app/Contents/MacOS/"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/"
+    searched_directories:
+      - "/home/biarki/.local/bin/doxygen"
+      - "/home/biarki/bin/doxygen"
+      - "/app/bin/doxygen"
+    found: "/usr/bin/doxygen"
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.4/Modules/FindDoxygen.cmake:859 (find_program)"
+      - "/usr/share/cmake-4.4/Modules/FindDoxygen.cmake:960 (_Doxygen_find_dot)"
+      - "/home/biarki/.pico-sdk/sdk/2.3.1/docs/CMakeLists.txt:1 (find_package)"
+    mode: "program"
+    variable: "DOXYGEN_DOT_EXECUTABLE"
+    description: "Dot tool for use with Doxygen"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "dot"
+    candidate_directories:
+      - "/home/biarki/.local/bin/"
+      - "/home/biarki/bin/"
+      - "/app/bin/"
+      - "/usr/bin/"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/usr/"
+      - "/bin/"
+      - "/sbin/"
+      - "/usr/X11R6/bin/"
+      - "/usr/X11R6/sbin/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/bin/"
+      - "/usr/pkg/sbin/"
+      - "/usr/pkg/"
+      - "/opt/bin/"
+      - "/opt/sbin/"
+      - "/opt/"
+      - "/ATT/Graphviz/bin/"
+      - "C:/Program Files/ATT/Graphviz/bin/"
+      - "/Applications/Graphviz.app/Contents/MacOS/"
+      - "/Applications/Utilities/Graphviz.app/Contents/MacOS/"
+      - "/Applications/Doxygen.app/Contents/Resources/"
+      - "/Applications/Doxygen.app/Contents/MacOS/"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/"
+    searched_directories:
+      - "/home/biarki/.local/bin/dot"
+      - "/home/biarki/bin/dot"
+      - "/app/bin/dot"
+      - "/usr/bin/dot"
+      - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin/dot"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/dot"
+      - "/usr/local/sbin/dot"
+      - "/usr/local/bin/dot"
+      - "/usr/sbin/dot"
+      - "/sbin/dot"
+      - "/bin/dot"
+      - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64/dot"
+      - "/usr/local/bin/dot"
+      - "/usr/local/sbin/dot"
+      - "/usr/local/dot"
+      - "/usr/bin/dot"
+      - "/usr/sbin/dot"
+      - "/usr/dot"
+      - "/bin/dot"
+      - "/sbin/dot"
+      - "/usr/X11R6/bin/dot"
+      - "/usr/X11R6/sbin/dot"
+      - "/usr/X11R6/dot"
+      - "/usr/pkg/bin/dot"
+      - "/usr/pkg/sbin/dot"
+      - "/usr/pkg/dot"
+      - "/opt/bin/dot"
+      - "/opt/sbin/dot"
+      - "/opt/dot"
+      - "/ATT/Graphviz/bin/dot"
+      - "C:/Program Files/ATT/Graphviz/bin/dot"
+      - "/Applications/Graphviz.app/Contents/MacOS/dot"
+      - "/Applications/Utilities/Graphviz.app/Contents/MacOS/dot"
+      - "/Applications/Doxygen.app/Contents/Resources/dot"
+      - "/Applications/Doxygen.app/Contents/MacOS/dot"
+      - "/Applications/Utilities/Doxygen.app/Contents/Resources/dot"
+      - "/Applications/Utilities/Doxygen.app/Contents/MacOS/dot"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/biarki/.local/bin"
+        - "/home/biarki/bin"
+        - "/app/bin"
+        - "/usr/bin"
+        - "/home/biarki/.var/app/com.visualstudio.code/data/node_modules/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/bin"
+        - "/app/extra/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_FIND_ROOT_PATH: "/home/biarki/.pico-sdk/toolchain/15_2_Rel1"
+...

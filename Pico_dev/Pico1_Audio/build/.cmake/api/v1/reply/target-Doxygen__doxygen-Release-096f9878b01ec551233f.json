@@ -1,0 +1,68 @@
+{
+	"abstract" : true,
+	"artifacts" : 
+	[
+		{
+			"path" : "/usr/bin/doxygen"
+		}
+	],
+	"backtrace" : 4,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_executable",
+			"_Doxygen_find_doxygen",
+			"find_package"
+		],
+		"files" : 
+		[
+			"/usr/share/cmake-4.4/Modules/FindDoxygen.cmake",
+			"/home/biarki/.pico-sdk/sdk/2.3.1/docs/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 1,
+				"line" : 1,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 956,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 797,
+				"parent" : 3
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	},
+	"id" : "Doxygen::doxygen::@eb2eaa7b8b44fcb63099",
+	"imported" : true,
+	"name" : "Doxygen::doxygen",
+	"nameOnDisk" : "doxygen",
+	"paths" : 
+	{
+		"build" : "pico-sdk/docs",
+		"source" : "/home/biarki/.pico-sdk/sdk/2.3.1/docs"
+	},
+	"sources" : [],
+	"type" : "EXECUTABLE"
+}

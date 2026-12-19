@@ -1,5 +1,5 @@
 
-C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/Pico1_Audio.elf:     file format elf32-littlearm
+/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/Pico1_Audio.elf:     file format elf32-littlearm
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
@@ -53,20 +53,20 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  24 .debug_rnglists 00005d95  00000000  00000000  0007fb48  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 25 .debug_line   0002e6e3  00000000  00000000  000858dd  2**0
+ 25 .debug_line   0002e4c1  00000000  00000000  000858dd  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 26 .debug_str    0000c3d6  00000000  00000000  000b3fc0  2**0
+ 26 .debug_str    0000c3a5  00000000  00000000  000b3d9e  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 27 .comment      00000045  00000000  00000000  000c0396  2**0
+ 27 .comment      00000045  00000000  00000000  000c0143  2**0
                   CONTENTS, READONLY
- 28 .ARM.attributes 0000002a  00000000  00000000  000c03db  2**0
+ 28 .ARM.attributes 0000002a  00000000  00000000  000c0188  2**0
                   CONTENTS, READONLY
- 29 .debug_frame  00003e4c  00000000  00000000  000c0408  2**2
+ 29 .debug_frame  00003e4c  00000000  00000000  000c01b4  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 30 .debug_line_str 00000381  00000000  00000000  000c4254  2**0
+ 30 .debug_line_str 00000367  00000000  00000000  000c4000  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
-C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/Pico1_Audio.elf:     file format elf32-littlearm
+/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/Pico1_Audio.elf:     file format elf32-littlearm
 
 
 Disassembly of section .boot2:

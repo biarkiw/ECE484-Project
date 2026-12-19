@@ -9,6 +9,8 @@
 
 #include "pico/audio_i2s.h"
 #include "pico/stdlib.h"
+#include "pico/platform.h"
+#include "pico/time.h"
 #include "hardware/dma.h"
 #include "hardware/pio.h"
 #include "hardware/adc.h"
@@ -19,50 +21,109 @@
 
 #define SINE_WAVE_TABLE_LEN 2048
 #define SAMPLES_PER_BUFFER 256
-#define AUDIO_SAMPLE_RATE 24000
-#define ADC_CLOCK 14
-#define ADC_FRQ_HZ 16934400
-#define DELAY_TIME_MS 300
-#define DELAY_SAMPLES (AUDIO_SAMPLE_RATE * DELAY_TIME_MS / 1000)
-#define Q15_ONE 32768
-#define DELAY_FEEDBACK_Q15 14746
-#define DELAY_WET_Q15 16384
+#define AUDIO_SAMPLE_RATE 48000
+#define SINE_FREQUENCY_HZ 1000
+#define SINE_PHASE_STEP ((uint32_t)(((uint64_t)SINE_FREQUENCY_HZ << 32) / AUDIO_SAMPLE_RATE))
+#define DAC_SCK_PIN 5
+#define DAC_SCK_FREQUENCY_HZ (AUDIO_SAMPLE_RATE * 256)
+// Strap the PCM5101A DEEMPH, FLT, and FMT pins low for no de-emphasis and I2S format.
 #define LCD_SDA_PIN 16
 #define LCD_SCL_PIN 17
 #define LCD_RST_PIN 18
 #define LCD_I2C_ADDRESS 0x3C
 #define LCD_COLUMNS 20
+#define LCD_MENU_POSITION_0_WRAP_VALUE 4
+#define LCD_MENU_POSITION_1_WRAP_VALUE 8
+#define BUTTON_GPIO_FIRST 19
+#define BUTTON_COUNT 4
 
 int16_t Pot1 = 0;
 int16_t Pot2 = 0;
 int16_t Pot3 = 0;
 
+int16_t LCD_Menu[2] = {0, 0};
+
+enum Button {
+    BUT1,
+    BUT2,
+    BUT3,
+    BUT4
+};
+
+static volatile uint32_t button_events;
+static repeating_timer_t lcd_timer;
 
 static int16_t sine_wave_table[SINE_WAVE_TABLE_LEN];
-static int16_t delay_line[DELAY_SAMPLES];
-static uint32_t delay_index;
 
-// Feed the delayed sample back into the delay line, then mix dry and wet audio.
-static int16_t process_delay_sample(int16_t input) {
-    int32_t delayed = delay_line[delay_index];
-    int32_t feedback = (delayed * DELAY_FEEDBACK_Q15) >> 15;
-    int32_t delay_input = (int32_t)input + feedback;
-    if (delay_input > INT16_MAX) delay_input = INT16_MAX;
-    if (delay_input < INT16_MIN) delay_input = INT16_MIN;
-    delay_line[delay_index] = (int16_t)delay_input;
+static void button_irq_handler(uint gpio, uint32_t events) {
+    if ((events & GPIO_IRQ_EDGE_RISE) &&
+        gpio >= BUTTON_GPIO_FIRST &&
+        gpio < BUTTON_GPIO_FIRST + BUTTON_COUNT) {
+        button_events |= 1u << (gpio - BUTTON_GPIO_FIRST);
+    }
+}
 
-    int32_t output =
-        ((int32_t)input * (Q15_ONE - DELAY_WET_Q15) +
-         delayed * DELAY_WET_Q15) >> 15;
-    if (output > INT16_MAX) output = INT16_MAX;
-    if (output < INT16_MIN) output = INT16_MIN;
-
-    if (++delay_index == DELAY_SAMPLES) {
-        delay_index = 0;
+static void init_buttons() {
+    for (uint gpio = BUTTON_GPIO_FIRST;
+         gpio < BUTTON_GPIO_FIRST + BUTTON_COUNT;
+         ++gpio) {
+        gpio_init(gpio);
+        gpio_set_dir(gpio, GPIO_IN);
+        gpio_pull_down(gpio);
     }
 
-    return (int16_t)output;
+    gpio_set_irq_enabled_with_callback(
+        BUTTON_GPIO_FIRST,
+        GPIO_IRQ_EDGE_RISE,
+        true,
+        button_irq_handler
+    );
+    for (uint gpio = BUTTON_GPIO_FIRST + 1;
+         gpio < BUTTON_GPIO_FIRST + BUTTON_COUNT;
+         ++gpio) {
+        gpio_set_irq_enabled(gpio, GPIO_IRQ_EDGE_RISE, true);
+    }
 }
+
+static void adjust_menu_value(uint index, int adjustment) {
+    int16_t wrap_value = index == 0
+        ? LCD_MENU_POSITION_0_WRAP_VALUE
+        : LCD_MENU_POSITION_1_WRAP_VALUE;
+
+    if (adjustment > 0) {
+        if (++LCD_Menu[index] >= wrap_value) {
+            LCD_Menu[index] = 0;
+        }
+    } else if (adjustment < 0) {
+        if (LCD_Menu[index] == 0) {
+            LCD_Menu[index] = wrap_value - 1;
+        } else {
+            --LCD_Menu[index];
+        }
+    }
+}
+
+static void process_button_events() {
+    uint32_t interrupt_state = save_and_disable_interrupts();
+    uint32_t events = button_events;
+    button_events = 0;
+    restore_interrupts(interrupt_state);
+
+    if (events & (1u << BUT3)) {
+        adjust_menu_value(1, 1);
+    }
+    if (events & (1u << BUT2)) {
+        adjust_menu_value(0, 1);
+    }
+    if (events & (1u << BUT1)) {
+        adjust_menu_value(1, -1);
+    }
+    if (events & (1u << BUT4)) {
+        adjust_menu_value(0, -1);
+    }
+}
+
+
 
 static void poll_potentiometers() {
     adc_select_input(0);
@@ -126,6 +187,55 @@ static void lcd_write_lines(const char *line1, const char *line2) {
     memcpy(previous_line2, formatted_line2, LCD_COLUMNS);
 }
 
+static void lcd_format_int16(char *output, int16_t value) {
+    snprintf(output, 7, "%d", (int)value);
+}
+
+static void lcd_write_lines(const char *line1, int16_t line2) {
+    char formatted_line2[7];
+    lcd_format_int16(formatted_line2, line2);
+    lcd_write_lines(line1, formatted_line2);
+}
+
+static void lcd_write_lines(int16_t line1, const char *line2) {
+    char formatted_line1[7];
+    lcd_format_int16(formatted_line1, line1);
+    lcd_write_lines(formatted_line1, line2);
+}
+
+static void lcd_write_lines(int16_t line1, int16_t line2) {
+    char formatted_line1[7];
+    char formatted_line2[7];
+    lcd_format_int16(formatted_line1, line1);
+    lcd_format_int16(formatted_line2, line2);
+    lcd_write_lines(formatted_line1, formatted_line2);
+}
+
+static void LCD_IRQ_write() {
+        switch (LCD_Menu[0]) {
+        case 0:
+            lcd_write_lines("Potentiometer 1", Pot1);
+            break;
+        case 1:
+            lcd_write_lines("Potentiometer 2", Pot2);
+            break;
+        case 2:
+            lcd_write_lines("Potentiometer 3", Pot3);
+            break;
+        case 3:
+            lcd_write_lines("Array State", LCD_Menu[1]);
+            break;
+        default:
+            break;
+    }
+}
+
+static bool lcd_timer_callback(repeating_timer_t *timer) {
+    (void)timer;
+    LCD_IRQ_write();
+    return true;
+}
+
 static void init_display() {
     gpio_init(LCD_RST_PIN);
     gpio_put(LCD_RST_PIN, 0);
@@ -155,27 +265,45 @@ static void init_display() {
     lcd_write_command(0x06);
 }
 
-static void init_gpio_clock_output() {
-    // GPIO14 has no GPOUT function on RP2350, so generate this clock with PIO.
+static void init_dac_sck_output() {
     PIO pio = PICO_AUDIO_I2S_PIO == 0 ? pio0 : pio1;
     uint sm = pio_claim_unused_sm(pio, true);
     uint offset = pio_add_program(pio, &gpio_clock_program);
 
-    pio_gpio_init(pio, ADC_CLOCK);
+    pio_gpio_init(pio, DAC_SCK_PIN);
 
     pio_sm_config config = gpio_clock_program_get_default_config(offset);
-    sm_config_set_set_pins(&config, ADC_CLOCK, 1);
+    sm_config_set_set_pins(&config, DAC_SCK_PIN, 1);
     sm_config_set_clkdiv(
         &config,
-        (float)clock_get_hz(clk_sys) / (2.0f * ADC_FRQ_HZ)
+        (float)clock_get_hz(clk_sys) / (2.0f * DAC_SCK_FREQUENCY_HZ)
     );
 
-    pio_sm_set_consecutive_pindirs(pio, sm, ADC_CLOCK, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, DAC_SCK_PIN, 1, true);
     pio_sm_init(pio, sm, offset, &config);
     pio_sm_set_enabled(pio, sm, true);
 }
 
-struct audio_buffer_pool *init_audio() {
+static void init_sine_wave() {
+    const float angle_step =
+        2.0f * 3.14159265358979323846f / SINE_WAVE_TABLE_LEN;
+    for (uint i = 0; i < SINE_WAVE_TABLE_LEN; ++i) {
+        sine_wave_table[i] = (int16_t)(32767.0f * sinf(i * angle_step));
+    }
+}
+
+static void queue_sine_buffer(audio_buffer_pool_t *audio_pool, uint32_t *phase) {
+    audio_buffer_t *buffer = take_audio_buffer(audio_pool, true);
+    int16_t *samples = (int16_t *)buffer->buffer->bytes;
+    for (uint i = 0; i < buffer->max_sample_count; ++i) {
+        samples[i] = sine_wave_table[*phase >> (32 - 11)];
+        *phase += SINE_PHASE_STEP;
+    }
+    buffer->sample_count = buffer->max_sample_count;
+    give_audio_buffer(audio_pool, buffer);
+}
+
+static audio_buffer_pool_t *init_audio() {
     static audio_format_t audio_format = {
         .sample_freq = AUDIO_SAMPLE_RATE,
         .format = AUDIO_BUFFER_FORMAT_PCM_S16,
@@ -186,12 +314,14 @@ struct audio_buffer_pool *init_audio() {
         .format = &audio_format,
         .sample_stride = 2,
     };
-
-    struct audio_buffer_pool *producer_pool = audio_new_producer_pool(
+    audio_buffer_pool_t *producer_pool = audio_new_producer_pool(
         &producer_format,
         3,
         SAMPLES_PER_BUFFER
     );
+    if (!producer_pool) {
+        panic("Unable to create I2S audio buffer pool.\n");
+    }
 
     struct audio_i2s_config config = {
         .data_pin = PICO_AUDIO_I2S_DATA_PIN,
@@ -218,6 +348,11 @@ struct audio_buffer_pool *init_audio() {
 int main()
 {
     stdio_init_all();
+    init_sine_wave();
+    init_dac_sck_output();
+    audio_buffer_pool_t *audio_pool = init_audio();
+
+    init_buttons();
     init_display();
 
     adc_init();
@@ -225,34 +360,16 @@ int main()
     adc_gpio_init(27);
     adc_gpio_init(28);
 
-    for (int i = 0; i < SINE_WAVE_TABLE_LEN; i++) {
-        sine_wave_table[i] =
-            32767 * cosf(i * 2 * (float)(M_PI / SINE_WAVE_TABLE_LEN));
+    lcd_write_lines("Pico Audio", "by Biarki");
+
+    if (!add_repeating_timer_us(-33333, lcd_timer_callback, nullptr, &lcd_timer)) {
+        panic("Failed to start LCD update timer.\n");
     }
 
-    struct audio_buffer_pool *ap = init_audio();
-    init_gpio_clock_output();
-    uint32_t step = 0x200000;
-    uint32_t pos = 0;
-    uint32_t pos_max = 0x10000 * SINE_WAVE_TABLE_LEN;
-    uint vol = 128;
-
+    uint32_t phase = 0;
     while (true) {
         poll_potentiometers();
-        lcd_write_lines("Hello World!", "by Biarki");
-
-        struct audio_buffer *buffer = take_audio_buffer(ap, true);
-        int16_t *samples = (int16_t *)buffer->buffer->bytes;
-
-        for (uint i = 0; i < buffer->max_sample_count; i++) {
-            int16_t input_sample =
-                (vol * sine_wave_table[pos >> 16u]) >> 8u;
-            samples[i] = process_delay_sample(input_sample);
-            pos += step;
-            if (pos >= pos_max) pos -= pos_max;
-        }
-
-        buffer->sample_count = buffer->max_sample_count;
-        give_audio_buffer(ap, buffer);
+        process_button_events();
+        queue_sine_buffer(audio_pool, &phase);
     }
 }

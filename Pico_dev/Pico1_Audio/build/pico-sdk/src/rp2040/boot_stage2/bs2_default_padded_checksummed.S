@@ -1,4 +1,4 @@
-// Padded and checksummed version of: C:/Users/biark/Documents/Projects/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/boot_stage2/bs2_default.bin
+// Padded and checksummed version of: /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/boot_stage2/bs2_default.bin
 
 .cpu cortex-m0plus
 .thumb

@@ -29,6 +29,7 @@ set(PICO_BOARD pico CACHE STRING "Board type")
 include(pico_sdk_import.cmake)
 
 # Pull in Raspberry Pi Pico Extras
+set(PICO_EXTRAS_FETCH_FROM_GIT ON CACHE BOOL "Fetch pico-extras from git")
 include(pico_extras_import.cmake)
 
 project(Pico1_Audio C CXX ASM)

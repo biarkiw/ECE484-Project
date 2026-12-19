@@ -96,6 +96,39 @@ static inline pio_sm_config audio_i2s_lrclk_program_get_default_config(uint offs
     sm_config_set_sideset(&c, 1, false, false);
     return c;
 }
+#endif
+
+// ---------- //
+// gpio_clock //
+// ---------- //
+
+#define gpio_clock_wrap_target 0
+#define gpio_clock_wrap 1
+#define gpio_clock_pio_version 1
+
+static __pio_const uint16_t gpio_clock_program_instructions[] = {
+            //     .wrap_target
+    0xe001, //  0: set    pins, 1
+    0xe000, //  1: set    pins, 0
+            //     .wrap
+};
+
+#if !PICO_NO_HARDWARE
+static __pio_const struct pio_program gpio_clock_program = {
+    .instructions = gpio_clock_program_instructions,
+    .length = 2,
+    .origin = -1,
+    .pio_version = gpio_clock_pio_version,
+#if PICO_PIO_VERSION > 0
+    .used_gpio_ranges = 0x0
+#endif
+};
+
+static inline pio_sm_config gpio_clock_program_get_default_config(uint offset) {
+    pio_sm_config c = pio_get_default_sm_config();
+    sm_config_set_wrap(&c, offset + gpio_clock_wrap_target, offset + gpio_clock_wrap);
+    return c;
+}
 
 static inline void audio_i2s_program_init(PIO pio, uint sm, uint offset, uint data_pin, uint bclk_pin) {
     pio_sm_config sm_config = audio_i2s_program_get_default_config(offset);
