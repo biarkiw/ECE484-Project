@@ -19,8 +19,6 @@
 #define SINE_WAVE_TABLE_LEN 2048
 #define SAMPLES_PER_BUFFER 256
 #define AUDIO_SAMPLE_RATE 48000
-#define SINE_FREQUENCY_HZ 1000
-#define SINE_PHASE_STEP ((uint32_t)(((uint64_t)SINE_FREQUENCY_HZ << 32) / AUDIO_SAMPLE_RATE))
 #define DAC_SCK_PIN 5
 // Strap the PCM5101A DEEMPH, FLT, and FMT pins low for no de-emphasis and I2S format.
 #define LCD_SDA_PIN 16
@@ -263,12 +261,16 @@ static void init_sine_wave() {
     }
 }
 
-static void queue_sine_buffer(audio_buffer_pool_t *audio_pool, uint32_t *phase) {
+static void queue_sine_buffer(
+    audio_buffer_pool_t *audio_pool,
+    uint32_t *phase,
+    uint32_t phase_step
+) {
     audio_buffer_t *buffer = take_audio_buffer(audio_pool, true);
     int16_t *samples = (int16_t *)buffer->buffer->bytes;
     for (uint i = 0; i < buffer->max_sample_count; ++i) {
         samples[i] = sine_wave_table[*phase >> (32 - 11)];
-        *phase += SINE_PHASE_STEP;
+        *phase += phase_step;
     }
     buffer->sample_count = buffer->max_sample_count;
     give_audio_buffer(audio_pool, buffer);
@@ -333,11 +335,14 @@ int main()
 
     lcd_write_lines("Pico Audio", "by Biarki");
 
+    sleep_ms(1000);
+
     if (!add_repeating_timer_us(-33333, lcd_timer_callback, nullptr, &lcd_timer)) {
         panic("Failed to start LCD update timer.\n");
     }
 
     uint32_t phase = 0;
+    uint32_t SineFreq = 0;
     while (true) {
         poll_potentiometers();
         process_button_events();
@@ -346,7 +351,9 @@ int main()
         
             switch (LCD_Menu[0]) {
             case 0:
-                lcd_write_lines("Potentiometer 1", Pot1);
+                SineFreq = (uint32_t)Pot1 * 5u;
+                lcd_write_lines("Current Frequency", SineFreq);
+                
                 break;
             case 1:
                 lcd_write_lines("Potentiometer 2", Pot2);
@@ -361,6 +368,9 @@ int main()
                 break;
             }
         }
-        queue_sine_buffer(audio_pool, &phase);
+        uint32_t sine_frequency_hz = SineFreq;
+        uint32_t sine_phase_step =
+            (uint32_t)(((uint64_t)sine_frequency_hz << 32) / AUDIO_SAMPLE_RATE);
+        queue_sine_buffer(audio_pool, &phase, sine_phase_step);
     }
 }
