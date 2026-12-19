@@ -1,10 +1,10 @@
-set(CMAKE_CXX_COMPILER "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++.exe")
+set(CMAKE_CXX_COMPILER "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-g++")
 set(CMAKE_CXX_COMPILER_ARG1 "")
 set(CMAKE_CXX_COMPILER_ID "GNU")
-set(CMAKE_CXX_COMPILER_VERSION "15.2.1")
+set(CMAKE_CXX_COMPILER_VERSION "16.1.0")
 set(CMAKE_CXX_COMPILER_VERSION_INTERNAL "")
 set(CMAKE_CXX_COMPILER_WRAPPER "")
-set(CMAKE_CXX_STANDARD_COMPUTED_DEFAULT "17")
+set(CMAKE_CXX_STANDARD_COMPUTED_DEFAULT "20")
 set(CMAKE_CXX_EXTENSIONS_COMPUTED_DEFAULT "ON")
 set(CMAKE_CXX_STANDARD_LATEST "26")
 set(CMAKE_CXX_COMPILE_FEATURES "cxx_std_98;cxx_template_template_parameters;cxx_std_11;cxx_alias_templates;cxx_alignas;cxx_alignof;cxx_attributes;cxx_auto_type;cxx_constexpr;cxx_decltype;cxx_decltype_incomplete_return_types;cxx_default_function_template_args;cxx_defaulted_functions;cxx_defaulted_move_initializers;cxx_delegating_constructors;cxx_deleted_functions;cxx_enum_forward_declarations;cxx_explicit_conversions;cxx_extended_friend_declarations;cxx_extern_templates;cxx_final;cxx_func_identifier;cxx_generalized_initializers;cxx_inheriting_constructors;cxx_inline_namespaces;cxx_lambdas;cxx_local_type_template_args;cxx_long_long_type;cxx_noexcept;cxx_nonstatic_member_init;cxx_nullptr;cxx_override;cxx_range_for;cxx_raw_string_literals;cxx_reference_qualified_functions;cxx_right_angle_brackets;cxx_rvalue_references;cxx_sizeof_member;cxx_static_assert;cxx_strong_enums;cxx_thread_local;cxx_trailing_return_types;cxx_unicode_literals;cxx_uniform_initialization;cxx_unrestricted_unions;cxx_user_literals;cxx_variadic_macros;cxx_variadic_templates;cxx_std_14;cxx_aggregate_default_initializers;cxx_attribute_deprecated;cxx_binary_literals;cxx_contextual_conversions;cxx_decltype_auto;cxx_digit_separators;cxx_generic_lambdas;cxx_lambda_init_captures;cxx_relaxed_constexpr;cxx_return_type_deduction;cxx_variable_templates;cxx_std_17;cxx_std_20;cxx_std_23;cxx_std_26")
@@ -21,16 +21,16 @@ set(CMAKE_CXX_SIMULATE_ID "")
 set(CMAKE_CXX_COMPILER_FRONTEND_VARIANT "GNU")
 set(CMAKE_CXX_COMPILER_APPLE_SYSROOT "")
 set(CMAKE_CXX_SIMULATE_VERSION "")
-set(CMAKE_CXX_COMPILER_ARCHITECTURE_ID "armv6")
+set(CMAKE_CXX_COMPILER_ARCHITECTURE_ID "riscv32")
 
 
 
 
-set(CMAKE_AR "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ar.exe")
-set(CMAKE_CXX_COMPILER_AR "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar.exe")
-set(CMAKE_RANLIB "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ranlib.exe")
-set(CMAKE_CXX_COMPILER_RANLIB "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib.exe")
-set(CMAKE_LINKER "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ld.exe")
+set(CMAKE_AR "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ar")
+set(CMAKE_CXX_COMPILER_AR "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar")
+set(CMAKE_RANLIB "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ranlib")
+set(CMAKE_CXX_COMPILER_RANLIB "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib")
+set(CMAKE_LINKER "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ld")
 set(CMAKE_LINKER_LINK "")
 set(CMAKE_LINKER_LLD "")
 set(CMAKE_CXX_COMPILER_LINKER "NOTFOUND")
@@ -91,9 +91,9 @@ endif()
 
 
 
-set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v6-m/nofp;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/c++/15.2.1/backward;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include-fixed;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include")
+set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0/riscv32-pico-elf;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include/c++/16.1.0/backward;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include-fixed;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include")
 set(CMAKE_CXX_IMPLICIT_LINK_LIBRARIES "")
-set(CMAKE_CXX_IMPLICIT_LINK_DIRECTORIES "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib")
+set(CMAKE_CXX_IMPLICIT_LINK_DIRECTORIES "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/lib")
 set(CMAKE_CXX_IMPLICIT_LINK_FRAMEWORK_DIRECTORIES "")
 set(CMAKE_CXX_COMPILER_CLANG_RESOURCE_DIR "")
 

@@ -34,7 +34,7 @@ endif()
 
 # Set path to fallback-tool for dependency-resolution.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-objdump")
+  set(CMAKE_OBJDUMP "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-objdump")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT

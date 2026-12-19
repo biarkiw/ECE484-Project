@@ -20,7 +20,7 @@
 
 #define blink_wrap_target 2
 #define blink_wrap 7
-#define blink_pio_version 0
+#define blink_pio_version 1
 
 static __pio_const uint16_t blink_program_instructions[] = {
     0x80a0, //  0: pull   block

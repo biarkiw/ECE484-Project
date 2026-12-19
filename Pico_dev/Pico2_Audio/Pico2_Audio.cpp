@@ -12,11 +12,8 @@
 #include "pico/platform.h"
 #include "pico/time.h"
 #include "hardware/dma.h"
-#include "hardware/pio.h"
 #include "hardware/adc.h"
-#include "hardware/clocks.h"
 #include "hardware/i2c.h"
-#include "audio_i2s.pio.h"
 #include <string.h>
 
 #define SINE_WAVE_TABLE_LEN 2048
@@ -25,7 +22,6 @@
 #define SINE_FREQUENCY_HZ 1000
 #define SINE_PHASE_STEP ((uint32_t)(((uint64_t)SINE_FREQUENCY_HZ << 32) / AUDIO_SAMPLE_RATE))
 #define DAC_SCK_PIN 5
-#define DAC_SCK_FREQUENCY_HZ (AUDIO_SAMPLE_RATE * 256)
 // Strap the PCM5101A DEEMPH, FLT, and FMT pins low for no de-emphasis and I2S format.
 #define LCD_SDA_PIN 16
 #define LCD_SCL_PIN 17
@@ -42,6 +38,8 @@ int16_t Pot2 = 0;
 int16_t Pot3 = 0;
 
 int16_t LCD_Menu[2] = {0, 0};
+
+int16_t LCD_Update_Flag = 0;
 
 enum Button {
     BUT1,
@@ -212,22 +210,8 @@ static void lcd_write_lines(int16_t line1, int16_t line2) {
 }
 
 static void LCD_IRQ_write() {
-        switch (LCD_Menu[0]) {
-        case 0:
-            lcd_write_lines("Potentiometer 1", Pot1);
-            break;
-        case 1:
-            lcd_write_lines("Potentiometer 2", Pot2);
-            break;
-        case 2:
-            lcd_write_lines("Potentiometer 3", Pot3);
-            break;
-        case 3:
-            lcd_write_lines("Array State", LCD_Menu[1]);
-            break;
-        default:
-            break;
-    }
+    LCD_Update_Flag = 1;
+ 
 }
 
 static bool lcd_timer_callback(repeating_timer_t *timer) {
@@ -265,23 +249,10 @@ static void init_display() {
     lcd_write_command(0x06);
 }
 
-static void init_dac_sck_output() {
-    PIO pio = PICO_AUDIO_I2S_PIO == 0 ? pio0 : pio1;
-    uint sm = pio_claim_unused_sm(pio, true);
-    uint offset = pio_add_program(pio, &gpio_clock_program);
-
-    pio_gpio_init(pio, DAC_SCK_PIN);
-
-    pio_sm_config config = gpio_clock_program_get_default_config(offset);
-    sm_config_set_set_pins(&config, DAC_SCK_PIN, 1);
-    sm_config_set_clkdiv(
-        &config,
-        (float)clock_get_hz(clk_sys) / (2.0f * DAC_SCK_FREQUENCY_HZ)
-    );
-
-    pio_sm_set_consecutive_pindirs(pio, sm, DAC_SCK_PIN, 1, true);
-    pio_sm_init(pio, sm, offset, &config);
-    pio_sm_set_enabled(pio, sm, true);
+static void init_dac_sck_low() {
+    gpio_init(DAC_SCK_PIN);
+    gpio_put(DAC_SCK_PIN, 0);
+    gpio_set_dir(DAC_SCK_PIN, GPIO_OUT);
 }
 
 static void init_sine_wave() {
@@ -349,7 +320,7 @@ int main()
 {
     stdio_init_all();
     init_sine_wave();
-    init_dac_sck_output();
+    init_dac_sck_low();
     audio_buffer_pool_t *audio_pool = init_audio();
 
     init_buttons();
@@ -370,6 +341,26 @@ int main()
     while (true) {
         poll_potentiometers();
         process_button_events();
+        if (LCD_Update_Flag) {
+            LCD_Update_Flag = 0;
+        
+            switch (LCD_Menu[0]) {
+            case 0:
+                lcd_write_lines("Potentiometer 1", Pot1);
+                break;
+            case 1:
+                lcd_write_lines("Potentiometer 2", Pot2);
+                break;
+            case 2:
+                lcd_write_lines("Potentiometer 3", Pot3);
+                break;
+            case 3:
+                lcd_write_lines("Array State", LCD_Menu[1]);
+                break;
+            default:
+                break;
+            }
+        }
         queue_sine_buffer(audio_pool, &phase);
     }
 }

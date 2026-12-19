@@ -1,14 +1,14 @@
-set(CMAKE_HOST_SYSTEM "Windows-10.0.26300")
-set(CMAKE_HOST_SYSTEM_NAME "Windows")
-set(CMAKE_HOST_SYSTEM_VERSION "10.0.26300")
-set(CMAKE_HOST_SYSTEM_PROCESSOR "AMD64")
+set(CMAKE_HOST_SYSTEM "Linux-7.3.9-300.fc45.x86_64")
+set(CMAKE_HOST_SYSTEM_NAME "Linux")
+set(CMAKE_HOST_SYSTEM_VERSION "7.3.9-300.fc45.x86_64")
+set(CMAKE_HOST_SYSTEM_PROCESSOR "x86_64")
 
-include("C:/Users/biark/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_arm_cortex_m0plus_gcc.cmake")
+include("/home/biarki/.pico-sdk/sdk/2.3.1/cmake/preload/toolchains/pico_riscv_gcc.cmake")
 
 set(CMAKE_SYSTEM "PICO")
 set(CMAKE_SYSTEM_NAME "PICO")
 set(CMAKE_SYSTEM_VERSION "")
-set(CMAKE_SYSTEM_PROCESSOR "cortex-m0plus")
+set(CMAKE_SYSTEM_PROCESSOR "hazard3")
 
 set(CMAKE_CROSSCOMPILING "TRUE")
 

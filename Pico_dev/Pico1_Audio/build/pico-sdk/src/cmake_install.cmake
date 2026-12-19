@@ -34,7 +34,7 @@ endif()
 
 # Set path to fallback-tool for dependency-resolution.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-objdump")
+  set(CMAKE_OBJDUMP "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-objdump")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
@@ -104,22 +104,22 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/pico_platform/cmake_install.cmake")
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2350/pico_platform/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/hardware_regs/cmake_install.cmake")
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2350/hardware_regs/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/hardware_structs/cmake_install.cmake")
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2350/hardware_structs/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2040/boot_stage2/cmake_install.cmake")
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2350/boot_stage2/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
@@ -209,11 +209,6 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_rtc/cmake_install.cmake")
-endif()
-
-if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  # Include the install script for the subdirectory.
   include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_spi/cmake_install.cmake")
 endif()
 
@@ -260,6 +255,46 @@ endif()
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
   include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_xosc/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_powman/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_psram/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_riscv_platform_timer/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_sha256/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_dcp/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_rcp/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_riscv/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/hardware_hazard3/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
@@ -379,6 +414,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_sha256/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_stdio_semihosting/cmake_install.cmake")
 endif()
 
@@ -390,11 +430,6 @@ endif()
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
   include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/pico_stdio_rtt/cmake_install.cmake")
-endif()
-
-if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  # Include the install script for the subdirectory.
-  include("/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico1_Audio/build/pico-sdk/src/rp2_common/cmsis/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)

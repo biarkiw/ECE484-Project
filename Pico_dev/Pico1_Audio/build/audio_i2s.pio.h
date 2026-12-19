@@ -20,7 +20,7 @@
 
 #define audio_i2s_wrap_target 0
 #define audio_i2s_wrap 7
-#define audio_i2s_pio_version 0
+#define audio_i2s_pio_version 1
 
 #define audio_i2s_offset_entry_point 7u
 
@@ -62,7 +62,7 @@ static inline pio_sm_config audio_i2s_program_get_default_config(uint offset) {
 
 #define audio_i2s_lrclk_wrap_target 0
 #define audio_i2s_lrclk_wrap 7
-#define audio_i2s_lrclk_pio_version 0
+#define audio_i2s_lrclk_pio_version 1
 
 #define audio_i2s_lrclk_offset_entry_point 0u
 

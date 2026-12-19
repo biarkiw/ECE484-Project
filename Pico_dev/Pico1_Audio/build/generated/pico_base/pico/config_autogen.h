@@ -4,7 +4,6 @@
 
 // based on PICO_CONFIG_HEADER_FILES:
 
-#include "/home/biarki/.pico-sdk/sdk/2.3.1/src/boards/include/boards/pico.h"
-#include "/home/biarki/.pico-sdk/sdk/2.3.1/src/rp2_common/cmsis/include/cmsis/rename_exceptions.h"
+#include "/home/biarki/.pico-sdk/sdk/2.3.1/src/boards/include/boards/pico2.h"
 
-// based on PICO_RP2040_CONFIG_HEADER_FILES:
+// based on PICO_RP2350_RISCV_CONFIG_HEADER_FILES:

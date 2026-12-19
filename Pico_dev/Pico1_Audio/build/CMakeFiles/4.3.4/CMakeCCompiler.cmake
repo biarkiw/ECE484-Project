@@ -1,7 +1,7 @@
-set(CMAKE_C_COMPILER "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc.exe")
+set(CMAKE_C_COMPILER "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc")
 set(CMAKE_C_COMPILER_ARG1 "")
 set(CMAKE_C_COMPILER_ID "GNU")
-set(CMAKE_C_COMPILER_VERSION "15.2.1")
+set(CMAKE_C_COMPILER_VERSION "16.1.0")
 set(CMAKE_C_COMPILER_VERSION_INTERNAL "")
 set(CMAKE_C_COMPILER_WRAPPER "")
 set(CMAKE_C_STANDARD_COMPUTED_DEFAULT "23")
@@ -19,16 +19,16 @@ set(CMAKE_C_SIMULATE_ID "")
 set(CMAKE_C_COMPILER_FRONTEND_VARIANT "GNU")
 set(CMAKE_C_COMPILER_APPLE_SYSROOT "")
 set(CMAKE_C_SIMULATE_VERSION "")
-set(CMAKE_C_COMPILER_ARCHITECTURE_ID "armv6")
+set(CMAKE_C_COMPILER_ARCHITECTURE_ID "riscv32")
 
 
 
 
-set(CMAKE_AR "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ar.exe")
-set(CMAKE_C_COMPILER_AR "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ar.exe")
-set(CMAKE_RANLIB "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ranlib.exe")
-set(CMAKE_C_COMPILER_RANLIB "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc-ranlib.exe")
-set(CMAKE_LINKER "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-ld.exe")
+set(CMAKE_AR "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ar")
+set(CMAKE_C_COMPILER_AR "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ar")
+set(CMAKE_RANLIB "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ranlib")
+set(CMAKE_C_COMPILER_RANLIB "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-gcc-ranlib")
+set(CMAKE_LINKER "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/bin/riscv32-pico-elf-ld")
 set(CMAKE_LINKER_LINK "")
 set(CMAKE_LINKER_LLD "")
 set(CMAKE_C_COMPILER_LINKER "NOTFOUND")
@@ -79,7 +79,7 @@ endif()
 
 
 
-set(CMAKE_C_IMPLICIT_INCLUDE_DIRECTORIES "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include-fixed;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include")
+set(CMAKE_C_IMPLICIT_INCLUDE_DIRECTORIES "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0/include-fixed;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/include")
 set(CMAKE_C_IMPLICIT_LINK_LIBRARIES "")
-set(CMAKE_C_IMPLICIT_LINK_DIRECTORIES "C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/thumb/v6-m/nofp;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib/thumb/v6-m/nofp;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/lib/gcc;C:/Users/biark/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/lib")
+set(CMAKE_C_IMPLICIT_LINK_DIRECTORIES "/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc/riscv32-pico-elf/16.1.0;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/lib/gcc;/home/biarki/.pico-sdk/toolchain/RISCV_PICO_2_3_1_0/riscv32-pico-elf/lib")
 set(CMAKE_C_IMPLICIT_LINK_FRAMEWORK_DIRECTORIES "")
