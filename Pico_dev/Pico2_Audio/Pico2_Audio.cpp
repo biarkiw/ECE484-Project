@@ -14,11 +14,24 @@
 #include "hardware/dma.h"
 #include "hardware/adc.h"
 #include "hardware/i2c.h"
+#include "hardware/irq.h"
+#include "hardware/pio.h"
+#include "pcm1860_i2s_rx.pio.h"
 #include <string.h>
 
 #define SINE_WAVE_TABLE_LEN 2048
 #define SAMPLES_PER_BUFFER 256
 #define AUDIO_SAMPLE_RATE 48000
+#define PCM1860_CONTROL_GPIO_FIRST 6
+#define PCM1860_INTERRUPT_GPIO 9
+#define PCM1860_DOUT_GPIO 11
+#define PCM1860_BCLK_GPIO 12
+#define PCM1860_LRCLK_GPIO 13
+#define PCM1860_RX_PIO pio1
+#define PCM1860_RX_PIO_SM 0
+#define PCM1860_RX_DMA_CHANNEL 2
+#define PCM1860_RX_RING_WORDS 512
+#define PCM1860_RX_RING_SIZE_BITS 11
 #define DAC_SCK_PIN 5
 // Strap the PCM5101A DEEMPH, FLT, and FMT pins low for no de-emphasis and I2S format.
 #define LCD_SDA_PIN 16
@@ -47,15 +60,32 @@ enum Button {
 };
 
 static volatile uint32_t button_events;
+static volatile bool pcm1860_interrupt_pending;
 static repeating_timer_t lcd_timer;
 
 static int16_t sine_wave_table[SINE_WAVE_TABLE_LEN];
+alignas(1u << PCM1860_RX_RING_SIZE_BITS)
+uint32_t pcm1860_i2s_rx_ring[PCM1860_RX_RING_WORDS];
+
+static void __isr pcm1860_rx_dma_irq_handler() {
+    if (dma_irqn_get_channel_status(1, PCM1860_RX_DMA_CHANNEL)) {
+        dma_irqn_acknowledge_channel(1, PCM1860_RX_DMA_CHANNEL);
+        dma_channel_set_trans_count(
+            PCM1860_RX_DMA_CHANNEL,
+            UINT32_MAX,
+            true
+        );
+    }
+}
 
 static void button_irq_handler(uint gpio, uint32_t events) {
     if ((events & GPIO_IRQ_EDGE_RISE) &&
         gpio >= BUTTON_GPIO_FIRST &&
         gpio < BUTTON_GPIO_FIRST + BUTTON_COUNT) {
         button_events |= 1u << (gpio - BUTTON_GPIO_FIRST);
+    } else if (gpio == PCM1860_INTERRUPT_GPIO &&
+               (events & GPIO_IRQ_EDGE_FALL)) {
+        pcm1860_interrupt_pending = true;
     }
 }
 
@@ -318,6 +348,89 @@ static audio_buffer_pool_t *init_audio() {
     return producer_pool;
 }
 
+static void set_pcm1860_control_pins(uint8_t value) {
+    gpio_put_masked(
+        0x7u << PCM1860_CONTROL_GPIO_FIRST,
+        ((uint32_t)value & 0x7u) << PCM1860_CONTROL_GPIO_FIRST
+    );
+}
+
+static void init_pcm1860_i2s_rx() {
+    for (uint gpio = PCM1860_CONTROL_GPIO_FIRST;
+         gpio < PCM1860_CONTROL_GPIO_FIRST + 3;
+         ++gpio) {
+        gpio_init(gpio);
+        gpio_put(gpio, 0);
+        gpio_set_dir(gpio, GPIO_OUT);
+    }
+
+    set_pcm1860_control_pins(0);
+
+    gpio_init(PCM1860_INTERRUPT_GPIO);
+    gpio_set_dir(PCM1860_INTERRUPT_GPIO, GPIO_IN);
+    gpio_pull_up(PCM1860_INTERRUPT_GPIO);
+    gpio_set_irq_enabled(
+        PCM1860_INTERRUPT_GPIO,
+        GPIO_IRQ_EDGE_FALL,
+        true
+    );
+
+    pio_sm_claim(PCM1860_RX_PIO, PCM1860_RX_PIO_SM);
+    uint offset = pio_add_program(
+        PCM1860_RX_PIO,
+        &pcm1860_i2s_rx_program
+    );
+
+    const uint input_pins[] = {
+        PCM1860_DOUT_GPIO,
+        PCM1860_BCLK_GPIO,
+        PCM1860_LRCLK_GPIO,
+    };
+    for (uint gpio : input_pins) {
+        pio_gpio_init(PCM1860_RX_PIO, gpio);
+        gpio_set_dir(gpio, GPIO_IN);
+    }
+
+    pio_sm_config config =
+        pcm1860_i2s_rx_program_get_default_config(offset);
+    sm_config_set_in_pins(&config, PCM1860_DOUT_GPIO);
+    sm_config_set_in_shift(&config, true, true, 32);
+    sm_config_set_fifo_join(&config, PIO_FIFO_JOIN_RX);
+    pio_sm_init(PCM1860_RX_PIO, PCM1860_RX_PIO_SM, offset, &config);
+
+    dma_channel_claim(PCM1860_RX_DMA_CHANNEL);
+    dma_channel_config dma_config =
+        dma_channel_get_default_config(PCM1860_RX_DMA_CHANNEL);
+    channel_config_set_dreq(&dma_config, DREQ_PIO1_RX0);
+    channel_config_set_transfer_data_size(&dma_config, DMA_SIZE_32);
+    channel_config_set_read_increment(&dma_config, false);
+    channel_config_set_write_increment(&dma_config, true);
+    channel_config_set_ring(
+        &dma_config,
+        true,
+        PCM1860_RX_RING_SIZE_BITS
+    );
+    irq_add_shared_handler(
+        DMA_IRQ_1,
+        pcm1860_rx_dma_irq_handler,
+        PICO_SHARED_IRQ_HANDLER_DEFAULT_ORDER_PRIORITY
+    );
+    dma_channel_set_irq1_enabled(PCM1860_RX_DMA_CHANNEL, true);
+    irq_set_enabled(DMA_IRQ_1, true);
+    dma_channel_configure(
+        PCM1860_RX_DMA_CHANNEL,
+        &dma_config,
+        pcm1860_i2s_rx_ring,
+        &PCM1860_RX_PIO->rxf[PCM1860_RX_PIO_SM],
+        UINT32_MAX,
+        true
+    );
+
+    pio_sm_set_enabled(PCM1860_RX_PIO, PCM1860_RX_PIO_SM, true);
+}
+
+
+
 int main()
 {
     stdio_init_all();
@@ -326,6 +439,7 @@ int main()
     audio_buffer_pool_t *audio_pool = init_audio();
 
     init_buttons();
+    init_pcm1860_i2s_rx();
     init_display();
 
     adc_init();
@@ -363,6 +477,7 @@ int main()
                 break;
             case 3:
                 lcd_write_lines("Array State", LCD_Menu[1]);
+                SineFreq = ((uint32_t)LCD_Menu[1] * 500)+500;
                 break;
             default:
                 break;

@@ -45,6 +45,7 @@ pico_set_program_version(Pico2_Audio "0.1")
 
 # Generate PIO header
 pico_generate_pio_header(Pico2_Audio ${CMAKE_CURRENT_LIST_DIR}/custom_i2s/audio_i2s.pio)
+pico_generate_pio_header(Pico2_Audio ${CMAKE_CURRENT_LIST_DIR}/custom_i2s/pcm1860_i2s_rx.pio)
 
 # Modify the below lines to enable/disable output over UART/USB
 pico_enable_stdio_uart(Pico2_Audio 1)
