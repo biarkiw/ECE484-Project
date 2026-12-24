@@ -1,3 +1,4 @@
+#define AUDIO_SPECTRAL_FLOAT 1
 #include "../audio_effects.h"
 
 #include <array>
@@ -72,6 +73,52 @@ int main() {
         }
         std::printf("%s FFT: generic=%lld us real-input=%lld us (%zu frames)\n",
                     inverse ? "inverse" : "forward", old_us, new_us, frame_count);
+    }
+    for (unsigned direction = 0; direction < 2; ++direction) {
+        const bool inverse = direction != 0;
+        std::vector<Frame> source_real = input;
+        std::vector<Frame> source_imaginary(frame_count);
+        float work_real[audio_effects::VOICE_FFT_SIZE];
+        float work_imaginary[audio_effects::VOICE_FFT_SIZE];
+        if (inverse) {
+            for (size_t i = 0; i < frame_count; ++i) {
+                audio_effects::floating_real_fft_256(
+                    source_real[i].data(), source_imaginary[i].data(),
+                    work_real, work_imaginary, false
+                );
+            }
+        }
+        std::vector<Frame> full_real = source_real;
+        std::vector<Frame> full_imaginary = source_imaginary;
+        std::vector<Frame> packed_real = source_real;
+        std::vector<Frame> packed_imaginary = source_imaginary;
+        auto start = Clock::now();
+        for (size_t i = 0; i < frame_count; ++i) {
+            audio_effects::floating_fft_256(
+                full_real[i].data(), full_imaginary[i].data(),
+                work_real, work_imaginary, inverse
+            );
+        }
+        const auto full_us = microseconds(start);
+        start = Clock::now();
+        for (size_t i = 0; i < frame_count; ++i) {
+            audio_effects::floating_real_fft_256(
+                packed_real[i].data(), packed_imaginary[i].data(),
+                work_real, work_imaginary, inverse
+            );
+        }
+        const auto packed_us = microseconds(start);
+        int32_t max_difference = 0;
+        for (size_t i = 0; i < frame_count; ++i) {
+            for (size_t k = 0; k < audio_effects::VOICE_FFT_SIZE; ++k) {
+                const int32_t difference = full_real[i][k] - packed_real[i][k];
+                const int32_t magnitude = difference < 0 ? -difference : difference;
+                if (magnitude > max_difference) max_difference = magnitude;
+            }
+        }
+        std::printf("%s float FFT: full=%lld us packed=%lld us max real difference=%d (%zu frames)\n",
+                    inverse ? "inverse" : "forward", full_us, packed_us,
+                    max_difference, frame_count);
     }
     std::vector<uint64_t> powers(magnitude_count);
     for (uint64_t &power : powers) {

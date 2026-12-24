@@ -1,0 +1,28 @@
+CMakeFiles/Pico2_Audio.dir/_deps/pico_extras-src/src/common/pico_util_buffer/buffer.c.o: \
+ /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm/_deps/pico_extras-src/src/common/pico_util_buffer/buffer.c \
+ /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm/_deps/pico_extras-src/src/common/pico_util_buffer/include/pico/util/buffer.h \
+ /home/biarki/.pico-sdk/sdk/2.3.1/src/common/pico_base_headers/include/pico/types.h \
+ /home/biarki/.pico-sdk/sdk/2.3.1/src/common/pico_base_headers/include/pico/assert.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include/stdbool.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/assert.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/_ansi.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/newlib.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/_newlib_version.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/sys/config.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/machine/ieeefp.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/sys/features.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include/stdint.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/stdint.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/machine/_default_types.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/sys/_intsup.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/sys/_stdint.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/lib/gcc/arm-none-eabi/15.2.1/include/stddef.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/stdlib.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/sys/reent.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/_ansi.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/sys/cdefs.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/sys/_types.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/machine/_types.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/sys/lock.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/machine/stdlib.h \
+ /home/biarki/.pico-sdk/toolchain/15_2_Rel1/arm-none-eabi/include/alloca.h

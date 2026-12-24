@@ -21,6 +21,7 @@
 #include "pcm1860_i2s_clock.pio.h"
 // #include "pcm1860_mclk.pio.h"
 #include "audio_effects.h"
+#include "audio_input_buffer.h"
 #include "audio_clock.h"
 #include "wav_playlist.h"
 #include <string.h>
@@ -41,6 +42,9 @@
 #define PCM1860_RX_DMA_CHANNEL 2
 #define PCM1860_RX_RING_WORDS 512
 #define PCM1860_RX_RING_SIZE_BITS 11
+#define PCM1860_RX_DMA_RELOAD 0x0ffffe00u
+#define INPUT_BLOCK_FRAMES 64
+#define INPUT_BLOCK_COUNT 8
 #define PCM1860_SYSTEM_CLOCK_KHZ 144000
 #define DAC_SCK_PIN 5
 // Strap the PCM5101A DEEMPH, FLT, and FMT pins low for no de-emphasis and I2S format.
@@ -54,20 +58,18 @@
 #define BUTTON_GPIO_FIRST 19
 #define BUTTON_COUNT 4
 
+static_assert((PCM1860_RX_RING_WORDS & (PCM1860_RX_RING_WORDS - 1u)) == 0);
+static_assert(PCM1860_RX_DMA_RELOAD % PCM1860_RX_RING_WORDS == 0);
+static_assert(INPUT_BLOCK_FRAMES * 2u <= PCM1860_RX_RING_WORDS / 2u);
 
-volatile uint32_t audio_input_source = 1; // 0 = PCM1860, 1 = sine wave, 2 = WAV playlist
+//volatile uint32_t audio_input_source = AUDIO_INPUT_SOURCE; // 0 = PCM1860, 1 = sine wave, 2 = WAV playlist
+volatile uint32_t audio_input_source = 2;
 
 extern "C" {
 extern const uint8_t drum_wav_start[], drum_wav_end[];
 extern const uint8_t guitar_wav_start[], guitar_wav_end[];
 extern const uint8_t toms_wav_start[], toms_wav_end[];
 }
-
-struct StereoFrame {
-    int16_t left;
-    int16_t right;
-};
-static_assert(sizeof(StereoFrame) == 2u * sizeof(int16_t));
 
 static int16_t ui_menu[2] = {0, 0};
 
@@ -84,19 +86,14 @@ static volatile bool pcm1860_interrupt_pending;
 static int16_t sine_wave_table[SINE_WAVE_TABLE_LEN];
 alignas(1u << PCM1860_RX_RING_SIZE_BITS)
 uint32_t pcm1860_i2s_rx_ring[PCM1860_RX_RING_WORDS];
-static uint32_t pcm1860_rx_read_index;
-static bool pcm1860_rx_read_initialized;
-
-static void __isr pcm1860_rx_dma_irq_handler() {
-    if (dma_irqn_get_channel_status(1, PCM1860_RX_DMA_CHANNEL)) {
-        dma_irqn_acknowledge_channel(1, PCM1860_RX_DMA_CHANNEL);
-        dma_channel_set_trans_count(
-            PCM1860_RX_DMA_CHANNEL,
-            UINT32_MAX,
-            true
-        );
-    }
-}
+static AudioInputBuffer<INPUT_BLOCK_FRAMES, INPUT_BLOCK_COUNT> input_buffer;
+static AudioCaptureCursor capture_cursor(PCM1860_RX_RING_WORDS, PCM1860_RX_DMA_RELOAD);
+static std::atomic<uint32_t> input_waits{0};
+static std::atomic<uint32_t> capture_dropped_frames{0};
+static std::atomic<uint32_t> input_service_max_us{0};
+static std::atomic<uint32_t> input_sine_phase_step{0};
+static WavPlaylist input_wav_playlist{};
+static repeating_timer_t input_timer;
 
 static void button_irq_handler(uint gpio, uint32_t events) {
     if ((events & GPIO_IRQ_EDGE_RISE) &&
@@ -219,14 +216,20 @@ static void report_audio_timing() {
     const AudioTiming timing = shared_audio_timing;
     critical_section_exit(&controls_lock);
     printf(
-        "AUDIO_DIAG effect=%lu underruns=%lu startup_silences=%lu "
+        "AUDIO_DIAG platform=%s spectral=%s effect=%lu underruns=%lu startup_silences=%lu "
+        "input_waits=%lu capture_dropped_frames=%lu input_service_max_us=%lu "
         "buffers=%lu buffer_total_us=%llu buffer_max_us=%lu "
         "frames_l=%lu frame_l_total_us=%llu frame_l_max_us=%lu "
         "frames_r=%lu frame_r_total_us=%llu frame_r_max_us=%lu "
         "hop=%lu window=%lu\n",
+        PICO_PLATFORM_STRING,
+        AUDIO_SPECTRAL_FLOAT ? "float" : "fixed",
         (unsigned long)timing.effect,
         (unsigned long)audio_i2s_underrun_count(),
         (unsigned long)audio_i2s_startup_silence_count(),
+        (unsigned long)input_waits.load(std::memory_order_relaxed),
+        (unsigned long)capture_dropped_frames.load(std::memory_order_relaxed),
+        (unsigned long)input_service_max_us.load(std::memory_order_relaxed),
         (unsigned long)timing.buffer_count,
         (unsigned long long)timing.buffer_total_us,
         (unsigned long)timing.buffer_max_us,
@@ -422,9 +425,83 @@ static void update_display() {
 
 static void publish_controls() {
     const PotentiometerReadings pots = poll_potentiometers();
+    static int16_t previous_sine_menu = -1;
+    if (ui_menu[1] != previous_sine_menu) {
+        const uint32_t frequency = static_cast<uint32_t>(ui_menu[1]) * 500u + 500u;
+        input_sine_phase_step.store(
+            static_cast<uint32_t>((static_cast<uint64_t>(frequency) << 32u) /
+                                  AUDIO_SAMPLE_RATE),
+            std::memory_order_relaxed
+        );
+        previous_sine_menu = ui_menu[1];
+    }
     critical_section_enter_blocking(&controls_lock);
     shared_controls = {{ui_menu[0], ui_menu[1]}, pots};
     critical_section_exit(&controls_lock);
+}
+
+static bool service_audio_input(repeating_timer_t *) {
+    const uint32_t start_us = time_us_32();
+    static uint32_t previous_source = UINT32_MAX;
+    static uint32_t sine_phase = 0;
+    static uint32_t dropped_frames = 0;
+    static uint32_t max_us = 0;
+    const uint32_t source = audio_input_source;
+    if (source > 2u) {
+        panic("Invalid audio input source: %lu\n", (unsigned long)source);
+    }
+    if (source == 0u) {
+        const uint32_t remaining =
+            dma_hw->ch[PCM1860_RX_DMA_CHANNEL].transfer_count &
+            DMA_CH0_TRANS_COUNT_COUNT_BITS;
+        const uint32_t progress = PCM1860_RX_DMA_RELOAD - remaining;
+        if (previous_source != source) {
+            capture_cursor.reset(progress);
+        } else {
+            dropped_frames += capture_cursor.observe(progress);
+            capture_dropped_frames.store(dropped_frames, std::memory_order_relaxed);
+        }
+    }
+    previous_source = source;
+
+    for (unsigned block = 0; block < 2; ++block) {
+        StereoFrame *output = input_buffer.producer_block();
+        if (!output ||
+            (source == 0u && capture_cursor.available_words() < INPUT_BLOCK_FRAMES * 2u)) {
+            break;
+        }
+        if (source == 0u) {
+            const volatile uint32_t *ring = pcm1860_i2s_rx_ring;
+            uint32_t index = capture_cursor.read_index();
+            for (unsigned i = 0; i < INPUT_BLOCK_FRAMES; ++i) {
+                output[i].left = static_cast<int16_t>(ring[index] >> 16u);
+                output[i].right = static_cast<int16_t>(
+                    ring[(index + 1u) & (PCM1860_RX_RING_WORDS - 1u)] >> 16u
+                );
+                index = (index + 2u) & (PCM1860_RX_RING_WORDS - 1u);
+            }
+            capture_cursor.consume(INPUT_BLOCK_FRAMES * 2u);
+        } else if (source == 1u) {
+            const uint32_t step = input_sine_phase_step.load(std::memory_order_relaxed);
+            for (unsigned i = 0; i < INPUT_BLOCK_FRAMES; ++i) {
+                const int16_t sample = sine_wave_table[sine_phase >> (32 - 11)];
+                sine_phase += step;
+                output[i] = {sample, sample};
+            }
+        } else {
+            for (unsigned i = 0; i < INPUT_BLOCK_FRAMES; ++i) {
+                const WavFrame frame = wav_playlist_next(&input_wav_playlist);
+                output[i] = {frame.left, frame.right};
+            }
+        }
+        input_buffer.producer_commit();
+    }
+    const uint32_t elapsed_us = time_us_32() - start_us;
+    if (elapsed_us > max_us) {
+        max_us = elapsed_us;
+        input_service_max_us.store(max_us, std::memory_order_relaxed);
+    }
+    return true;
 }
 
 static void ui_core1() {
@@ -437,6 +514,13 @@ static void ui_core1() {
     adc_gpio_init(28);
     lcd_write_lines("Pico Audio", "by Biarki");
     publish_controls();
+    alarm_pool_t *input_alarm_pool = alarm_pool_create_with_unused_hardware_alarm(1);
+    if (!input_alarm_pool ||
+        !alarm_pool_add_repeating_timer_us(
+            input_alarm_pool, -500, service_audio_input, nullptr, &input_timer
+        )) {
+        panic("Unable to start audio input timer\n");
+    }
     multicore_fifo_push_blocking(1);
 
     uint64_t next_display_update = time_us_64() + 1000000u;
@@ -521,39 +605,6 @@ static void queue_linked_stereo_effect_buffer(
     buffer->sample_count = buffer->max_sample_count;
     give_audio_buffer(audio_pool, buffer);
     record_buffer_timing(time_us_32() - start_us);
-}
-
-static int16_t pcm1860_word_to_sample(uint32_t word) {
-    return static_cast<int16_t>(word >> 16u);
-}
-
-static StereoFrame read_pcm1860_input_frame() {
-    const uintptr_t ring_address = (uintptr_t)pcm1860_i2s_rx_ring;
-    const uintptr_t write_address =
-        (uintptr_t)dma_hw->ch[PCM1860_RX_DMA_CHANNEL].write_addr;
-    uint32_t write_index =
-        (uint32_t)((write_address - ring_address) / sizeof(uint32_t))
-        & (PCM1860_RX_RING_WORDS - 1u);
-
-    if (!pcm1860_rx_read_initialized) {
-        pcm1860_rx_read_index =
-            (write_index - 256u) & (PCM1860_RX_RING_WORDS - 1u);
-        pcm1860_rx_read_index &= ~1u;
-        pcm1860_rx_read_initialized = true;
-    }
-
-    const uint32_t left_word = pcm1860_i2s_rx_ring[
-        pcm1860_rx_read_index & (PCM1860_RX_RING_WORDS - 1u)
-    ];
-    const uint32_t right_word = pcm1860_i2s_rx_ring[
-        (pcm1860_rx_read_index + 1u) & (PCM1860_RX_RING_WORDS - 1u)
-    ];
-    pcm1860_rx_read_index =
-        (pcm1860_rx_read_index + 2u) & (PCM1860_RX_RING_WORDS - 1u);
-    return {
-        pcm1860_word_to_sample(left_word),
-        pcm1860_word_to_sample(right_word)
-    };
 }
 
 static audio_buffer_pool_t *init_audio() {
@@ -717,19 +768,13 @@ static void init_pcm1860_i2s_rx() {
         true,
         PCM1860_RX_RING_SIZE_BITS
     );
-    irq_add_shared_handler(
-        DMA_IRQ_1,
-        pcm1860_rx_dma_irq_handler,
-        PICO_SHARED_IRQ_HANDLER_DEFAULT_ORDER_PRIORITY
-    );
-    dma_channel_set_irq1_enabled(PCM1860_RX_DMA_CHANNEL, true);
-    irq_set_enabled(DMA_IRQ_1, true);
     dma_channel_configure(
         PCM1860_RX_DMA_CHANNEL,
         &dma_config,
         pcm1860_i2s_rx_ring,
         &PCM1860_RX_PIO->rxf[PCM1860_RX_PIO_SM],
-        UINT32_MAX,
+        // A ring-aligned reload keeps the live transfer count usable as a cursor.
+        dma_encode_transfer_count_with_self_trigger(PCM1860_RX_DMA_RELOAD),
         true
     );
 
@@ -762,7 +807,7 @@ int main()
             panic("Invalid embedded WAV file %u\n", (unsigned)i);
         }
     }
-    WavPlaylist wav_playlist{wav_clips, 3, 0, 0};
+    input_wav_playlist = {wav_clips, 3, 0, 0};
     init_sine_wave();
     init_dac_sck_low();
     audio_buffer_pool_t *audio_pool = init_audio();
@@ -773,11 +818,6 @@ int main()
     if (multicore_fifo_pop_blocking() != 1u) {
         panic("Invalid UI core response\n");
     }
-
-    uint32_t phase = 0;
-    uint32_t SineFreq = 0;
-    uint32_t sine_frequency_hz = 0;
-    uint32_t sine_phase_step = 0;
 
     static audio_effects::Tremolo tremolo_state[2]{};
     static audio_effects::ModulatedDelay vibrato_state[2]{};
@@ -891,23 +931,27 @@ int main()
         96 * audio_effects::Q8_ONE
     );
 
-    auto audio_input = [&]() {
-        switch (audio_input_source) {
-            case 0:
-                return read_pcm1860_input_frame();
-            case 1: {
-                const int16_t sample = sine_wave_table[phase >> (32 - 11)];
-                phase += sine_phase_step;
-                return StereoFrame{sample, sample};
+    auto audio_input = []() {
+        static const StereoFrame *block = nullptr;
+        static uint32_t index = 0;
+        static uint32_t waits = 0;
+        if (!block) {
+            block = input_buffer.consumer_block();
+            if (!block) {
+                input_waits.store(++waits, std::memory_order_relaxed);
+                do {
+                    tight_loop_contents();
+                    block = input_buffer.consumer_block();
+                } while (!block);
             }
-            case 2: {
-                const WavFrame frame = wav_playlist_next(&wav_playlist);
-                return StereoFrame{frame.left, frame.right};
-            }
-            default:
-                panic("Invalid audio input source: %lu\n",
-                      (unsigned long)audio_input_source);
         }
+        const StereoFrame frame = block[index++];
+        if (index == INPUT_BLOCK_FRAMES) {
+            input_buffer.consumer_release();
+            block = nullptr;
+            index = 0;
+        }
+        return frame;
     };
 
     auto process_spectral = [&](uint channel, int16_t sample) {
@@ -984,13 +1028,6 @@ int main()
             }
             previous_menu_position = LCD_Menu[0];
         }
-        SineFreq = ((uint32_t)LCD_Menu[1] * 500u) + 500u;
-        sine_frequency_hz = SineFreq;
-        sine_phase_step = static_cast<uint32_t>(
-            (static_cast<uint64_t>(sine_frequency_hz) << 32) /
-            AUDIO_SAMPLE_RATE
-        );
-
         switch (LCD_Menu[0]) {
             case 0:
                 // POT3 is intentionally unused for tremolo.

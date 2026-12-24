@@ -3,6 +3,14 @@
 
 #include <stdint.h>
 
+#ifndef AUDIO_SPECTRAL_FLOAT
+#define AUDIO_SPECTRAL_FLOAT 0
+#endif
+
+#if AUDIO_SPECTRAL_FLOAT
+#include <math.h>
+#endif
+
 namespace audio_effects {
 
 // Buffers indexed with a bit mask must retain their power-of-two lengths.
@@ -168,6 +176,10 @@ struct SpectralEffect {
     int32_t imaginary[VOICE_FFT_SIZE];
     int32_t auxiliary_real[VOICE_FFT_SIZE];
     int32_t auxiliary_imaginary[VOICE_FFT_SIZE];
+#if AUDIO_SPECTRAL_FLOAT
+    float fft_real[VOICE_FFT_SIZE];
+    float fft_imaginary[VOICE_FFT_SIZE];
+#endif
     int32_t overlap_add[VOICE_OUTPUT_LENGTH];
     uint32_t overlap_weight[VOICE_OUTPUT_LENGTH];
 };
@@ -1597,6 +1609,17 @@ inline uint32_t complex_magnitude(int32_t real, int32_t imaginary) {
     );
 }
 
+inline uint32_t spectral_magnitude(int32_t real, int32_t imaginary) {
+#if AUDIO_SPECTRAL_FLOAT
+    const float r = static_cast<float>(real);
+    const float i = static_cast<float>(imaginary);
+    const float magnitude = sqrtf(r * r + i * i);
+    return magnitude >= 65535.0f ? 65535u : static_cast<uint32_t>(magnitude);
+#else
+    return complex_magnitude(real, imaginary);
+#endif
+}
+
 // In-place radix-2 FFT: bit-reverse inputs, then run butterfly stages.
 // The forward transform divides by two at every stage (1/256 overall);
 // the inverse is unscaled.
@@ -1729,6 +1752,201 @@ inline void fixed_fft_256_real_input(
             inverse ? -rotated_imaginary : -rotated_imaginary / 2;
     }
     fixed_fft_256_stages(real, imaginary, inverse, 8u);
+}
+
+#if AUDIO_SPECTRAL_FLOAT
+inline int32_t fft_float_to_int(float value) {
+    if (value >= 2147483648.0f) {
+        return INT32_MAX;
+    }
+    if (value <= -2147483648.0f) {
+        return INT32_MIN;
+    }
+    return static_cast<int32_t>(value >= 0.0f ? value + 0.5f : value - 0.5f);
+}
+
+inline void floating_fft_256(
+    int32_t *real,
+    int32_t *imaginary,
+    float *work_real,
+    float *work_imaginary,
+    bool inverse
+) {
+    for (uint32_t i = 0; i < VOICE_FFT_SIZE; ++i) {
+        work_real[i] = static_cast<float>(real[i]);
+        work_imaginary[i] = static_cast<float>(imaginary[i]);
+    }
+    uint32_t reversed = 0;
+    for (uint32_t index = 1; index < VOICE_FFT_SIZE; ++index) {
+        uint32_t bit = VOICE_FFT_SIZE >> 1u;
+        while ((reversed & bit) != 0u) {
+            reversed ^= bit;
+            bit >>= 1u;
+        }
+        reversed ^= bit;
+        if (index < reversed) {
+            const float r = work_real[index];
+            const float i = work_imaginary[index];
+            work_real[index] = work_real[reversed];
+            work_imaginary[index] = work_imaginary[reversed];
+            work_real[reversed] = r;
+            work_imaginary[reversed] = i;
+        }
+    }
+    const float scale = inverse ? 1.0f : 0.5f;
+    for (uint32_t width = 2; width <= VOICE_FFT_SIZE; width <<= 1u) {
+        const uint32_t half_width = width >> 1u;
+        const uint32_t twiddle_step = VOICE_FFT_SIZE / width;
+        for (uint32_t offset = 0; offset < half_width; ++offset) {
+            const uint32_t twiddle_index = offset * twiddle_step;
+            const float wr = SINE_TABLE_Q15[(twiddle_index + 64u) & 255u] /
+                             32768.0f;
+            const float wi = SINE_TABLE_Q15[twiddle_index & 255u] *
+                             (inverse ? 1.0f / 32768.0f : -1.0f / 32768.0f);
+            for (uint32_t block = 0; block < VOICE_FFT_SIZE; block += width) {
+                const uint32_t even = block + offset;
+                const uint32_t odd = even + half_width;
+                const float rotated_real = work_real[odd] * wr - work_imaginary[odd] * wi;
+                const float rotated_imaginary = work_real[odd] * wi + work_imaginary[odd] * wr;
+                const float even_real = work_real[even];
+                const float even_imaginary = work_imaginary[even];
+                work_real[even] = (even_real + rotated_real) * scale;
+                work_imaginary[even] = (even_imaginary + rotated_imaginary) * scale;
+                work_real[odd] = (even_real - rotated_real) * scale;
+                work_imaginary[odd] = (even_imaginary - rotated_imaginary) * scale;
+            }
+        }
+    }
+    for (uint32_t i = 0; i < VOICE_FFT_SIZE; ++i) {
+        real[i] = fft_float_to_int(work_real[i]);
+        imaginary[i] = fft_float_to_int(work_imaginary[i]);
+    }
+}
+
+// Transform 128 complex values packed from the even and odd real samples.
+inline void floating_fft_128(float *real, float *imaginary, bool inverse) {
+    constexpr uint32_t size = VOICE_FFT_SIZE / 2u;
+    uint32_t reversed = 0;
+    for (uint32_t index = 1; index < size; ++index) {
+        uint32_t bit = size >> 1u;
+        while ((reversed & bit) != 0u) {
+            reversed ^= bit;
+            bit >>= 1u;
+        }
+        reversed ^= bit;
+        if (index < reversed) {
+            const float r = real[index];
+            const float i = imaginary[index];
+            real[index] = real[reversed];
+            imaginary[index] = imaginary[reversed];
+            real[reversed] = r;
+            imaginary[reversed] = i;
+        }
+    }
+    const float scale = inverse ? 1.0f : 0.5f;
+    for (uint32_t width = 2; width <= size; width <<= 1u) {
+        const uint32_t half = width >> 1u;
+        const uint32_t step = VOICE_FFT_SIZE / width;
+        for (uint32_t offset = 0; offset < half; ++offset) {
+            const uint32_t twiddle = offset * step;
+            const float wr = SINE_TABLE_Q15[(twiddle + 64u) & 255u] / 32768.0f;
+            const float wi = SINE_TABLE_Q15[twiddle] *
+                (inverse ? 1.0f / 32768.0f : -1.0f / 32768.0f);
+            for (uint32_t block = 0; block < size; block += width) {
+                const uint32_t even = block + offset;
+                const uint32_t odd = even + half;
+                const float rotated_real = real[odd] * wr - imaginary[odd] * wi;
+                const float rotated_imaginary = real[odd] * wi + imaginary[odd] * wr;
+                const float even_real = real[even];
+                const float even_imaginary = imaginary[even];
+                real[even] = (even_real + rotated_real) * scale;
+                imaginary[even] = (even_imaginary + rotated_imaginary) * scale;
+                real[odd] = (even_real - rotated_real) * scale;
+                imaginary[odd] = (even_imaginary - rotated_imaginary) * scale;
+            }
+        }
+    }
+}
+
+// Forward input must be real; inverse input must be conjugate symmetric.
+// The forward transform is scaled by 1/256 and the inverse is unscaled.
+inline void floating_real_fft_256(
+    int32_t *real,
+    int32_t *imaginary,
+    float *work_real,
+    float *work_imaginary,
+    bool inverse
+) {
+    constexpr uint32_t half = VOICE_FFT_SIZE / 2u;
+    if (!inverse) {
+        for (uint32_t i = 0; i < half; ++i) {
+            work_real[i] = static_cast<float>(real[2u * i]);
+            work_imaginary[i] = static_cast<float>(real[2u * i + 1u]);
+        }
+        floating_fft_128(work_real, work_imaginary, false);
+        for (uint32_t k = 0; k <= half; ++k) {
+            const uint32_t a = k & (half - 1u);
+            const uint32_t b = (half - a) & (half - 1u);
+            const float sum_real = work_real[a] + work_real[b];
+            const float sum_imaginary = work_imaginary[a] - work_imaginary[b];
+            const float diff_real = work_real[a] - work_real[b];
+            const float diff_imaginary = work_imaginary[a] + work_imaginary[b];
+            const float wr = SINE_TABLE_Q15[(k + 64u) & 255u] / 32768.0f;
+            const float wi = -SINE_TABLE_Q15[k] / 32768.0f;
+            real[k] = fft_float_to_int(
+                (sum_real + wr * diff_imaginary + wi * diff_real) * 0.25f
+            );
+            imaginary[k] = fft_float_to_int(
+                (sum_imaginary - wr * diff_real + wi * diff_imaginary) * 0.25f
+            );
+        }
+        imaginary[0] = imaginary[half] = 0;
+        for (uint32_t k = 1; k < half; ++k) {
+            real[VOICE_FFT_SIZE - k] = real[k];
+            imaginary[VOICE_FFT_SIZE - k] = -imaginary[k];
+        }
+    } else {
+        for (uint32_t k = 0; k < half; ++k) {
+            const float ar = static_cast<float>(real[k]);
+            const float ai = static_cast<float>(imaginary[k]);
+            const float br = static_cast<float>(real[half - k]);
+            const float bi = -static_cast<float>(imaginary[half - k]);
+            const float wr = SINE_TABLE_Q15[(k + 64u) & 255u] / 32768.0f;
+            const float wi = SINE_TABLE_Q15[k] / 32768.0f;
+            const float dr = ar - br;
+            const float di = ai - bi;
+            work_real[k] = ar + br - (wr * di + wi * dr);
+            work_imaginary[k] = ai + bi + (wr * dr - wi * di);
+        }
+        floating_fft_128(work_real, work_imaginary, true);
+        for (uint32_t i = 0; i < half; ++i) {
+            real[2u * i] = fft_float_to_int(work_real[i]);
+            real[2u * i + 1u] = fft_float_to_int(work_imaginary[i]);
+            imaginary[2u * i] = imaginary[2u * i + 1u] = 0;
+        }
+    }
+}
+#endif
+
+inline void spectral_fft(
+    SpectralEffect &state,
+    int32_t *real,
+    int32_t *imaginary,
+    bool inverse
+) {
+#if AUDIO_SPECTRAL_FLOAT
+    if (state.type == SpectralEffectType::Robotization) {
+        floating_fft_256(real, imaginary, state.fft_real, state.fft_imaginary, inverse);
+    } else {
+        floating_real_fft_256(real, imaginary, state.fft_real, state.fft_imaginary, inverse);
+    }
+#else
+    if (state.type == SpectralEffectType::Robotization) {
+        fixed_fft_256_real_input(real, imaginary, inverse);
+    } else {
+        fixed_fft_256(real, imaginary, inverse);
+    }
+#endif
 }
 
 // Reset streaming counters, learned noise and output accumulation when
@@ -2012,13 +2230,10 @@ inline void spectral_effect_process_frame(
             state.auxiliary_imaginary[sample] = 0;
         }
     }
-    if (state.type == SpectralEffectType::Robotization) {
-        fixed_fft_256_real_input(state.real, state.imaginary, false);
-    } else {
-        fixed_fft_256(state.real, state.imaginary, false);
-    }
+    spectral_fft(state, state.real, state.imaginary, false);
     if (state.type == SpectralEffectType::Mutation) {
-        fixed_fft_256(
+        spectral_fft(
+            state,
             state.auxiliary_real,
             state.auxiliary_imaginary,
             false
@@ -2034,7 +2249,7 @@ inline void spectral_effect_process_frame(
     // denoising attenuates learned noise; whisperization rotates phases.
     if (state.type == SpectralEffectType::Robotization) {
         for (uint32_t bin = 0; bin < VOICE_FFT_BINS; ++bin) {
-            const uint32_t magnitude = complex_magnitude(
+            const uint32_t magnitude = spectral_magnitude(
                 state.real[bin],
                 state.imaginary[bin]
             );
@@ -2050,11 +2265,11 @@ inline void spectral_effect_process_frame(
         for (uint32_t bin = 0; bin < VOICE_FFT_BINS; ++bin) {
             if (state.type == SpectralEffectType::Mutation) {
                 const int32_t current_magnitude =
-                    static_cast<int32_t>(complex_magnitude(
+                    static_cast<int32_t>(spectral_magnitude(
                         state.real[bin], state.imaginary[bin]
                     ));
                 const int32_t delayed_magnitude =
-                    static_cast<int32_t>(complex_magnitude(
+                    static_cast<int32_t>(spectral_magnitude(
                         state.auxiliary_real[bin],
                         state.auxiliary_imaginary[bin]
                     ));
@@ -2081,7 +2296,7 @@ inline void spectral_effect_process_frame(
                 }
             } else if (state.type == SpectralEffectType::Denoising &&
                        (state.noise_profile_ready || update_noise_profile)) {
-                const uint32_t magnitude = complex_magnitude(
+                const uint32_t magnitude = spectral_magnitude(
                     state.real[bin], state.imaginary[bin]
                 );
                 if (update_noise_profile) {
@@ -2142,11 +2357,7 @@ inline void spectral_effect_process_frame(
         state.noise_profile_ready = true;
     }
 
-    if (state.type == SpectralEffectType::Robotization) {
-        fixed_fft_256_real_input(state.real, state.imaginary, true);
-    } else {
-        fixed_fft_256(state.real, state.imaginary, true);
-    }
+    spectral_fft(state, state.real, state.imaginary, true);
     const uint32_t output_start = current_sample + 1u;
     for (uint32_t sample = 0; sample < VOICE_FFT_SIZE; ++sample) {
         const int16_t frame_sample = static_cast<int16_t>(

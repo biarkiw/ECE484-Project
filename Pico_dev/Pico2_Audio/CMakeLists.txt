@@ -16,11 +16,11 @@ else()
     set(USERHOME $ENV{HOME})
 endif()
 set(sdkVersion 2.3.1)
-set(toolchainVersion RISCV_PICO_2_3_1_0)
+set(toolchainVersion 15_2_Rel1)
 set(picotoolVersion 2.3.1)
-set(PICO_PLATFORM rp2350-riscv CACHE STRING "Pico platform")
-if (NOT PICO_PLATFORM STREQUAL "rp2350-riscv")
-    message(FATAL_ERROR "Pico2_Audio requires PICO_PLATFORM=rp2350-riscv")
+set(PICO_PLATFORM rp2350-arm-s CACHE STRING "Pico platform")
+if (NOT PICO_PLATFORM STREQUAL "rp2350-arm-s")
+    message(FATAL_ERROR "Pico2_Audio requires rp2350-arm-s; configure a new build directory")
 endif()
 set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
 if (EXISTS ${picoVscode})
@@ -100,10 +100,13 @@ target_link_libraries(Pico2_Audio
 
 target_compile_definitions(Pico2_Audio PRIVATE
         AUDIO_INPUT_SOURCE=${AUDIO_INPUT_SOURCE}
+        AUDIO_SPECTRAL_FLOAT=1
         PICO_AUDIO_I2S_MONO_INPUT=0
         PICO_AUDIO_I2S_MONO_OUTPUT=0
         PICO_PRINTF_SUPPORT_FLOAT=0
 )
+
+target_compile_options(Pico2_Audio PRIVATE -fno-math-errno)
 
 pico_add_extra_outputs(Pico2_Audio)
 
