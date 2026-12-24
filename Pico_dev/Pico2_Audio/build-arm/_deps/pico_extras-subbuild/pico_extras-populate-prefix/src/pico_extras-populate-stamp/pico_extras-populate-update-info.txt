@@ -1,7 +1,0 @@
-# This is a generated file and its contents are an internal implementation detail.
-# The patch step will be re-executed if anything in this file changes.
-# No other meaning or use of this file is supported.
-
-command (connected)=/home/biarki/.pico-sdk/cmake/v4.3.4/bin/cmake;-Dcan_fetch=YES;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm/_deps/pico_extras-subbuild/pico_extras-populate-prefix/tmp/pico_extras-populate-gitupdate.cmake
-command (disconnected)=/home/biarki/.pico-sdk/cmake/v4.3.4/bin/cmake;-Dcan_fetch=NO;-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE;-P;/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm/_deps/pico_extras-subbuild/pico_extras-populate-prefix/tmp/pico_extras-populate-gitupdate.cmake
-work_dir=/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm/_deps/pico_extras-src

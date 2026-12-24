@@ -4,9 +4,10 @@ Project files for the ECE 484 project, along with the hardware design files for 
 ## Pico2 Audio
 
 `Pico_dev/Pico2_Audio` targets the RP2350 Arm cores and uses single-precision
-FFTs and magnitudes for spectral effects; other processing remains
-fixed-point. Mutation, denoising, and whisperization use packed real FFTs
-(128-point complex transforms); robotization retains the full complex FFT.
+FFTs, magnitudes, and overlap-normalization estimates for spectral effects;
+other processing remains fixed-point. The normalization estimate is corrected
+to match integer division exactly. Mutation, denoising, robotization, and
+whisperization use packed real FFTs (128-point complex transforms).
 Floating-point printf formatting is disabled.
 
 Build from the repository root:

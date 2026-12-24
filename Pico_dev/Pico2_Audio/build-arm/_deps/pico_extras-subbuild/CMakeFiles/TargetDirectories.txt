@@ -1,3 +1,0 @@
-/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm/_deps/pico_extras-subbuild/CMakeFiles/pico_extras-populate.dir
-/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm/_deps/pico_extras-subbuild/CMakeFiles/edit_cache.dir
-/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm/_deps/pico_extras-subbuild/CMakeFiles/rebuild_cache.dir

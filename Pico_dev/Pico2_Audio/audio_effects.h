@@ -275,6 +275,40 @@ inline int16_t normalize_overlap_sample(int32_t sum, uint32_t weight) {
     return static_cast<int16_t>(normalized);
 }
 
+inline int16_t spectral_normalize_overlap_sample(int32_t sum, uint32_t weight) {
+#if AUDIO_SPECTRAL_FLOAT
+    if (weight == 0u || sum == 0) {
+        return 0;
+    }
+    const uint32_t magnitude = sum < 0
+        ? 0u - static_cast<uint32_t>(sum)
+        : static_cast<uint32_t>(sum);
+    if (magnitude >= weight) {
+        return sum < 0 ? -32768 : 32767;
+    }
+
+    // Correct the float estimate with integer arithmetic to preserve truncation.
+    const uint64_t numerator = static_cast<uint64_t>(magnitude) * Q15_ONE;
+    uint32_t normalized = static_cast<uint32_t>(
+        static_cast<float>(magnitude) * static_cast<float>(Q15_ONE) /
+        static_cast<float>(weight)
+    );
+    uint64_t product = static_cast<uint64_t>(normalized) * weight;
+    while (product > numerator) {
+        --normalized;
+        product -= weight;
+    }
+    while (numerator - product >= weight) {
+        ++normalized;
+        product += weight;
+    }
+    const int32_t result = static_cast<int32_t>(normalized);
+    return static_cast<int16_t>(sum < 0 ? -result : result);
+#else
+    return normalize_overlap_sample(sum, weight);
+#endif
+}
+
 inline int32_t multiply_q15(int32_t value, int32_t coefficient) {
     const int32_t product = value * coefficient;
     return product >= 0
@@ -1824,7 +1858,8 @@ inline void floating_fft_256(
 }
 
 // Transform 128 complex values packed from the even and odd real samples.
-inline void floating_fft_128(float *real, float *imaginary, bool inverse) {
+template <bool inverse>
+inline void floating_fft_128(float *real, float *imaginary) {
     constexpr uint32_t size = VOICE_FFT_SIZE / 2u;
     uint32_t reversed = 0;
     for (uint32_t index = 1; index < size; ++index) {
@@ -1843,7 +1878,6 @@ inline void floating_fft_128(float *real, float *imaginary, bool inverse) {
             imaginary[reversed] = i;
         }
     }
-    const float scale = inverse ? 1.0f : 0.5f;
     for (uint32_t width = 2; width <= size; width <<= 1u) {
         const uint32_t half = width >> 1u;
         const uint32_t step = VOICE_FFT_SIZE / width;
@@ -1855,15 +1889,31 @@ inline void floating_fft_128(float *real, float *imaginary, bool inverse) {
             for (uint32_t block = 0; block < size; block += width) {
                 const uint32_t even = block + offset;
                 const uint32_t odd = even + half;
-                const float rotated_real = real[odd] * wr - imaginary[odd] * wi;
-                const float rotated_imaginary = real[odd] * wi + imaginary[odd] * wr;
+                float rotated_real;
+                float rotated_imaginary;
+                if (twiddle == 0u) {
+                    rotated_real = real[odd] * wr;
+                    rotated_imaginary = imaginary[odd] * wr;
+                } else if (twiddle == VOICE_FFT_SIZE / 4u) {
+                    rotated_real = -imaginary[odd] * wi;
+                    rotated_imaginary = real[odd] * wi;
+                } else {
+                    rotated_real = real[odd] * wr - imaginary[odd] * wi;
+                    rotated_imaginary = real[odd] * wi + imaginary[odd] * wr;
+                }
                 const float even_real = real[even];
                 const float even_imaginary = imaginary[even];
-                real[even] = (even_real + rotated_real) * scale;
-                imaginary[even] = (even_imaginary + rotated_imaginary) * scale;
-                real[odd] = (even_real - rotated_real) * scale;
-                imaginary[odd] = (even_imaginary - rotated_imaginary) * scale;
+                real[even] = even_real + rotated_real;
+                imaginary[even] = even_imaginary + rotated_imaginary;
+                real[odd] = even_real - rotated_real;
+                imaginary[odd] = even_imaginary - rotated_imaginary;
             }
+        }
+    }
+    if constexpr (!inverse) {
+        for (uint32_t i = 0; i < size; ++i) {
+            real[i] *= 1.0f / size;
+            imaginary[i] *= 1.0f / size;
         }
     }
 }
@@ -1883,7 +1933,7 @@ inline void floating_real_fft_256(
             work_real[i] = static_cast<float>(real[2u * i]);
             work_imaginary[i] = static_cast<float>(real[2u * i + 1u]);
         }
-        floating_fft_128(work_real, work_imaginary, false);
+        floating_fft_128<false>(work_real, work_imaginary);
         for (uint32_t k = 0; k <= half; ++k) {
             const uint32_t a = k & (half - 1u);
             const uint32_t b = (half - a) & (half - 1u);
@@ -1918,7 +1968,7 @@ inline void floating_real_fft_256(
             work_real[k] = ar + br - (wr * di + wi * dr);
             work_imaginary[k] = ai + bi + (wr * dr - wi * di);
         }
-        floating_fft_128(work_real, work_imaginary, true);
+        floating_fft_128<true>(work_real, work_imaginary);
         for (uint32_t i = 0; i < half; ++i) {
             real[2u * i] = fft_float_to_int(work_real[i]);
             real[2u * i + 1u] = fft_float_to_int(work_imaginary[i]);
@@ -1935,11 +1985,7 @@ inline void spectral_fft(
     bool inverse
 ) {
 #if AUDIO_SPECTRAL_FLOAT
-    if (state.type == SpectralEffectType::Robotization) {
-        floating_fft_256(real, imaginary, state.fft_real, state.fft_imaginary, inverse);
-    } else {
-        floating_real_fft_256(real, imaginary, state.fft_real, state.fft_imaginary, inverse);
-    }
+    floating_real_fft_256(real, imaginary, state.fft_real, state.fft_imaginary, inverse);
 #else
     if (state.type == SpectralEffectType::Robotization) {
         fixed_fft_256_real_input(real, imaginary, inverse);
@@ -2404,7 +2450,7 @@ inline int16_t spectral_effect_process(
         current_sample & (VOICE_OUTPUT_LENGTH - 1u);
     const uint32_t weight = state.overlap_weight[output_index];
     const int16_t wet =
-        normalize_overlap_sample(state.overlap_add[output_index], weight);
+        spectral_normalize_overlap_sample(state.overlap_add[output_index], weight);
     state.overlap_add[output_index] = 0;
     state.overlap_weight[output_index] = 0;
     const int16_t dry = current_sample >= VOICE_FFT_SIZE

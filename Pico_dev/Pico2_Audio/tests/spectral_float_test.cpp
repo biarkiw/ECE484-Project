@@ -129,6 +129,85 @@ static void check_packed_real_fft() {
     assert(round_trip_max < 35);
 }
 
+static void check_robot_real_fft() {
+    constexpr unsigned size = audio_effects::VOICE_FFT_SIZE;
+    constexpr unsigned half = size / 2;
+    floating::audio_effects::SpectralEffect robot{};
+    floating::audio_effects::spectral_effect_reset(
+        robot, floating::audio_effects::SpectralEffectType::Robotization
+    );
+    int32_t reference_real[size], reference_imaginary[size];
+    int32_t actual_real[size], actual_imaginary[size];
+    float work_real[size], work_imaginary[size];
+    uint32_t random = 0x13572468;
+    for (unsigned frame = 0; frame < 128; ++frame) {
+        for (unsigned i = 0; i < size; ++i) {
+            const int32_t sample = frame == 0 ? 0
+                : frame == 1 ? (i == 0 ? 32767 : 0)
+                : frame == 2 ? 32767
+                : frame == 3 ? (i % 2 ? -32768 : 32767)
+                : static_cast<int32_t>(random_value(random) & 0xffffu) - 32768;
+            reference_real[i] = actual_real[i] = sample;
+            reference_imaginary[i] = actual_imaginary[i] = 0;
+        }
+        floating::audio_effects::floating_real_fft_256(
+            reference_real, reference_imaginary, work_real, work_imaginary, false
+        );
+        floating::audio_effects::spectral_fft(robot, actual_real, actual_imaginary, false);
+        for (unsigned i = 0; i < size; ++i) {
+            assert(actual_real[i] == reference_real[i]);
+            assert(actual_imaginary[i] == reference_imaginary[i]);
+        }
+
+        for (unsigned i = 0; i <= half; ++i) {
+            const int32_t magnitude = static_cast<int32_t>(
+                floating::audio_effects::spectral_magnitude(
+                    reference_real[i], reference_imaginary[i]
+                )
+            );
+            reference_real[i] = actual_real[i] = magnitude;
+            reference_imaginary[i] = actual_imaginary[i] = 0;
+            if (i > 0 && i < half) {
+                reference_real[size - i] = actual_real[size - i] = magnitude;
+                reference_imaginary[size - i] = actual_imaginary[size - i] = 0;
+            }
+        }
+        floating::audio_effects::floating_real_fft_256(
+            reference_real, reference_imaginary, work_real, work_imaginary, true
+        );
+        floating::audio_effects::spectral_fft(robot, actual_real, actual_imaginary, true);
+        for (unsigned i = 0; i < size; ++i) {
+            assert(actual_real[i] == reference_real[i]);
+            assert(actual_imaginary[i] == reference_imaginary[i]);
+        }
+    }
+}
+
+static void check_robot_high_pitch_stream() {
+    for (unsigned window : {64u, 256u}) {
+        floating::audio_effects::SpectralEffect wet{}, dry{}, silent{};
+        for (auto *state : {&wet, &dry, &silent}) {
+            floating::audio_effects::spectral_effect_reset(
+                *state, floating::audio_effects::SpectralEffectType::Robotization
+            );
+            state->frame_hop = 42;
+            state->window_size = window;
+        }
+        wet.mix_q15 = silent.mix_q15 = 32768;
+        bool has_wet_output = false;
+        for (unsigned i = 0; i < 4096; ++i) {
+            const int16_t input = audio_effects::SINE_TABLE_Q15[(i * 3u) & 255u] / 3;
+            const int16_t expected_dry = i < audio_effects::VOICE_FFT_SIZE
+                ? 0
+                : audio_effects::SINE_TABLE_Q15[((i - audio_effects::VOICE_FFT_SIZE) * 3u) & 255u] / 3;
+            assert(floating::audio_effects::spectral_effect_process(dry, input) == expected_dry);
+            assert(floating::audio_effects::spectral_effect_process(silent, 0) == 0);
+            has_wet_output |= floating::audio_effects::spectral_effect_process(wet, input) != 0;
+        }
+        assert(has_wet_output);
+    }
+}
+
 static void check_magnitudes() {
     using floating::audio_effects::spectral_magnitude;
     assert(spectral_magnitude(0, 0) == 0);
@@ -199,6 +278,8 @@ int main(int argc, char **argv) {
     }
     check_fft_against_dft();
     check_packed_real_fft();
+    check_robot_real_fft();
+    check_robot_high_pitch_stream();
     check_magnitudes();
     for (unsigned effect = 1; effect <= 4; ++effect) {
         if (real_fft_only && effect == 3) continue;
