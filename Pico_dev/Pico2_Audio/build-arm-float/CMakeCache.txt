@@ -15,7 +15,7 @@
 ########################
 
 //Directory containing drum1.wav, guitar1.wav, and Toms_diner.wav
-AUDIO_FILES_DIR:PATH=/home/biarki/Documents/UVic/ECE484/audio
+AUDIO_FILES_DIR:PATH=/home/biarki/Documents/UVic/ECE484/audio-32000
 
 //Audio input: 0=ADC, 1=sine, 2=WAV playlist
 AUDIO_INPUT_SOURCE:STRING=1

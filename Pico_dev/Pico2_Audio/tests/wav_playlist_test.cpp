@@ -14,31 +14,31 @@ static void check_frame(WavFrame frame, int16_t left, int16_t right) {
 
 int main(int argc, char **argv) {
     assert(argc == 4);
-    const uint32_t dac_divider = audio_dac_clock_divider(144000000, 44100);
+    const uint32_t dac_divider = audio_dac_clock_divider(144000000, 32000);
     const uint32_t adc_divider = dac_divider / 65u * 32u;
     assert(dac_divider * 64u == adc_divider * 130u);
     const uint32_t actual_rate = 144000000u * 4u / dac_divider;
-    assert(actual_rate >= 44080 && actual_rate <= 44120);
+    assert(actual_rate >= 31990 && actual_rate <= 32010);
 
     // Mono with an odd-length, padded metadata chunk before the format.
     const uint8_t mono[] = {
         'R','I','F','F', 50,0,0,0, 'W','A','V','E',
         'J','U','N','K', 1,0,0,0, 0,0,
         'f','m','t',' ', 16,0,0,0, 1,0,1,0,
-        0x44,0xac,0,0, 0x88,0x58,1,0, 2,0,16,0,
+        0x00,0x7d,0,0, 0x00,0xfa,0,0, 2,0,16,0,
         'd','a','t','a', 4,0,0,0, 0x00,0x80, 0xff,0x7f
     };
     const uint8_t stereo[] = {
         'R','I','F','F', 40,0,0,0, 'W','A','V','E',
         'f','m','t',' ', 16,0,0,0, 1,0,2,0,
-        0x44,0xac,0,0, 0x10,0xb1,2,0, 4,0,16,0,
+        0x00,0x7d,0,0, 0x00,0xf4,1,0, 4,0,16,0,
         'd','a','t','a', 4,0,0,0, 0xff,0xff, 1,0
     };
     WavClip clips[2]{};
-    assert(wav_parse(mono, sizeof(mono), 44100, &clips[0]));
-    assert(wav_parse(stereo, sizeof(stereo), 44100, &clips[1]));
-    assert(!wav_parse(mono, sizeof(mono) - 1, 44100, &clips[0]));
-    assert(!wav_parse(stereo, sizeof(stereo), 48000, &clips[1]));
+    assert(wav_parse(mono, sizeof(mono), 32000, &clips[0]));
+    assert(wav_parse(stereo, sizeof(stereo), 32000, &clips[1]));
+    assert(!wav_parse(mono, sizeof(mono) - 1, 32000, &clips[0]));
+    assert(!wav_parse(stereo, sizeof(stereo), 44100, &clips[1]));
     WavPlaylist playlist{clips, 2, 0, 0};
     check_frame(wav_playlist_next(&playlist), -32768, -32768);
     check_frame(wav_playlist_next(&playlist), 32767, 32767);
@@ -47,11 +47,11 @@ int main(int argc, char **argv) {
 
     std::vector<uint8_t> invalid(stereo, stereo + sizeof(stereo));
     invalid[40] = 3;
-    assert(!wav_parse(invalid.data(), invalid.size(), 44100, &clips[1]));
+    assert(!wav_parse(invalid.data(), invalid.size(), 32000, &clips[1]));
     invalid[40] = 255;
-    assert(!wav_parse(invalid.data(), invalid.size(), 44100, &clips[1]));
+    assert(!wav_parse(invalid.data(), invalid.size(), 32000, &clips[1]));
 
-    const size_t frame_counts[] = {235200, 330674, 217364};
+    const size_t frame_counts[] = {170667, 239945, 157725};
     const uint16_t channels[] = {2, 1, 1};
     std::vector<uint8_t> files[3];
     WavClip real_clips[3]{};
@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
         assert(input);
         files[i] = std::vector<uint8_t>(
             std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>());
-        assert(wav_parse(files[i].data(), files[i].size(), 44100, &real_clips[i]));
+        assert(wav_parse(files[i].data(), files[i].size(), 32000, &real_clips[i]));
         assert(real_clips[i].channels == channels[i]);
         assert(real_clips[i].size == frame_counts[i] * channels[i] * 2u);
     }

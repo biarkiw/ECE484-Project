@@ -88,9 +88,9 @@ CMakeFiles/Pico2_Audio.dir/Pico2_Audio.cpp.s: cmake_force
 
 CMakeFiles/Pico2_Audio.dir/audio_files.S.o: CMakeFiles/Pico2_Audio.dir/flags.make
 CMakeFiles/Pico2_Audio.dir/audio_files.S.o: audio_files.S
-CMakeFiles/Pico2_Audio.dir/audio_files.S.o: /home/biarki/Documents/UVic/ECE484/audio/drum1.wav
-CMakeFiles/Pico2_Audio.dir/audio_files.S.o: /home/biarki/Documents/UVic/ECE484/audio/guitar1.wav
-CMakeFiles/Pico2_Audio.dir/audio_files.S.o: /home/biarki/Documents/UVic/ECE484/audio/Toms_diner.wav
+CMakeFiles/Pico2_Audio.dir/audio_files.S.o: /home/biarki/Documents/UVic/ECE484/audio-32000/drum1.wav
+CMakeFiles/Pico2_Audio.dir/audio_files.S.o: /home/biarki/Documents/UVic/ECE484/audio-32000/guitar1.wav
+CMakeFiles/Pico2_Audio.dir/audio_files.S.o: /home/biarki/Documents/UVic/ECE484/audio-32000/Toms_diner.wav
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm-float/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building ASM object CMakeFiles/Pico2_Audio.dir/audio_files.S.o"
 	/home/biarki/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc $(ASM_DEFINES) $(ASM_INCLUDES) $(ASM_FLAGS) -o CMakeFiles/Pico2_Audio.dir/audio_files.S.o   -c /home/biarki/Documents/git-repos/ECE484-Project/Pico_dev/Pico2_Audio/build-arm-float/audio_files.S
 
