@@ -262,6 +262,7 @@ static int32_t map_potentiometer(
     int32_t maximum
 ) {
     int32_t reading = value;
+    reading = 4095 - reading;
     if (reading < 0) {
         reading = 0;
     } else if (reading > 4095) {
