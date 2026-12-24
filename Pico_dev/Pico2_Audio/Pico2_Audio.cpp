@@ -54,6 +54,12 @@
 
 static constexpr bool USE_PCM1860_ADC_INPUT = false;
 
+struct StereoFrame {
+    int16_t left;
+    int16_t right;
+};
+static_assert(sizeof(StereoFrame) == 2u * sizeof(int16_t));
+
 int16_t Pot1 = 0;
 int16_t Pot2 = 0;
 int16_t Pot3 = 0;
@@ -337,21 +343,31 @@ static void init_sine_wave() {
 }
 
 template <typename InputReader, typename EffectProcessor>
-static void queue_effect_buffer(
+static void queue_stereo_effect_buffer(
     audio_buffer_pool_t *audio_pool,
     InputReader input,
     EffectProcessor process
 ) {
     audio_buffer_t *buffer = take_audio_buffer(audio_pool, true);
+    assert(buffer->format->format->channel_count == 2);
+    assert(buffer->format->sample_stride == sizeof(StereoFrame));
     int16_t *samples = (int16_t *)buffer->buffer->bytes;
-    for (uint i = 0; i < buffer->max_sample_count; ++i) {
-        samples[i] = process(input());
+    for (uint frame_index = 0;
+         frame_index < buffer->max_sample_count;
+         ++frame_index) {
+        const StereoFrame frame = process(input());
+         samples[frame_index * 2u] = frame.left;
+         samples[frame_index * 2u + 1u] = frame.right;
     }
     buffer->sample_count = buffer->max_sample_count;
     give_audio_buffer(audio_pool, buffer);
 }
 
-static int16_t read_pcm1860_input_sample() {
+static int16_t pcm1860_word_to_sample(uint32_t word) {
+    return static_cast<int16_t>(word >> 16u);
+}
+
+static StereoFrame read_pcm1860_input_frame() {
     const uintptr_t ring_address = (uintptr_t)pcm1860_i2s_rx_ring;
     const uintptr_t write_address =
         (uintptr_t)dma_hw->ch[PCM1860_RX_DMA_CHANNEL].write_addr;
@@ -362,27 +378,34 @@ static int16_t read_pcm1860_input_sample() {
     if (!pcm1860_rx_read_initialized) {
         pcm1860_rx_read_index =
             (write_index - 256u) & (PCM1860_RX_RING_WORDS - 1u);
+        pcm1860_rx_read_index &= ~1u;
         pcm1860_rx_read_initialized = true;
     }
 
-    uint32_t word =
-        pcm1860_i2s_rx_ring[
-            pcm1860_rx_read_index & (PCM1860_RX_RING_WORDS - 1u)
-        ];
-    ++pcm1860_rx_read_index;
-    return (int16_t)(word >> 16);
+    const uint32_t left_word = pcm1860_i2s_rx_ring[
+        pcm1860_rx_read_index & (PCM1860_RX_RING_WORDS - 1u)
+    ];
+    const uint32_t right_word = pcm1860_i2s_rx_ring[
+        (pcm1860_rx_read_index + 1u) & (PCM1860_RX_RING_WORDS - 1u)
+    ];
+    pcm1860_rx_read_index =
+        (pcm1860_rx_read_index + 2u) & (PCM1860_RX_RING_WORDS - 1u);
+    return {
+        pcm1860_word_to_sample(left_word),
+        pcm1860_word_to_sample(right_word)
+    };
 }
 
 static audio_buffer_pool_t *init_audio() {
     static audio_format_t audio_format = {
         .sample_freq = AUDIO_SAMPLE_RATE,
         .format = AUDIO_BUFFER_FORMAT_PCM_S16,
-        .channel_count = 1,
+        .channel_count = 2,
     };
 
     static struct audio_buffer_format producer_format = {
         .format = &audio_format,
-        .sample_stride = 2,
+        .sample_stride = 4,
     };
     audio_buffer_pool_t *producer_pool = audio_new_producer_pool(
         &producer_format,
@@ -599,43 +622,85 @@ int main()
     uint32_t sine_frequency_hz = 0;
     uint32_t sine_phase_step = 0;
 
-    static audio_effects::Tremolo tremolo_state{};
-    static audio_effects::ModulatedDelay vibrato_state{};
-    static audio_effects::ModulatedDelay chorus_state{};
-    static audio_effects::ModulatedDelay flanger_state{};
-    static audio_effects::Phaser phaser_state{};
-    static audio_effects::RingModulation ring_modulation_state{};
+    static audio_effects::Tremolo tremolo_state[2]{};
+    static audio_effects::ModulatedDelay vibrato_state[2]{};
+    static audio_effects::ModulatedDelay chorus_state[2]{};
+    static audio_effects::ModulatedDelay flanger_state[2]{};
+    static audio_effects::Phaser phaser_state[2]{};
+    static audio_effects::RingModulation ring_modulation_state[2]{};
     static audio_effects::DynamicsProcessor compressor_state{};
     static audio_effects::DynamicsProcessor limiter_state{};
     static audio_effects::DynamicsProcessor expander_state{};
     static audio_effects::DynamicsProcessor noise_gate_state{};
-    static audio_effects::RoomReverb room_reverb_state{};
-    static audio_effects::TunedReverb plate_reverb_state{};
-    static audio_effects::TunedReverb chamber_reverb_state{};
-    static audio_effects::TunedReverb hall_reverb_state{};
-    static audio_effects::TunedReverb spring_reverb_state{};
-    static audio_effects::PitchShifter pitch_shifter_state{};
-    static audio_effects::TimeStretch time_stretch_state{};
-    static audio_effects::SpectralEffect spectral_effect_state{};
+    static audio_effects::RoomReverb room_reverb_state[2]{};
+    static audio_effects::TunedReverb plate_reverb_state[2]{};
+    static audio_effects::TunedReverb chamber_reverb_state[2]{};
+    static audio_effects::TunedReverb hall_reverb_state[2]{};
+    static audio_effects::TunedReverb spring_reverb_state[2]{};
+    static audio_effects::PitchShifter pitch_shifter_state[2]{};
+    static audio_effects::TimeStretch time_stretch_state[2]{};
+    static audio_effects::SpectralEffect spectral_effect_state[2]{};
 
-    audio_effects::tremolo_init(
-        tremolo_state, AUDIO_SAMPLE_RATE, 1000, 0
-    );
-    audio_effects::vibrato_init(
-        vibrato_state, AUDIO_SAMPLE_RATE, 1000, 15000, 2000
-    );
-    audio_effects::chorus_init(
-        chorus_state, AUDIO_SAMPLE_RATE, 1000, 20000, 2000, 0
-    );
-    audio_effects::flanger_init(
-        flanger_state, AUDIO_SAMPLE_RATE, 1000, 2000, 500, 0, 19661
-    );
-    audio_effects::phaser_init(
-        phaser_state, AUDIO_SAMPLE_RATE, 1000, 8192, 8192, 0
-    );
-    audio_effects::ring_modulation_init(
-        ring_modulation_state, AUDIO_SAMPLE_RATE, 440000, 0
-    );
+    for (uint channel = 0; channel < 2; ++channel) {
+        audio_effects::tremolo_init(
+            tremolo_state[channel], AUDIO_SAMPLE_RATE, 1000, 0
+        );
+        audio_effects::vibrato_init(
+            vibrato_state[channel], AUDIO_SAMPLE_RATE, 1000, 15000, 2000
+        );
+        audio_effects::chorus_init(
+            chorus_state[channel], AUDIO_SAMPLE_RATE, 1000, 20000, 2000, 0
+        );
+        audio_effects::flanger_init(
+            flanger_state[channel],
+            AUDIO_SAMPLE_RATE,
+            1000,
+            2000,
+            500,
+            0,
+            19661
+        );
+        audio_effects::phaser_init(
+            phaser_state[channel], AUDIO_SAMPLE_RATE, 1000, 8192, 8192, 0
+        );
+        audio_effects::ring_modulation_init(
+            ring_modulation_state[channel], AUDIO_SAMPLE_RATE, 440000, 0
+        );
+        audio_effects::room_reverb_init(
+            room_reverb_state[channel], AUDIO_SAMPLE_RATE, 10, 10, 28, 0
+        );
+        audio_effects::tuned_reverb_init(
+            plate_reverb_state[channel],
+            AUDIO_SAMPLE_RATE,
+            audio_effects::TunedReverbType::Plate,
+            0
+        );
+        audio_effects::tuned_reverb_init(
+            chamber_reverb_state[channel],
+            AUDIO_SAMPLE_RATE,
+            audio_effects::TunedReverbType::Chamber,
+            0
+        );
+        audio_effects::tuned_reverb_init(
+            hall_reverb_state[channel],
+            AUDIO_SAMPLE_RATE,
+            audio_effects::TunedReverbType::Hall,
+            0
+        );
+        audio_effects::tuned_reverb_init(
+            spring_reverb_state[channel],
+            AUDIO_SAMPLE_RATE,
+            audio_effects::TunedReverbType::Spring,
+            0
+        );
+        audio_effects::pitch_shifter_init(pitch_shifter_state[channel], 0);
+        audio_effects::time_stretch_init(time_stretch_state[channel], 0);
+        audio_effects::spectral_effect_reset(
+            spectral_effect_state[channel],
+            audio_effects::SpectralEffectType::None
+        );
+    }
+
     audio_effects::compressor_init(
         compressor_state,
         AUDIO_SAMPLE_RATE,
@@ -668,48 +733,15 @@ int main()
         100000,
         96 * audio_effects::Q8_ONE
     );
-    audio_effects::room_reverb_init(
-        room_reverb_state, AUDIO_SAMPLE_RATE, 10, 10, 28, 0
-    );
-    audio_effects::tuned_reverb_init(
-        plate_reverb_state,
-        AUDIO_SAMPLE_RATE,
-        audio_effects::TunedReverbType::Plate,
-        0
-    );
-    audio_effects::tuned_reverb_init(
-        chamber_reverb_state,
-        AUDIO_SAMPLE_RATE,
-        audio_effects::TunedReverbType::Chamber,
-        0
-    );
-    audio_effects::tuned_reverb_init(
-        hall_reverb_state,
-        AUDIO_SAMPLE_RATE,
-        audio_effects::TunedReverbType::Hall,
-        0
-    );
-    audio_effects::tuned_reverb_init(
-        spring_reverb_state,
-        AUDIO_SAMPLE_RATE,
-        audio_effects::TunedReverbType::Spring,
-        0
-    );
-    audio_effects::pitch_shifter_init(pitch_shifter_state, 0);
-    audio_effects::time_stretch_init(time_stretch_state, 0);
-    audio_effects::spectral_effect_reset(
-        spectral_effect_state,
-        audio_effects::SpectralEffectType::None
-    );
 
     // Replace this input reader with an ADC reader to change the effect source.
     auto audio_input = [&]() {
         if (USE_PCM1860_ADC_INPUT) {
-            return read_pcm1860_input_sample();
+            return read_pcm1860_input_frame();
         }
         const int16_t sample = sine_wave_table[phase >> (32 - 11)];
         phase += sine_phase_step;
-        return sample;
+        return StereoFrame{sample, sample};
     };
 
     int16_t previous_menu_position = -1;
@@ -718,33 +750,45 @@ int main()
         process_button_events();
         if (LCD_Menu[0] != previous_menu_position) {
             if (LCD_Menu[0] == 15) {
-                audio_effects::pitch_shifter_init(
-                    pitch_shifter_state, 0
-                );
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::pitch_shifter_init(
+                        pitch_shifter_state[channel], 0
+                    );
+                }
             } else if (LCD_Menu[0] == 16) {
-                audio_effects::time_stretch_init(
-                    time_stretch_state, 0
-                );
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::time_stretch_init(
+                        time_stretch_state[channel], 0
+                    );
+                }
             } else if (LCD_Menu[0] == 17) {
-                audio_effects::spectral_effect_reset(
-                    spectral_effect_state,
-                    audio_effects::SpectralEffectType::Mutation
-                );
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::spectral_effect_reset(
+                        spectral_effect_state[channel],
+                        audio_effects::SpectralEffectType::Mutation
+                    );
+                }
             } else if (LCD_Menu[0] == 18) {
-                audio_effects::spectral_effect_reset(
-                    spectral_effect_state,
-                    audio_effects::SpectralEffectType::Denoising
-                );
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::spectral_effect_reset(
+                        spectral_effect_state[channel],
+                        audio_effects::SpectralEffectType::Denoising
+                    );
+                }
             } else if (LCD_Menu[0] == 19) {
-                audio_effects::spectral_effect_reset(
-                    spectral_effect_state,
-                    audio_effects::SpectralEffectType::Robotization
-                );
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::spectral_effect_reset(
+                        spectral_effect_state[channel],
+                        audio_effects::SpectralEffectType::Robotization
+                    );
+                }
             } else if (LCD_Menu[0] == 20) {
-                audio_effects::spectral_effect_reset(
-                    spectral_effect_state,
-                    audio_effects::SpectralEffectType::Whisperization
-                );
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::spectral_effect_reset(
+                        spectral_effect_state[channel],
+                        audio_effects::SpectralEffectType::Whisperization
+                    );
+                }
             }
             previous_menu_position = LCD_Menu[0];
         }
@@ -835,80 +879,118 @@ int main()
         switch (LCD_Menu[0]) {
             case 0:
                 // POT3 is intentionally unused for tremolo.
-                tremolo_state.depth_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                tremolo_state.phase_step = audio_effects::phase_step(
-                    map_potentiometer(Pot2, 100, 12000),
-                    AUDIO_SAMPLE_RATE
-                );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    tremolo_state[channel].depth_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                    tremolo_state[channel].phase_step =
+                        audio_effects::phase_step(
+                            map_potentiometer(Pot2, 100, 12000),
+                            AUDIO_SAMPLE_RATE
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::tremolo_process(
-                            tremolo_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::tremolo_process(
+                                tremolo_state[0], frame.left
+                            ),
+                            audio_effects::tremolo_process(
+                                tremolo_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             case 1:
                 // Vibrato has no wet/dry control; POT1 changes delay depth.
-                set_modulated_delay_controls(
-                    vibrato_state,
-                    map_potentiometer(Pot2, 100, 10000),
-                    map_potentiometer(Pot3, 10000, 30000),
-                    map_potentiometer(Pot1, 0, 5000)
-                );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    set_modulated_delay_controls(
+                        vibrato_state[channel],
+                        map_potentiometer(Pot2, 100, 10000),
+                        map_potentiometer(Pot3, 10000, 30000),
+                        map_potentiometer(Pot1, 0, 5000)
+                    );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::vibrato_process(
-                            vibrato_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::vibrato_process(
+                                vibrato_state[0], frame.left
+                            ),
+                            audio_effects::vibrato_process(
+                                vibrato_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             case 2:
                 // Chorus base delay is fixed at 20 ms.
-                set_modulated_delay_controls(
-                    chorus_state,
-                    map_potentiometer(Pot2, 100, 5000),
-                    20000,
-                    map_potentiometer(Pot3, 0, 5000)
-                );
-                chorus_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    set_modulated_delay_controls(
+                        chorus_state[channel],
+                        map_potentiometer(Pot2, 100, 5000),
+                        20000,
+                        map_potentiometer(Pot3, 0, 5000)
+                    );
+                    chorus_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::chorus_process(
-                            chorus_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::chorus_process(
+                                chorus_state[0], frame.left
+                            ),
+                            audio_effects::chorus_process(
+                                chorus_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             case 3:
                 // Base delay and feedback remain fixed at 2 ms and 0.6.
-                set_modulated_delay_controls(
-                    flanger_state,
-                    map_potentiometer(Pot2, 100, 10000),
-                    2000,
-                    map_potentiometer(Pot3, 0, 1500)
-                );
-                flanger_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    set_modulated_delay_controls(
+                        flanger_state[channel],
+                        map_potentiometer(Pot2, 100, 10000),
+                        2000,
+                        map_potentiometer(Pot3, 0, 1500)
+                    );
+                    flanger_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::flanger_process(
-                            flanger_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::flanger_process(
+                                flanger_state[0], frame.left
+                            ),
+                            audio_effects::flanger_process(
+                                flanger_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
@@ -916,49 +998,72 @@ int main()
                 // The sweep is centered at coefficient 0.5.
                 const int32_t sweep_width_q14 =
                     map_potentiometer(Pot3, 0, 14744);
-                phaser_state.minimum_coefficient_q14 =
-                    static_cast<int16_t>(
-                        audio_effects::Q14_ONE / 2 - sweep_width_q14 / 2
-                    );
-                phaser_state.maximum_coefficient_q14 =
-                    static_cast<int16_t>(
-                        audio_effects::Q14_ONE / 2 + sweep_width_q14 / 2
-                    );
-                phaser_state.phase_step = audio_effects::phase_step(
-                    map_potentiometer(Pot2, 100, 5000),
-                    AUDIO_SAMPLE_RATE
-                );
-                phaser_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    phaser_state[channel].minimum_coefficient_q14 =
+                        static_cast<int16_t>(
+                            audio_effects::Q14_ONE / 2 -
+                            sweep_width_q14 / 2
+                        );
+                    phaser_state[channel].maximum_coefficient_q14 =
+                        static_cast<int16_t>(
+                            audio_effects::Q14_ONE / 2 +
+                            sweep_width_q14 / 2
+                        );
+                    phaser_state[channel].phase_step =
+                        audio_effects::phase_step(
+                            map_potentiometer(Pot2, 100, 5000),
+                            AUDIO_SAMPLE_RATE
+                        );
+                    phaser_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::phaser_process(
-                            phaser_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::phaser_process(
+                                phaser_state[0], frame.left
+                            ),
+                            audio_effects::phaser_process(
+                                phaser_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             }
             case 5:
                 // POT3 is intentionally unused for ring modulation.
-                ring_modulation_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                ring_modulation_state.phase_step =
-                    audio_effects::phase_step(
-                        map_potentiometer(Pot2, 20000, 2000000),
-                        AUDIO_SAMPLE_RATE
-                    );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    ring_modulation_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                    ring_modulation_state[channel].phase_step =
+                        audio_effects::phase_step(
+                            map_potentiometer(Pot2, 20000, 2000000),
+                            AUDIO_SAMPLE_RATE
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::ring_modulation_process(
-                            ring_modulation_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::ring_modulation_process(
+                                ring_modulation_state[0], frame.left
+                            ),
+                            audio_effects::ring_modulation_process(
+                                ring_modulation_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
@@ -986,13 +1091,14 @@ int main()
                         map_potentiometer(Pot3, 10000, 1000000),
                         AUDIO_SAMPLE_RATE
                     );
-                queue_effect_buffer(
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::compressor_process(
-                            compressor_state, sample
+                    [&](StereoFrame frame) {
+                        audio_effects::compressor_process_linked(
+                            compressor_state, frame.left, frame.right
                         );
+                        return frame;
                     }
                 );
                 break;
@@ -1013,13 +1119,14 @@ int main()
                         map_potentiometer(Pot3, 10000, 500000),
                         AUDIO_SAMPLE_RATE
                     );
-                queue_effect_buffer(
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::limiter_process(
-                            limiter_state, sample
+                    [&](StereoFrame frame) {
+                        audio_effects::limiter_process_linked(
+                            limiter_state, frame.left, frame.right
                         );
+                        return frame;
                     }
                 );
                 break;
@@ -1045,13 +1152,14 @@ int main()
                         map_potentiometer(Pot3, 10000, 1000000),
                         AUDIO_SAMPLE_RATE
                     );
-                queue_effect_buffer(
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::expander_process(
-                            expander_state, sample
+                    [&](StereoFrame frame) {
+                        audio_effects::expander_process_linked(
+                            expander_state, frame.left, frame.right
                         );
+                        return frame;
                     }
                 );
                 break;
@@ -1081,13 +1189,14 @@ int main()
                         map_potentiometer(Pot3, 10000, 1000000),
                         AUDIO_SAMPLE_RATE
                     );
-                queue_effect_buffer(
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::noise_gate_process(
-                            noise_gate_state, sample
+                    [&](StereoFrame frame) {
+                        audio_effects::noise_gate_process_linked(
+                            noise_gate_state, frame.left, frame.right
                         );
+                        return frame;
                     }
                 );
                 break;
@@ -1113,19 +1222,32 @@ int main()
                             Pot3, 10, maximum_dimension_dm
                         )
                     );
-                audio_effects::room_reverb_set_dimensions(
-                    room_reverb_state, room_length_dm, room_width_dm, 28
-                );
-                room_reverb_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::room_reverb_set_dimensions(
+                        room_reverb_state[channel],
+                        room_length_dm,
+                        room_width_dm,
+                        28
+                    );
+                    room_reverb_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::room_reverb_process(
-                            room_reverb_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::room_reverb_process(
+                                room_reverb_state[0], frame.left
+                            ),
+                            audio_effects::room_reverb_process(
+                                room_reverb_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
@@ -1134,199 +1256,274 @@ int main()
             case 12:
             case 13:
             case 14: {
-                audio_effects::TunedReverb *reverb_state =
-                    &plate_reverb_state;
+                audio_effects::TunedReverb *reverb_states[2] = {
+                    &plate_reverb_state[0],
+                    &plate_reverb_state[1]
+                };
                 switch (LCD_Menu[0]) {
                     case 12:
-                        reverb_state = &chamber_reverb_state;
+                        reverb_states[0] = &chamber_reverb_state[0];
+                        reverb_states[1] = &chamber_reverb_state[1];
                         break;
                     case 13:
-                        reverb_state = &hall_reverb_state;
+                        reverb_states[0] = &hall_reverb_state[0];
+                        reverb_states[1] = &hall_reverb_state[1];
                         break;
                     case 14:
-                        reverb_state = &spring_reverb_state;
+                        reverb_states[0] = &spring_reverb_state[0];
+                        reverb_states[1] = &spring_reverb_state[1];
                         break;
                     default:
                         break;
                 }
-                reverb_state->mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                // POT2 controls decay through feedback; POT3 controls damping.
-                reverb_state->comb_feedback_q15 = static_cast<int16_t>(
-                    map_potentiometer(Pot2, 18000, 32100)
-                );
-                reverb_state->damping_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot3, 4096, audio_effects::Q15_ONE)
-                );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    reverb_states[channel]->mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                    // POT2 controls decay through feedback; POT3 controls damping.
+                    reverb_states[channel]->comb_feedback_q15 =
+                        static_cast<int16_t>(
+                            map_potentiometer(Pot2, 18000, 32100)
+                        );
+                    reverb_states[channel]->damping_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot3, 4096, audio_effects::Q15_ONE
+                            )
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::tuned_reverb_process(
-                            *reverb_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::tuned_reverb_process(
+                                *reverb_states[0], frame.left
+                            ),
+                            audio_effects::tuned_reverb_process(
+                                *reverb_states[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             }
             case 15:
-                audio_effects::pitch_shifter_set_controls(
-                    pitch_shifter_state,
-                    map_potentiometer(Pot2, -12, 12),
-                    static_cast<uint32_t>(
-                        map_potentiometer(Pot3, 64, 1536)
-                    ),
-                    static_cast<uint16_t>(
-                        map_potentiometer(
-                            Pot1, 0, audio_effects::Q15_ONE
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::pitch_shifter_set_controls(
+                        pitch_shifter_state[channel],
+                        map_potentiometer(Pot2, -12, 12),
+                        static_cast<uint32_t>(
+                            map_potentiometer(Pot3, 64, 1536)
+                        ),
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
                         )
-                    )
-                );
-                queue_effect_buffer(
+                    );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::pitch_shifter_process(
-                            pitch_shifter_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::pitch_shifter_process(
+                                pitch_shifter_state[0], frame.left
+                            ),
+                            audio_effects::pitch_shifter_process(
+                                pitch_shifter_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             case 16:
                 // Bounded SOLA reanchors when its finite history is exhausted.
-                audio_effects::time_stretch_set_controls(
-                    time_stretch_state,
-                    static_cast<uint16_t>(
-                        map_potentiometer(Pot2, 32768, 49152)
-                    ),
-                    static_cast<uint16_t>(
-                        map_potentiometer(Pot3, 0, 32)
-                    ),
-                    static_cast<uint16_t>(
-                        map_potentiometer(
-                            Pot1, 0, audio_effects::Q15_ONE
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::time_stretch_set_controls(
+                        time_stretch_state[channel],
+                        static_cast<uint16_t>(
+                            map_potentiometer(Pot2, 32768, 49152)
+                        ),
+                        static_cast<uint16_t>(
+                            map_potentiometer(Pot3, 0, 32)
+                        ),
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
                         )
-                    )
-                );
-                queue_effect_buffer(
+                    );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::time_stretch_process(
-                            time_stretch_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::time_stretch_process(
+                                time_stretch_state[0], frame.left
+                            ),
+                            audio_effects::time_stretch_process(
+                                time_stretch_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             case 17:
-                audio_effects::spectral_effect_set_type(
-                    spectral_effect_state,
-                    audio_effects::SpectralEffectType::Mutation
-                );
-                spectral_effect_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                spectral_effect_state.mutation_blend_q15 =
-                    static_cast<uint16_t>(
-                        map_potentiometer(
-                            Pot2, 0, audio_effects::Q15_ONE
-                        )
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::spectral_effect_set_type(
+                        spectral_effect_state[channel],
+                        audio_effects::SpectralEffectType::Mutation
                     );
-                spectral_effect_state.mutation_delay_samples =
-                    static_cast<uint32_t>(
-                        map_potentiometer(Pot3, 256, 3072)
-                    );
-                queue_effect_buffer(
+                    spectral_effect_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                    spectral_effect_state[channel].mutation_blend_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot2, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                    spectral_effect_state[channel].mutation_delay_samples =
+                        static_cast<uint32_t>(
+                            map_potentiometer(Pot3, 256, 3072)
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::spectral_effect_process(
-                            spectral_effect_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::spectral_effect_process(
+                                spectral_effect_state[0], frame.left
+                            ),
+                            audio_effects::spectral_effect_process(
+                                spectral_effect_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             case 18:
-                audio_effects::spectral_effect_set_type(
-                    spectral_effect_state,
-                    audio_effects::SpectralEffectType::Denoising
-                );
-                spectral_effect_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                spectral_effect_state.noise_reduction_q8 =
-                    static_cast<uint16_t>(
-                        map_potentiometer(Pot2, 256, 2048)
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::spectral_effect_set_type(
+                        spectral_effect_state[channel],
+                        audio_effects::SpectralEffectType::Denoising
                     );
-                spectral_effect_state.noise_threshold =
-                    static_cast<uint16_t>(
-                        map_potentiometer(Pot3, 64, 4096)
-                    );
-                queue_effect_buffer(
+                    spectral_effect_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                    spectral_effect_state[channel].noise_reduction_q8 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(Pot2, 256, 2048)
+                        );
+                    spectral_effect_state[channel].noise_threshold =
+                        static_cast<uint16_t>(
+                            map_potentiometer(Pot3, 64, 4096)
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::spectral_effect_process(
-                            spectral_effect_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::spectral_effect_process(
+                                spectral_effect_state[0], frame.left
+                            ),
+                            audio_effects::spectral_effect_process(
+                                spectral_effect_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             case 19: {
-                audio_effects::spectral_effect_set_type(
-                    spectral_effect_state,
-                    audio_effects::SpectralEffectType::Robotization
-                );
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::spectral_effect_set_type(
+                        spectral_effect_state[channel],
+                        audio_effects::SpectralEffectType::Robotization
+                    );
+                }
                 const int32_t robot_pitch_hz =
                     map_potentiometer(Pot2, 187, 750);
-                spectral_effect_state.frame_hop =
-                    static_cast<uint16_t>(
-                        AUDIO_SAMPLE_RATE / robot_pitch_hz
-                    );
-                spectral_effect_state.window_size =
-                    static_cast<uint16_t>(
-                        map_potentiometer(Pot3, 64, 256)
-                    );
-                spectral_effect_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                queue_effect_buffer(
+                for (uint channel = 0; channel < 2; ++channel) {
+                    spectral_effect_state[channel].frame_hop =
+                        static_cast<uint16_t>(
+                            AUDIO_SAMPLE_RATE / robot_pitch_hz
+                        );
+                    spectral_effect_state[channel].window_size =
+                        static_cast<uint16_t>(
+                            map_potentiometer(Pot3, 64, 256)
+                        );
+                    spectral_effect_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::spectral_effect_process(
-                            spectral_effect_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::spectral_effect_process(
+                                spectral_effect_state[0], frame.left
+                            ),
+                            audio_effects::spectral_effect_process(
+                                spectral_effect_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;
             }
             case 20:
-                audio_effects::spectral_effect_set_type(
-                    spectral_effect_state,
-                    audio_effects::SpectralEffectType::Whisperization
-                );
-                spectral_effect_state.whisper_phase_q15 =
-                    static_cast<uint16_t>(
-                        map_potentiometer(
-                            Pot2, 0, audio_effects::Q15_ONE
-                        )
+                for (uint channel = 0; channel < 2; ++channel) {
+                    audio_effects::spectral_effect_set_type(
+                        spectral_effect_state[channel],
+                        audio_effects::SpectralEffectType::Whisperization
                     );
-                spectral_effect_state.window_size =
-                    static_cast<uint16_t>(
-                        map_potentiometer(Pot3, 64, 256)
-                    );
-                spectral_effect_state.mix_q15 = static_cast<uint16_t>(
-                    map_potentiometer(Pot1, 0, audio_effects::Q15_ONE)
-                );
-                queue_effect_buffer(
+                    spectral_effect_state[channel].whisper_phase_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot2, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                    spectral_effect_state[channel].window_size =
+                        static_cast<uint16_t>(
+                            map_potentiometer(Pot3, 64, 256)
+                        );
+                    spectral_effect_state[channel].mix_q15 =
+                        static_cast<uint16_t>(
+                            map_potentiometer(
+                                Pot1, 0, audio_effects::Q15_ONE
+                            )
+                        );
+                }
+                queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](int16_t sample) {
-                        return audio_effects::spectral_effect_process(
-                            spectral_effect_state, sample
-                        );
+                    [&](StereoFrame frame) {
+                        return StereoFrame{
+                            audio_effects::spectral_effect_process(
+                                spectral_effect_state[0], frame.left
+                            ),
+                            audio_effects::spectral_effect_process(
+                                spectral_effect_state[1], frame.right
+                            )
+                        };
                     }
                 );
                 break;

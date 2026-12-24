@@ -75,7 +75,8 @@ target_link_libraries(Pico2_Audio
         )
 
 target_compile_definitions(Pico2_Audio PRIVATE
-        PICO_AUDIO_I2S_MONO_INPUT=1
+        PICO_AUDIO_I2S_MONO_INPUT=0
+        PICO_AUDIO_I2S_MONO_OUTPUT=0
 )
 
 pico_add_extra_outputs(Pico2_Audio)

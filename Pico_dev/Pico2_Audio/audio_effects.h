@@ -794,6 +794,21 @@ inline int32_t update_dynamics_envelope(
     return dynamics_envelope_dbfs_q8(state);
 }
 
+inline int32_t update_linked_dynamics_envelope(
+    DynamicsProcessor &state,
+    int16_t left,
+    int16_t right
+) {
+    const int32_t left_magnitude =
+        left < 0 ? -static_cast<int32_t>(left) : left;
+    const int32_t right_magnitude =
+        right < 0 ? -static_cast<int32_t>(right) : right;
+    return update_dynamics_envelope(
+        state,
+        left_magnitude >= right_magnitude ? left : right
+    );
+}
+
 inline uint16_t gain_from_attenuation_db_q8(int32_t attenuation_db_q8) {
     if (attenuation_db_q8 < 0) {
         attenuation_db_q8 = 0;
@@ -888,6 +903,23 @@ inline int16_t compressor_process(
     return apply_dynamics_gain(input, attenuation_db_q8);
 }
 
+inline void compressor_process_linked(
+    DynamicsProcessor &state,
+    int16_t &left,
+    int16_t &right
+) {
+    const int32_t level_dbfs_q8 =
+        update_linked_dynamics_envelope(state, left, right);
+    int32_t attenuation_db_q8 = 0;
+    if (level_dbfs_q8 > state.threshold_dbfs_q8) {
+        attenuation_db_q8 =
+            (level_dbfs_q8 - state.threshold_dbfs_q8) *
+            state.compression_slope_q15 / Q15_ONE;
+    }
+    left = apply_dynamics_gain(left, attenuation_db_q8);
+    right = apply_dynamics_gain(right, attenuation_db_q8);
+}
+
 inline void limiter_init(
     DynamicsProcessor &state,
     int32_t sample_rate_hz,
@@ -928,6 +960,43 @@ inline int16_t limiter_process(
     return static_cast<int16_t>(output);
 }
 
+inline void limiter_process_linked(
+    DynamicsProcessor &state,
+    int16_t &left,
+    int16_t &right
+) {
+    const int32_t level_dbfs_q8 =
+        update_linked_dynamics_envelope(state, left, right);
+    int32_t attenuation_db_q8 = 0;
+    if (level_dbfs_q8 > state.threshold_dbfs_q8) {
+        attenuation_db_q8 =
+            level_dbfs_q8 - state.threshold_dbfs_q8;
+    }
+    const int32_t ceiling = multiply_q15(
+        32767,
+        gain_from_attenuation_db_q8(-state.threshold_dbfs_q8)
+    );
+    int32_t left_output = apply_dynamics_gain(left, attenuation_db_q8);
+    int32_t right_output = apply_dynamics_gain(right, attenuation_db_q8);
+    const int32_t left_magnitude =
+        left_output < 0 ? -left_output : left_output;
+    const int32_t right_magnitude =
+        right_output < 0 ? -right_output : right_output;
+    const int32_t output_peak =
+        left_magnitude > right_magnitude
+            ? left_magnitude
+            : right_magnitude;
+    if (output_peak > ceiling) {
+        const int32_t peak_gain_q15 = static_cast<int32_t>(
+            static_cast<int64_t>(ceiling) * Q15_ONE / output_peak
+        ) - 1;
+        left_output = multiply_q15(left_output, peak_gain_q15);
+        right_output = multiply_q15(right_output, peak_gain_q15);
+    }
+    left = static_cast<int16_t>(left_output);
+    right = static_cast<int16_t>(right_output);
+}
+
 inline void expander_init(
     DynamicsProcessor &state,
     int32_t sample_rate_hz,
@@ -961,6 +1030,23 @@ inline int16_t expander_process(
             state.expansion_slope_q8 / Q8_ONE;
     }
     return apply_dynamics_gain(input, attenuation_db_q8);
+}
+
+inline void expander_process_linked(
+    DynamicsProcessor &state,
+    int16_t &left,
+    int16_t &right
+) {
+    const int32_t level_dbfs_q8 =
+        update_linked_dynamics_envelope(state, left, right);
+    int32_t attenuation_db_q8 = 0;
+    if (level_dbfs_q8 < state.threshold_dbfs_q8) {
+        attenuation_db_q8 =
+            (state.threshold_dbfs_q8 - level_dbfs_q8) *
+            state.expansion_slope_q8 / Q8_ONE;
+    }
+    left = apply_dynamics_gain(left, attenuation_db_q8);
+    right = apply_dynamics_gain(right, attenuation_db_q8);
 }
 
 inline void noise_gate_init(
@@ -1037,6 +1123,48 @@ inline int16_t noise_gate_process(
         }
     }
     return static_cast<int16_t>(multiply_q15(input, state.gain_q15));
+}
+
+inline void noise_gate_process_linked(
+    DynamicsProcessor &state,
+    int16_t &left,
+    int16_t &right
+) {
+    const int32_t level_dbfs_q8 =
+        update_linked_dynamics_envelope(state, left, right);
+    if (state.gate_open) {
+        if (level_dbfs_q8 < state.gate_close_dbfs_q8) {
+            state.gate_open = false;
+        }
+    } else if (level_dbfs_q8 >= state.gate_open_dbfs_q8) {
+        state.gate_open = true;
+    }
+
+    const uint16_t target_gain_q15 =
+        state.gate_open ? Q15_ONE : state.gate_floor_q15;
+    if (state.gain_q15 != target_gain_q15) {
+        const uint8_t shift = target_gain_q15 > state.gain_q15
+            ? state.attack_shift
+            : state.release_shift;
+        if (shift == 0) {
+            state.gain_q15 = target_gain_q15;
+        } else {
+            const int32_t difference =
+                static_cast<int32_t>(target_gain_q15) - state.gain_q15;
+            const int32_t divisor = 1u << shift;
+            const int32_t magnitude =
+                difference < 0 ? -difference : difference;
+            int32_t step = (magnitude + divisor - 1) / divisor;
+            if (difference < 0) {
+                step = -step;
+            }
+            state.gain_q15 = static_cast<uint16_t>(
+                static_cast<int32_t>(state.gain_q15) + step
+            );
+        }
+    }
+    left = static_cast<int16_t>(multiply_q15(left, state.gain_q15));
+    right = static_cast<int16_t>(multiply_q15(right, state.gain_q15));
 }
 
 inline uint32_t room_reverb_delay_samples(

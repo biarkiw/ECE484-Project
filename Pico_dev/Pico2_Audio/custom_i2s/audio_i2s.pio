@@ -13,7 +13,8 @@
 ; Hence the format of the FIFO word is:
 ;
 ; | 31   :   16 | 15   :    0 |
-; | sample ws=0 | sample ws=1 |
+; | sample ws=1 | sample ws=0 |
+; Little-endian interleaved PCM16 frames therefore use [left, right].
 ;
 ; Data is output at 1 bit per clock. Use clock divider to adjust frequency.
 ; Fractional divider will probably be needed to get correct bit clock period,
