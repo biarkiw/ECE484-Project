@@ -25,6 +25,8 @@ static inline uint32_t wav_u32(const uint8_t *p) {
            ((uint32_t)p[2] << 16u) | ((uint32_t)p[3] << 24u);
 }
 
+// Accept 16-bit PCM mono or stereo at the requested rate. Walk RIFF chunks
+// within the declared container and account for odd-byte padding.
 static inline bool wav_parse(const uint8_t *bytes, size_t size,
                              uint32_t sample_rate, WavClip *clip) {
     if (size < 12 || memcmp(bytes, "RIFF", 4) != 0 ||
@@ -81,6 +83,8 @@ static inline int16_t wav_sample(const uint8_t *p) {
     return value < 0x8000u ? (int16_t)value : (int16_t)((int32_t)value - 65536);
 }
 
+// Duplicate mono samples into both channels and wrap to the next clip at
+// the end of each data chunk.
 static inline WavFrame wav_playlist_next(WavPlaylist *playlist) {
     const WavClip *clip = &playlist->clips[playlist->clip_index];
     const uint8_t *frame = clip->data + playlist->byte_offset;

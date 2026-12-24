@@ -1,3 +1,4 @@
+/* Embed WAV bytes in read-only storage; start/end symbols give each size. */
 .section .rodata.audio_files, "a", %progbits
 .balign 4
 .global drum_wav_start

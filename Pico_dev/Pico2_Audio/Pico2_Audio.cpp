@@ -29,6 +29,8 @@
 #define SINE_WAVE_TABLE_LEN 2048
 #define SAMPLES_PER_BUFFER 256
 #define AUDIO_SAMPLE_RATE 32000
+constexpr int32_t PHASER_SWEEP_CENTER_Q14 = -9078;
+constexpr int32_t PHASER_SWEEP_WIDTH_Q14 = 13094;
 #define PCM1860_CONTROL_GPIO_FIRST 6
 #define PCM1860_INTERRUPT_GPIO 9
 #define PCM1860_DOUT_GPIO 11
@@ -441,6 +443,8 @@ static void publish_controls() {
     critical_section_exit(&controls_lock);
 }
 
+// The core-1 timer supplies up to two blocks per invocation from capture,
+// the sine generator, or the WAV playlist.
 static bool service_audio_input(repeating_timer_t *) {
     const uint32_t start_us = time_us_32();
     static uint32_t previous_source = UINT32_MAX;
@@ -859,7 +863,8 @@ int main()
             19661
         );
         audio_effects::phaser_init(
-            phaser_state[channel], AUDIO_SAMPLE_RATE, 1000, 8192, 8192, 0
+            phaser_state[channel], AUDIO_SAMPLE_RATE, 1000,
+            PHASER_SWEEP_CENTER_Q14, PHASER_SWEEP_CENTER_Q14, 0
         );
         audio_effects::ring_modulation_init(
             ring_modulation_state[channel], AUDIO_SAMPLE_RATE, 440000, 0
@@ -932,6 +937,8 @@ int main()
         96 * audio_effects::Q8_ONE
     );
 
+    // Core 0 waits for a complete input block and releases it only after
+    // consuming every frame.
     auto audio_input = []() {
         static const StereoFrame *block = nullptr;
         static uint32_t index = 0;
@@ -982,6 +989,8 @@ int main()
         const int16_t Pot1 = controls.pots.pot1;
         const int16_t Pot2 = controls.pots.pot2;
         const int16_t Pot3 = controls.pots.pot3;
+        // Reset timing on every effect change; pitch, stretch, and spectral
+        // effects also restart their streaming state.
         if (LCD_Menu[0] != previous_menu_position) {
             audio_timing = {};
             audio_timing.effect = static_cast<uint32_t>(LCD_Menu[0]);
@@ -1128,19 +1137,18 @@ int main()
                 );
                 break;
             case 4: {
-                // The sweep is centered at coefficient 0.5.
+                // At 32 kHz the full sweep moves the first notch from
+                // approximately 100 Hz to 3 kHz.
                 const int32_t sweep_width_q14 =
-                    map_potentiometer(Pot3, 0, 14744);
+                    map_potentiometer(Pot3, 0, PHASER_SWEEP_WIDTH_Q14);
                 for (uint channel = 0; channel < 2; ++channel) {
                     phaser_state[channel].minimum_coefficient_q14 =
                         static_cast<int16_t>(
-                            audio_effects::Q14_ONE / 2 -
-                            sweep_width_q14 / 2
+                            PHASER_SWEEP_CENTER_Q14 - sweep_width_q14 / 2
                         );
                     phaser_state[channel].maximum_coefficient_q14 =
                         static_cast<int16_t>(
-                            audio_effects::Q14_ONE / 2 +
-                            sweep_width_q14 / 2
+                            PHASER_SWEEP_CENTER_Q14 + sweep_width_q14 / 2
                         );
                     phaser_state[channel].phase_step =
                         audio_effects::phase_step(

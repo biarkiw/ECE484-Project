@@ -325,6 +325,8 @@ bool audio_i2s_connect_s8(audio_buffer_pool_t *producer) {
     return true;
 }
 
+// If no audio buffer is ready, keep DMA running on a repeated zero word and
+// count startup silence separately from later underruns.
 static inline void audio_start_dma_transfer() {
     assert(!shared_state.playing_buffer);
     audio_buffer_t *ab = take_audio_buffer(audio_i2s_consumer, false);

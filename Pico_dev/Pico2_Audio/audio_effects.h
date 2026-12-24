@@ -676,7 +676,7 @@ inline void phaser_init(
 ) {
     state.phase = 0;
     state.phase_step = phase_step(rate_millihz, sample_rate_hz);
-    const int16_t maximum_coefficient = 15564;
+    const int16_t maximum_coefficient = 15728;
     if (minimum_coefficient_q14 > maximum_coefficient) {
         minimum_coefficient_q14 = maximum_coefficient;
     } else if (minimum_coefficient_q14 < -maximum_coefficient) {
@@ -1978,6 +1978,8 @@ inline void floating_real_fft_256(
 }
 #endif
 
+// Select the floating-point real FFT or the fixed-point implementation at
+// build time; robotization uses the real-input fixed-point path.
 inline void spectral_fft(
     SpectralEffect &state,
     int32_t *real,

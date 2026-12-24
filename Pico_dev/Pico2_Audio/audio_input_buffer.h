@@ -12,6 +12,9 @@ struct StereoFrame {
 static_assert(sizeof(StereoFrame) == 2u * sizeof(int16_t));
 static_assert(std::atomic<uint32_t>::is_always_lock_free);
 
+// Single-producer/single-consumer queue: commit publishes a filled block;
+// release makes a consumed block reusable. Acquire/release operations
+// synchronize block contents.
 template <uint32_t BlockSize, uint32_t BlockCount>
 class AudioInputBuffer {
     static_assert(BlockSize > 0 && BlockCount > 0 &&
@@ -50,6 +53,8 @@ private:
     std::atomic<uint32_t> read_{0};
 };
 
+// Track stereo words in the circular DMA ring, including transfer-count
+// reloads. Discard whole frames to preserve channel alignment.
 class AudioCaptureCursor {
 public:
     AudioCaptureCursor(uint32_t ring_words, uint32_t reload)
