@@ -171,6 +171,12 @@ bool audio_i2s_connect_extra(audio_buffer_pool_t *producer, bool buffer_on_give,
  */
 void audio_i2s_set_enabled(bool enabled);
 
+/** Number of silence DMA transfers after the first real audio buffer. */
+uint32_t audio_i2s_underrun_count(void);
+
+/** Number of silence DMA transfers before the first real audio buffer. */
+uint32_t audio_i2s_startup_silence_count(void);
+
 #ifdef __cplusplus
 }
 #endif

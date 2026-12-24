@@ -101,6 +101,17 @@ const audio_format_t *audio_i2s_setup(const audio_format_t *intended_audio_forma
 }
 
 static audio_buffer_pool_t *audio_i2s_consumer;
+static uint32_t underrun_count;
+static uint32_t startup_silence_count;
+static bool has_played_audio;
+
+uint32_t audio_i2s_underrun_count(void) {
+    return __atomic_load_n(&underrun_count, __ATOMIC_RELAXED);
+}
+
+uint32_t audio_i2s_startup_silence_count(void) {
+    return __atomic_load_n(&startup_silence_count, __ATOMIC_RELAXED);
+}
 
 static void update_pio_frequency(uint32_t sample_freq) {
     uint32_t system_clock_frequency = clock_get_hz(clk_sys);
@@ -320,6 +331,10 @@ static inline void audio_start_dma_transfer() {
 
     shared_state.playing_buffer = ab;
     if (!ab) {
+        uint32_t *count = has_played_audio
+            ? &underrun_count : &startup_silence_count;
+        __atomic_store_n(count, __atomic_load_n(count, __ATOMIC_RELAXED) + 1u,
+                         __ATOMIC_RELAXED);
         DEBUG_PINS_XOR(audio_timing, 1);
         DEBUG_PINS_XOR(audio_timing, 2);
         DEBUG_PINS_XOR(audio_timing, 1);
@@ -332,6 +347,7 @@ static inline void audio_start_dma_transfer() {
         dma_channel_transfer_from_buffer_now(shared_state.dma_channel, &zero, PICO_AUDIO_I2S_SILENCE_BUFFER_SAMPLE_LENGTH);
         return;
     }
+    has_played_audio = true;
     assert(ab->sample_count);
     // todo better naming of format->format->format!!
     assert(ab->format->format->format == AUDIO_BUFFER_FORMAT_PCM_S16);

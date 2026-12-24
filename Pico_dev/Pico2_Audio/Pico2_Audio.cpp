@@ -8,6 +8,7 @@
 
 #include "pico/audio_i2s.h"
 #include "pico/stdlib.h"
+#include "pico/multicore.h"
 #include "pico/platform.h"
 #include "pico/time.h"
 #include "hardware/dma.h"
@@ -54,7 +55,7 @@
 #define BUTTON_COUNT 4
 
 
-volatile uint32_t audio_input_source = 2; // 0 = PCM1860, 1 = sine wave, 2 = WAV playlist
+volatile uint32_t audio_input_source = 1; // 0 = PCM1860, 1 = sine wave, 2 = WAV playlist
 
 extern "C" {
 extern const uint8_t drum_wav_start[], drum_wav_end[];
@@ -68,13 +69,7 @@ struct StereoFrame {
 };
 static_assert(sizeof(StereoFrame) == 2u * sizeof(int16_t));
 
-int16_t Pot1 = 0;
-int16_t Pot2 = 0;
-int16_t Pot3 = 0;
-
-int16_t LCD_Menu[2] = {0, 0};
-
-int16_t LCD_Update_Flag = 0;
+static int16_t ui_menu[2] = {0, 0};
 
 enum Button {
     BUT1,
@@ -85,7 +80,6 @@ enum Button {
 
 static volatile uint32_t button_events;
 static volatile bool pcm1860_interrupt_pending;
-static repeating_timer_t lcd_timer;
 
 static int16_t sine_wave_table[SINE_WAVE_TABLE_LEN];
 alignas(1u << PCM1860_RX_RING_SIZE_BITS)
@@ -143,14 +137,14 @@ static void adjust_menu_value(uint index, int adjustment) {
         : LCD_MENU_POSITION_1_WRAP_VALUE;
 
     if (adjustment > 0) {
-        if (++LCD_Menu[index] >= wrap_value) {
-            LCD_Menu[index] = 0;
+        if (++ui_menu[index] >= wrap_value) {
+            ui_menu[index] = 0;
         }
     } else if (adjustment < 0) {
-        if (LCD_Menu[index] == 0) {
-            LCD_Menu[index] = wrap_value - 1;
+        if (ui_menu[index] == 0) {
+            ui_menu[index] = wrap_value - 1;
         } else {
-            --LCD_Menu[index];
+            --ui_menu[index];
         }
     }
 }
@@ -177,15 +171,86 @@ static void process_button_events() {
 
 
 
-static void poll_potentiometers() {
+struct PotentiometerReadings {
+    int16_t pot1;
+    int16_t pot2;
+    int16_t pot3;
+};
+
+struct UserControls {
+    int16_t menu[2];
+    PotentiometerReadings pots;
+};
+
+struct AudioTiming {
+    uint32_t effect;
+    uint32_t buffer_count;
+    uint64_t buffer_total_us;
+    uint32_t buffer_max_us;
+    uint32_t spectral_count[2];
+    uint64_t spectral_total_us[2];
+    uint32_t spectral_max_us[2];
+    uint32_t hop;
+    uint32_t window;
+};
+
+static critical_section_t controls_lock;
+static UserControls shared_controls{};
+static AudioTiming audio_timing{};
+static AudioTiming shared_audio_timing{};
+
+static void publish_audio_timing() {
+    critical_section_enter_blocking(&controls_lock);
+    shared_audio_timing = audio_timing;
+    critical_section_exit(&controls_lock);
+}
+
+static void record_buffer_timing(uint32_t elapsed_us) {
+    ++audio_timing.buffer_count;
+    audio_timing.buffer_total_us += elapsed_us;
+    if (elapsed_us > audio_timing.buffer_max_us) {
+        audio_timing.buffer_max_us = elapsed_us;
+    }
+    publish_audio_timing();
+}
+
+static void report_audio_timing() {
+    critical_section_enter_blocking(&controls_lock);
+    const AudioTiming timing = shared_audio_timing;
+    critical_section_exit(&controls_lock);
+    printf(
+        "AUDIO_DIAG effect=%lu underruns=%lu startup_silences=%lu "
+        "buffers=%lu buffer_total_us=%llu buffer_max_us=%lu "
+        "frames_l=%lu frame_l_total_us=%llu frame_l_max_us=%lu "
+        "frames_r=%lu frame_r_total_us=%llu frame_r_max_us=%lu "
+        "hop=%lu window=%lu\n",
+        (unsigned long)timing.effect,
+        (unsigned long)audio_i2s_underrun_count(),
+        (unsigned long)audio_i2s_startup_silence_count(),
+        (unsigned long)timing.buffer_count,
+        (unsigned long long)timing.buffer_total_us,
+        (unsigned long)timing.buffer_max_us,
+        (unsigned long)timing.spectral_count[0],
+        (unsigned long long)timing.spectral_total_us[0],
+        (unsigned long)timing.spectral_max_us[0],
+        (unsigned long)timing.spectral_count[1],
+        (unsigned long long)timing.spectral_total_us[1],
+        (unsigned long)timing.spectral_max_us[1],
+        (unsigned long)timing.hop,
+        (unsigned long)timing.window
+    );
+}
+
+static PotentiometerReadings poll_potentiometers() {
     adc_select_input(0);
-    Pot1 = adc_read();
+    const int16_t pot1 = adc_read();
 
     adc_select_input(1);
-    Pot2 = adc_read();
+    const int16_t pot2 = adc_read();
 
     adc_select_input(2);
-    Pot3 = adc_read();
+    const int16_t pot3 = adc_read();
+    return {pot1, pot2, pot3};
 }
 
 static int32_t map_potentiometer(
@@ -296,17 +361,6 @@ static void lcd_write_lines(int16_t line1, int16_t line2) {
     lcd_write_lines(formatted_line1, formatted_line2);
 }
 
-static void LCD_IRQ_write() {
-    LCD_Update_Flag = 1;
- 
-}
-
-static bool lcd_timer_callback(repeating_timer_t *timer) {
-    (void)timer;
-    LCD_IRQ_write();
-    return true;
-}
-
 static void init_display() {
     gpio_init(LCD_RST_PIN);
     gpio_put(LCD_RST_PIN, 0);
@@ -334,6 +388,72 @@ static void init_display() {
     lcd_write_command(0x01);
     sleep_ms(2);
     lcd_write_command(0x06);
+}
+
+static void update_display() {
+    switch (ui_menu[0]) {
+        case 0: lcd_write_lines("Tremolo", "P1 Depth P2 Rate"); break;
+        case 1: lcd_write_lines("Vibrato", "D1 Rate2 Delay3"); break;
+        case 2: lcd_write_lines("Chorus", "Mix1 Rate2 Depth3"); break;
+        case 3: lcd_write_lines("Flanger", "Mix1 Rate2 Depth3"); break;
+        case 4: lcd_write_lines("Phaser", "Mix1 Rate2 Sweep3"); break;
+        case 5: lcd_write_lines("Ring Modulation", "Mix1 Carrier2 P3 Off"); break;
+        case 6: lcd_write_lines("Compressor", "Thres1 Ratio2 Rel3"); break;
+        case 7: lcd_write_lines("Limiter", "Thres1 Attack2 Rel3"); break;
+        case 8: lcd_write_lines("Expander", "Thres1 Ratio2 Rel3"); break;
+        case 9: lcd_write_lines("Noise Gate", "Thres1 Hyst2 Rel3"); break;
+        case 10: lcd_write_lines("Room Reverb", "Mix1 Len2m Wid3m"); break;
+        case 11: lcd_write_lines("Plate Reverb", "Mix1 Decay2 Tone3"); break;
+        case 12: lcd_write_lines("Chamber Reverb", "Mix1 Decay2 Tone3"); break;
+        case 13: lcd_write_lines("Hall Reverb", "Mix1 Decay2 Tone3"); break;
+        case 14: lcd_write_lines("Spring Reverb", "Mix1 Decay2 Tone3"); break;
+        case 15: lcd_write_lines("Pitch Shift", "Mix1 Semi2 Span3"); break;
+        case 16: lcd_write_lines("Time Stretch", "Mix1 Scale2 Search3"); break;
+        case 17: lcd_write_lines("Mutation", "Mix1 Blend2 Dly3"); break;
+        case 18: lcd_write_lines("Denoising", "Mix1 Reduce2 Floor3"); break;
+        case 19: lcd_write_lines("Robotization", "Mix1 Pitch2 Win3"); break;
+        case 20: lcd_write_lines("Whisperization", "Mix1 Phase2 Win3"); break;
+        case 21:
+            lcd_write_lines("Sine Wave Freq", ui_menu[1] * 500 + 500);
+            break;
+        default: break;
+    }
+}
+
+static void publish_controls() {
+    const PotentiometerReadings pots = poll_potentiometers();
+    critical_section_enter_blocking(&controls_lock);
+    shared_controls = {{ui_menu[0], ui_menu[1]}, pots};
+    critical_section_exit(&controls_lock);
+}
+
+static void ui_core1() {
+    init_buttons();
+    gpio_set_irq_enabled(PCM1860_INTERRUPT_GPIO, GPIO_IRQ_EDGE_FALL, true);
+    init_display();
+    adc_init();
+    adc_gpio_init(26);
+    adc_gpio_init(27);
+    adc_gpio_init(28);
+    lcd_write_lines("Pico Audio", "by Biarki");
+    publish_controls();
+    multicore_fifo_push_blocking(1);
+
+    uint64_t next_display_update = time_us_64() + 1000000u;
+    uint64_t next_diagnostic_report = time_us_64() + 1000000u;
+    while (true) {
+        process_button_events();
+        publish_controls();
+        if (time_us_64() >= next_display_update) {
+            update_display();
+            next_display_update = time_us_64() + 33333u;
+        }
+        if (time_us_64() >= next_diagnostic_report) {
+            report_audio_timing();
+            next_diagnostic_report = time_us_64() + 1000000u;
+        }
+        busy_wait_us_32(1000);
+    }
 }
 
 static void init_dac_sck_low() {
@@ -371,15 +491,36 @@ static void queue_stereo_effect_buffer(
     assert(buffer->format->format->channel_count == 2);
     assert(buffer->format->sample_stride == sizeof(StereoFrame));
     int16_t *samples = (int16_t *)buffer->buffer->bytes;
-    for (uint frame_index = 0;
-         frame_index < buffer->max_sample_count;
-         ++frame_index) {
-        const StereoFrame frame = process(input());
-         samples[frame_index * 2u] = frame.left;
-         samples[frame_index * 2u + 1u] = frame.right;
+    const uint32_t start_us = time_us_32();
+    for (uint32_t i = 0; i < buffer->max_sample_count; ++i) {
+        const StereoFrame frame = input();
+        samples[i * 2u] = process(0u, frame.left);
+        samples[i * 2u + 1u] = process(1u, frame.right);
     }
     buffer->sample_count = buffer->max_sample_count;
     give_audio_buffer(audio_pool, buffer);
+    record_buffer_timing(time_us_32() - start_us);
+}
+
+template <typename InputReader, typename EffectProcessor>
+static void queue_linked_stereo_effect_buffer(
+    audio_buffer_pool_t *audio_pool,
+    InputReader input,
+    EffectProcessor process
+) {
+    audio_buffer_t *buffer = take_audio_buffer(audio_pool, true);
+    assert(buffer->format->format->channel_count == 2);
+    assert(buffer->format->sample_stride == sizeof(StereoFrame));
+    int16_t *samples = (int16_t *)buffer->buffer->bytes;
+    const uint32_t start_us = time_us_32();
+    for (uint32_t i = 0; i < buffer->max_sample_count; ++i) {
+        const StereoFrame frame = process(input());
+        samples[i * 2u] = frame.left;
+        samples[i * 2u + 1u] = frame.right;
+    }
+    buffer->sample_count = buffer->max_sample_count;
+    give_audio_buffer(audio_pool, buffer);
+    record_buffer_timing(time_us_32() - start_us);
 }
 
 static int16_t pcm1860_word_to_sample(uint32_t word) {
@@ -479,11 +620,6 @@ static void init_pcm1860_i2s_rx() {
     gpio_init(PCM1860_INTERRUPT_GPIO);
     gpio_set_dir(PCM1860_INTERRUPT_GPIO, GPIO_IN);
     gpio_pull_down(PCM1860_INTERRUPT_GPIO);
-    gpio_set_irq_enabled(
-        PCM1860_INTERRUPT_GPIO,
-        GPIO_IRQ_EDGE_FALL,
-        true
-    );
 
     pio_sm_claim(PCM1860_RX_PIO, PCM1860_RX_PIO_SM);
     uint offset = pio_add_program(
@@ -631,21 +767,11 @@ int main()
     init_dac_sck_low();
     audio_buffer_pool_t *audio_pool = init_audio();
 
-    init_buttons();
     init_pcm1860_i2s_rx();
-    init_display();
-
-    adc_init();
-    adc_gpio_init(26);
-    adc_gpio_init(27);
-    adc_gpio_init(28);
-
-    lcd_write_lines("Pico Audio", "by Biarki");
-
-    sleep_ms(1000);
-
-    if (!add_repeating_timer_us(-33333, lcd_timer_callback, nullptr, &lcd_timer)) {
-        panic("Failed to start LCD update timer.\n");
+    critical_section_init(&controls_lock);
+    multicore_launch_core1(ui_core1);
+    if (multicore_fifo_pop_blocking() != 1u) {
+        panic("Invalid UI core response\n");
     }
 
     uint32_t phase = 0;
@@ -784,11 +910,37 @@ int main()
         }
     };
 
+    auto process_spectral = [&](uint channel, int16_t sample) {
+        return audio_effects::spectral_effect_process(
+            spectral_effect_state[channel], sample,
+            [channel](audio_effects::SpectralEffect &state, uint32_t current_sample) {
+                const uint32_t start_us = time_us_32();
+                audio_effects::spectral_effect_process_frame(state, current_sample);
+                const uint32_t elapsed_us = time_us_32() - start_us;
+                ++audio_timing.spectral_count[channel];
+                audio_timing.spectral_total_us[channel] += elapsed_us;
+                if (elapsed_us > audio_timing.spectral_max_us[channel]) {
+                    audio_timing.spectral_max_us[channel] = elapsed_us;
+                }
+                audio_timing.hop = state.frame_hop;
+                audio_timing.window = state.window_size;
+            }
+        );
+    };
+
     int16_t previous_menu_position = -1;
     while (true) {
-        poll_potentiometers();
-        process_button_events();
+        critical_section_enter_blocking(&controls_lock);
+        const UserControls controls = shared_controls;
+        critical_section_exit(&controls_lock);
+        const int16_t *LCD_Menu = controls.menu;
+        const int16_t Pot1 = controls.pots.pot1;
+        const int16_t Pot2 = controls.pots.pot2;
+        const int16_t Pot3 = controls.pots.pot3;
         if (LCD_Menu[0] != previous_menu_position) {
+            audio_timing = {};
+            audio_timing.effect = static_cast<uint32_t>(LCD_Menu[0]);
+            publish_audio_timing();
             if (LCD_Menu[0] == 15) {
                 for (uint channel = 0; channel < 2; ++channel) {
                     audio_effects::pitch_shifter_init(
@@ -832,83 +984,6 @@ int main()
             }
             previous_menu_position = LCD_Menu[0];
         }
-        if (LCD_Update_Flag) {
-            LCD_Update_Flag = 0;
-        
-            switch (LCD_Menu[0]) {
-            case 0:
-                lcd_write_lines("Tremolo", "P1 Depth P2 Rate");
-                break;
-            case 1:
-                lcd_write_lines("Vibrato", "D1 Rate2 Delay3");
-                break;
-            case 2:
-                lcd_write_lines("Chorus", "Mix1 Rate2 Depth3");
-                break;
-            case 3:
-                lcd_write_lines("Flanger", "Mix1 Rate2 Depth3");
-                break;
-            case 4:
-                lcd_write_lines("Phaser", "Mix1 Rate2 Sweep3");
-                break;
-            case 5:
-                lcd_write_lines("Ring Modulation", "Mix1 Carrier2 P3 Off");
-                break;
-            case 6:
-                lcd_write_lines("Compressor", "Thres1 Ratio2 Rel3");
-                break;
-            case 7:
-                lcd_write_lines("Limiter", "Thres1 Attack2 Rel3");
-                break;
-            case 8:
-                lcd_write_lines("Expander", "Thres1 Ratio2 Rel3");
-                break;
-            case 9:
-                lcd_write_lines("Noise Gate", "Thres1 Hyst2 Rel3");
-                break;
-
-            case 10:
-                lcd_write_lines("Room Reverb", "Mix1 Len2m Wid3m");
-                break;
-            case 11:
-                lcd_write_lines("Plate Reverb", "Mix1 Decay2 Tone3");
-                break;
-            case 12:
-                lcd_write_lines("Chamber Reverb", "Mix1 Decay2 Tone3");
-                break;
-            case 13:
-                lcd_write_lines("Hall Reverb", "Mix1 Decay2 Tone3");
-                break;
-            case 14:
-                lcd_write_lines("Spring Reverb", "Mix1 Decay2 Tone3");
-                break;
-            case 15:
-                lcd_write_lines("Pitch Shift", "Mix1 Semi2 Span3");
-                break;
-            case 16:
-                lcd_write_lines("Time Stretch", "Mix1 Scale2 Search3");
-                break;
-            case 17:
-                lcd_write_lines("Mutation", "Mix1 Blend2 Dly3");
-                break;
-            case 18:
-                lcd_write_lines("Denoising", "Mix1 Reduce2 Floor3");
-                break;
-            case 19:
-                lcd_write_lines("Robotization", "Mix1 Pitch2 Win3");
-                break;
-            case 20:
-                lcd_write_lines("Whisperization", "Mix1 Phase2 Win3");
-                break;
-            case 21:
-                lcd_write_lines("Sine Wave Freq", SineFreq);
-                break;
-
-            default:
-                break;
-            }
-        }
-
         SineFreq = ((uint32_t)LCD_Menu[1] * 500u) + 500u;
         sine_frequency_hz = SineFreq;
         sine_phase_step = static_cast<uint32_t>(
@@ -935,15 +1010,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::tremolo_process(
-                                tremolo_state[0], frame.left
-                            ),
-                            audio_effects::tremolo_process(
-                                tremolo_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::tremolo_process(
+                            tremolo_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -960,15 +1030,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::vibrato_process(
-                                vibrato_state[0], frame.left
-                            ),
-                            audio_effects::vibrato_process(
-                                vibrato_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::vibrato_process(
+                            vibrato_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -991,15 +1056,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::chorus_process(
-                                chorus_state[0], frame.left
-                            ),
-                            audio_effects::chorus_process(
-                                chorus_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::chorus_process(
+                            chorus_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -1022,15 +1082,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::flanger_process(
-                                flanger_state[0], frame.left
-                            ),
-                            audio_effects::flanger_process(
-                                flanger_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::flanger_process(
+                            flanger_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -1064,15 +1119,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::phaser_process(
-                                phaser_state[0], frame.left
-                            ),
-                            audio_effects::phaser_process(
-                                phaser_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::phaser_process(
+                            phaser_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -1095,15 +1145,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::ring_modulation_process(
-                                ring_modulation_state[0], frame.left
-                            ),
-                            audio_effects::ring_modulation_process(
-                                ring_modulation_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::ring_modulation_process(
+                            ring_modulation_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -1131,7 +1176,7 @@ int main()
                         map_potentiometer(Pot3, 10000, 1000000),
                         AUDIO_SAMPLE_RATE
                     );
-                queue_stereo_effect_buffer(
+                queue_linked_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
                     [&](StereoFrame frame) {
@@ -1159,7 +1204,7 @@ int main()
                         map_potentiometer(Pot3, 10000, 500000),
                         AUDIO_SAMPLE_RATE
                     );
-                queue_stereo_effect_buffer(
+                queue_linked_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
                     [&](StereoFrame frame) {
@@ -1192,7 +1237,7 @@ int main()
                         map_potentiometer(Pot3, 10000, 1000000),
                         AUDIO_SAMPLE_RATE
                     );
-                queue_stereo_effect_buffer(
+                queue_linked_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
                     [&](StereoFrame frame) {
@@ -1229,7 +1274,7 @@ int main()
                         map_potentiometer(Pot3, 10000, 1000000),
                         AUDIO_SAMPLE_RATE
                     );
-                queue_stereo_effect_buffer(
+                queue_linked_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
                     [&](StereoFrame frame) {
@@ -1279,15 +1324,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::room_reverb_process(
-                                room_reverb_state[0], frame.left
-                            ),
-                            audio_effects::room_reverb_process(
-                                room_reverb_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::room_reverb_process(
+                            room_reverb_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -1338,15 +1378,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::tuned_reverb_process(
-                                *reverb_states[0], frame.left
-                            ),
-                            audio_effects::tuned_reverb_process(
-                                *reverb_states[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::tuned_reverb_process(
+                            *reverb_states[channel], sample
+                        );
                     }
                 );
                 break;
@@ -1369,15 +1404,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::pitch_shifter_process(
-                                pitch_shifter_state[0], frame.left
-                            ),
-                            audio_effects::pitch_shifter_process(
-                                pitch_shifter_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::pitch_shifter_process(
+                            pitch_shifter_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -1402,15 +1432,10 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::time_stretch_process(
-                                time_stretch_state[0], frame.left
-                            ),
-                            audio_effects::time_stretch_process(
-                                time_stretch_state[1], frame.right
-                            )
-                        };
+                    [&](uint channel, int16_t sample) {
+                        return audio_effects::time_stretch_process(
+                            time_stretch_state[channel], sample
+                        );
                     }
                 );
                 break;
@@ -1440,16 +1465,7 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::spectral_effect_process(
-                                spectral_effect_state[0], frame.left
-                            ),
-                            audio_effects::spectral_effect_process(
-                                spectral_effect_state[1], frame.right
-                            )
-                        };
-                    }
+                    process_spectral
                 );
                 break;
             case 18:
@@ -1476,16 +1492,7 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::spectral_effect_process(
-                                spectral_effect_state[0], frame.left
-                            ),
-                            audio_effects::spectral_effect_process(
-                                spectral_effect_state[1], frame.right
-                            )
-                        };
-                    }
+                    process_spectral
                 );
                 break;
             case 19: {
@@ -1516,16 +1523,7 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::spectral_effect_process(
-                                spectral_effect_state[0], frame.left
-                            ),
-                            audio_effects::spectral_effect_process(
-                                spectral_effect_state[1], frame.right
-                            )
-                        };
-                    }
+                    process_spectral
                 );
                 break;
             }
@@ -1555,16 +1553,7 @@ int main()
                 queue_stereo_effect_buffer(
                     audio_pool,
                     audio_input,
-                    [&](StereoFrame frame) {
-                        return StereoFrame{
-                            audio_effects::spectral_effect_process(
-                                spectral_effect_state[0], frame.left
-                            ),
-                            audio_effects::spectral_effect_process(
-                                spectral_effect_state[1], frame.right
-                            )
-                        };
-                    }
+                    process_spectral
                 );
                 break;
             default:

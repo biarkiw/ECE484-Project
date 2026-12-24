@@ -46,7 +46,7 @@ if (NOT AUDIO_INPUT_SOURCE MATCHES "^[012]$")
     message(FATAL_ERROR "AUDIO_INPUT_SOURCE must be 0, 1, or 2")
 endif()
 
-set(AUDIO_FILES_DIR "/run/media/biarki/OOPS/Pico2" CACHE PATH
+set(AUDIO_FILES_DIR "/home/biarki/Documents/UVic/ECE484/audio" CACHE PATH
     "Directory containing drum1.wav, guitar1.wav, and Toms_diner.wav")
 foreach(audio_file drum1.wav guitar1.wav Toms_diner.wav)
     if (NOT EXISTS "${AUDIO_FILES_DIR}/${audio_file}")
@@ -79,6 +79,7 @@ pico_enable_stdio_usb(Pico2_Audio 1)
 # Add the standard library to the build
 target_link_libraries(Pico2_Audio
         pico_stdlib
+        pico_multicore
         pico_audio
         hardware_irq)
 

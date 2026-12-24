@@ -5,6 +5,7 @@
 
 namespace audio_effects {
 
+// Buffers indexed with a bit mask must retain their power-of-two lengths.
 constexpr uint32_t MAX_DELAY_SAMPLES = 2048;
 constexpr int32_t Q15_ONE = 32768;
 constexpr int32_t Q14_ONE = 16384;
@@ -23,9 +24,13 @@ constexpr uint32_t SOLA_FRAME_SIZE = 256;
 constexpr uint32_t SOLA_HOP_SIZE = SOLA_FRAME_SIZE / 2u;
 constexpr uint32_t SOLA_INPUT_HISTORY_LENGTH = 32768;
 constexpr uint32_t SOLA_OUTPUT_LENGTH = 512;
-// Rates use milli-hertz, delay times use microseconds, and gains use Q15/Q14.
-// Dynamics thresholds and ratios use Q8; thresholds are signed dBFS values.
+// Samples are signed 16-bit PCM. Rates use millihertz, delay times use
+// microseconds, and gains use Q15/Q14 (unity is 32768/16384). Q8 values
+// have 256 units per sample, dB, or ratio unit as appropriate; dynamics
+// thresholds are signed dBFS. Initialize each state before processing and
+// use separate state per channel unless calling a linked stereo processor.
 
+// Oscillator phase wraps naturally over one cycle in 32 bits.
 struct Tremolo {
     uint32_t phase;
     uint32_t phase_step;
@@ -38,6 +43,7 @@ struct RingModulation {
     uint16_t mix_q15;
 };
 
+// Shared circular delay state for vibrato, chorus, and flanger.
 struct ModulatedDelay {
     uint32_t phase;
     uint32_t phase_step;
@@ -49,6 +55,7 @@ struct ModulatedDelay {
     int16_t buffer[MAX_DELAY_SAMPLES];
 };
 
+// Four cascaded all-pass stages, with coefficients swept by an LFO.
 struct Phaser {
     uint32_t phase;
     uint32_t phase_step;
@@ -59,6 +66,8 @@ struct Phaser {
     int16_t previous_output[4];
 };
 
+// Four feedback combs model room dimensions in decimeters; two all-pass
+// delay lines diffuse their combined output.
 struct RoomReverb {
     int32_t sample_rate_hz;
     uint32_t length_dm;
@@ -83,6 +92,7 @@ enum class TunedReverbType : uint8_t {
     Spring
 };
 
+// Preset comb tunings and damping share the room reverb's diffusion stages.
 struct TunedReverb {
     int32_t sample_rate_hz;
     uint32_t comb_delay[TUNED_REVERB_COMB_COUNT];
@@ -99,6 +109,7 @@ struct TunedReverb {
     int16_t diffusion_2_buffer[ROOM_REVERB_DIFFUSION_2_LENGTH];
 };
 
+// Two moving delay taps crossfade to hide the discontinuity at each wrap.
 struct PitchShifter {
     uint32_t write_index;
     uint32_t phase_q32;
@@ -110,6 +121,8 @@ struct PitchShifter {
     int16_t buffer[MAX_DELAY_SAMPLES];
 };
 
+// Streaming synchronized overlap-add (SOLA) state. History and output
+// buffers are circular; sample counters track their absolute positions.
 struct TimeStretch {
     uint64_t input_samples;
     uint64_t output_samples;
@@ -119,6 +132,7 @@ struct TimeStretch {
     uint16_t mix_q15;
     int32_t overlap_add[SOLA_OUTPUT_LENGTH];
     uint32_t overlap_weight[SOLA_OUTPUT_LENGTH];
+    int32_t previous_samples[SOLA_HOP_SIZE];
     int16_t input_history[SOLA_INPUT_HISTORY_LENGTH];
 };
 
@@ -130,12 +144,15 @@ enum class SpectralEffectType : uint8_t {
     Whisperization
 };
 
+// FFT workspace and overlap-add state for one channel. The window is cached
+// until window_size changes; noise_profile is learned from quiet frames.
 struct SpectralEffect {
     SpectralEffectType type;
     uint32_t sample_count;
     uint16_t samples_since_frame;
     uint16_t frame_hop;
     uint16_t window_size;
+    uint16_t cached_window_size;
     uint16_t mix_q15;
     uint16_t mutation_blend_q15;
     uint16_t noise_reduction_q8;
@@ -145,6 +162,7 @@ struct SpectralEffect {
     uint32_t random_state;
     bool noise_profile_ready;
     uint32_t noise_profile[VOICE_FFT_BINS];
+    uint16_t window[VOICE_FFT_SIZE];
     int16_t input_history[VOICE_INPUT_HISTORY_LENGTH];
     int32_t real[VOICE_FFT_SIZE];
     int32_t imaginary[VOICE_FFT_SIZE];
@@ -154,6 +172,7 @@ struct SpectralEffect {
     uint32_t overlap_weight[VOICE_OUTPUT_LENGTH];
 };
 
+// One cycle of sine, also used to derive cosine and FFT twiddle factors.
 static constexpr int16_t SINE_TABLE_Q15[256] = {
     0, 804, 1608, 2410, 3212, 4011, 4808, 5602,
     6393, 7179, 7962, 8739, 9512, 10278, 11039, 11793,
@@ -189,6 +208,7 @@ static constexpr int16_t SINE_TABLE_Q15[256] = {
     -6393, -5602, -4808, -4011, -3212, -2410, -1608, -804,
 };
 
+// Interpolate the 256-entry table at 2048 positions per cycle.
 inline int16_t sine_q15_2048(uint32_t index) {
     const uint32_t table_index = (index >> 3u) & 255u;
     const int32_t first = SINE_TABLE_Q15[table_index];
@@ -198,6 +218,7 @@ inline int16_t sine_q15_2048(uint32_t index) {
     );
 }
 
+// Convert a frequency to phase advance per sample, limited to Nyquist.
 inline uint32_t phase_step(uint32_t rate_millihz, int32_t sample_rate_hz) {
     if (sample_rate_hz <= 0) {
         return 0;
@@ -226,6 +247,22 @@ inline int32_t clamp_sample(int32_t value) {
     return value < -32768 ? -32768 : value;
 }
 
+// Undo the accumulated Q15 window weights, returning silence if uncovered.
+inline int16_t normalize_overlap_sample(int32_t sum, uint32_t weight) {
+    if (weight == 0u) {
+        return 0;
+    }
+    const int64_t normalized =
+        static_cast<int64_t>(sum) * Q15_ONE / static_cast<int64_t>(weight);
+    if (normalized > 32767) {
+        return 32767;
+    }
+    if (normalized < -32768) {
+        return -32768;
+    }
+    return static_cast<int16_t>(normalized);
+}
+
 inline int32_t multiply_q15(int32_t value, int32_t coefficient) {
     const int32_t product = value * coefficient;
     return product >= 0
@@ -247,6 +284,7 @@ inline uint16_t clamp_mix_q15(int32_t value) {
     return static_cast<uint16_t>(value > Q15_ONE ? Q15_ONE : value);
 }
 
+// Limit durations to the delay buffer and retain fractional sample precision.
 inline uint32_t duration_to_samples_q8(
     uint32_t duration_us,
     int32_t sample_rate_hz
@@ -296,6 +334,7 @@ inline uint32_t modulated_delay_q8(
     );
 }
 
+// Linearly interpolate the two samples surrounding a fractional delay.
 inline int16_t read_delay(
     const ModulatedDelay &state,
     uint32_t delay_q8
@@ -327,6 +366,8 @@ inline int16_t mix_samples(
     uint16_t mix_q15
 );
 
+// Pitch controls clamp shifts to +/-12 semitones and the delay sweep to
+// 64..1536 samples. A zero-semitone shift bypasses the delay.
 inline void pitch_shifter_init(PitchShifter &state, uint16_t mix_q15) {
     state.write_index = 0;
     state.phase_q32 = 0;
@@ -408,6 +449,7 @@ inline int16_t pitch_shifter_process(
             (state.write_index + 1u) & (MAX_DELAY_SAMPLES - 1u);
         return input;
     }
+    // The taps are half a cycle apart; fade each tap out before it wraps.
     const uint32_t phase_a = state.phase_q32 >> 16u;
     const uint32_t phase_b = (phase_a + 32768u) & 65535u;
     const bool pitch_up = state.pitch_ratio_q16 > 65536u;
@@ -460,6 +502,7 @@ inline int16_t mix_samples(
     return static_cast<int16_t>(mixed / Q15_ONE);
 }
 
+// Tremolo modulates amplitude; depth controls the maximum gain reduction.
 inline void tremolo_init(
     Tremolo &state,
     int32_t sample_rate_hz,
@@ -483,6 +526,7 @@ inline int16_t tremolo_process(Tremolo &state, int16_t input) {
     );
 }
 
+// Vibrato reads only the swept delay; chorus also mixes in the dry sample.
 inline void vibrato_init(
     ModulatedDelay &state,
     int32_t sample_rate_hz,
@@ -537,6 +581,7 @@ inline int16_t chorus_process(ModulatedDelay &state, int16_t input) {
     return mix_samples(input, delayed, state.mix_q15);
 }
 
+// Flanging adds bounded feedback to the modulated delay used by chorus.
 inline void flanger_init(
     ModulatedDelay &state,
     int32_t sample_rate_hz,
@@ -574,6 +619,7 @@ inline int16_t flanger_process(ModulatedDelay &state, int16_t input) {
     return mix_samples(input, delayed, state.mix_q15);
 }
 
+// Sweep four stable all-pass stages and mix them with the original signal.
 inline void phaser_init(
     Phaser &state,
     int32_t sample_rate_hz,
@@ -631,6 +677,7 @@ inline int16_t phaser_process(Phaser &state, int16_t input) {
     return mix_samples(input, output, state.mix_q15);
 }
 
+// Multiply the input by a sine carrier, with mix controlling the dry signal.
 inline void ring_modulation_init(
     RingModulation &state,
     int32_t sample_rate_hz,
@@ -653,6 +700,9 @@ inline int16_t ring_modulation_process(
     return static_cast<int16_t>(multiply_q15(input, gain_q15));
 }
 
+// Common envelope and gain state for the compressor, limiter, expander,
+// and gate. Linked stereo processing detects the louder channel and applies
+// the same gain to both to preserve their relative levels.
 struct DynamicsProcessor {
     int32_t envelope_q8;
     int32_t threshold_dbfs_q8;
@@ -667,6 +717,8 @@ struct DynamicsProcessor {
     bool gate_open;
 };
 
+// Lookup tables approximate log2 for level detection and linear gain for
+// attenuation in whole dB; fractional dB gain is interpolated below.
 static constexpr uint16_t LOG2_MANTISSA_Q8[256] = {
     0, 1, 3, 4, 6, 7, 9, 10, 11, 13, 14, 16, 17, 18, 20, 21,
     22, 24, 25, 26, 28, 29, 30, 32, 33, 34, 36, 37, 38, 40, 41, 42,
@@ -709,6 +761,8 @@ inline int32_t clamp_dbfs_q8(int32_t value) {
     return value > 0 ? 0 : value;
 }
 
+// Approximate the requested time in samples with a power-of-two smoothing
+// divisor, avoiding per-sample division by an arbitrary time constant.
 inline uint8_t time_to_envelope_shift(
     uint32_t time_us,
     int32_t sample_rate_hz
@@ -747,6 +801,7 @@ inline int32_t smooth_envelope(
     return current_q8 + step;
 }
 
+// Convert the smoothed absolute PCM envelope to dBFS using log2(x) * 6.02.
 inline int32_t dynamics_envelope_dbfs_q8(DynamicsProcessor &state) {
     int32_t highest_bit = 0;
     uint32_t normalized = static_cast<uint32_t>(state.envelope_q8);
@@ -875,6 +930,8 @@ inline int16_t apply_dynamics_gain(
     return static_cast<int16_t>(multiply_q15(input, gain_q15));
 }
 
+// Above threshold, reduce the excess level according to the bounded ratio
+// (1:1 through 16:1). Attack and release control envelope smoothing.
 inline void compressor_init(
     DynamicsProcessor &state,
     int32_t sample_rate_hz,
@@ -929,6 +986,7 @@ inline void compressor_process_linked(
     right = apply_dynamics_gain(right, attenuation_db_q8);
 }
 
+// Limit the detected level and enforce a hard output ceiling at threshold.
 inline void limiter_init(
     DynamicsProcessor &state,
     int32_t sample_rate_hz,
@@ -1006,6 +1064,7 @@ inline void limiter_process_linked(
     right = static_cast<int16_t>(right_output);
 }
 
+// Below threshold, attenuate the deficit according to the bounded ratio.
 inline void expander_init(
     DynamicsProcessor &state,
     int32_t sample_rate_hz,
@@ -1058,6 +1117,8 @@ inline void expander_process_linked(
     right = apply_dynamics_gain(right, attenuation_db_q8);
 }
 
+// Separate open and close thresholds provide hysteresis; the closed gate
+// approaches the specified attenuation floor rather than necessarily zero.
 inline void noise_gate_init(
     DynamicsProcessor &state,
     int32_t sample_rate_hz,
@@ -1176,6 +1237,8 @@ inline void noise_gate_process_linked(
     right = static_cast<int16_t>(multiply_q15(right, state.gain_q15));
 }
 
+// Approximate a sound wave's round trip across a dimension using 343 m/s,
+// then clamp the result to the available circular delay buffer.
 inline uint32_t room_reverb_delay_samples(
     uint32_t dimension_dm,
     int32_t sample_rate_hz
@@ -1244,6 +1307,8 @@ inline uint32_t bounded_room_dimension_dm(uint32_t dimension_dm) {
         : dimension_dm;
 }
 
+// Retune the comb delays for the three room axes and the room diagonal.
+// Existing delay-line contents are retained when dimensions change.
 inline void room_reverb_set_dimensions(
     RoomReverb &state,
     uint32_t length_dm,
@@ -1301,6 +1366,7 @@ inline void room_reverb_init(
     );
 }
 
+// One feedback all-pass stage spreads the comb echoes in time.
 inline int16_t room_reverb_allpass_process(
     int16_t input,
     int16_t *buffer,
@@ -1357,6 +1423,7 @@ inline int16_t room_reverb_process(RoomReverb &state, int16_t input) {
     return mix_samples(input, wet, state.mix_q15);
 }
 
+// Preset delay lengths are specified at 48 kHz and scaled to the sample rate.
 inline uint32_t tuned_reverb_scale_delay(
     uint32_t delay_at_48khz,
     int32_t sample_rate_hz
@@ -1443,6 +1510,7 @@ inline void tuned_reverb_init(
     }
 }
 
+// Low-pass each comb's feedback path to damp higher frequencies.
 inline int16_t tuned_reverb_process(TunedReverb &state, int16_t input) {
     int32_t comb_sum = 0;
     for (uint32_t line = 0; line < TUNED_REVERB_COMB_COUNT; ++line) {
@@ -1496,18 +1564,27 @@ inline int32_t multiply_q15_wide(int32_t value, int32_t coefficient) {
     );
 }
 
+// Integer square root saturated at 65535, used for spectral magnitudes.
 inline uint32_t integer_sqrt(uint64_t value) {
-    uint32_t lower = 0;
-    uint32_t upper = 65536u;
-    while (lower + 1u < upper) {
-        const uint32_t middle = lower + (upper - lower) / 2u;
-        if (static_cast<uint64_t>(middle) * middle <= value) {
-            lower = middle;
-        } else {
-            upper = middle;
-        }
+    if (value >= (UINT64_C(1) << 32u)) {
+        return 65535u;
     }
-    return lower;
+    uint32_t remainder = static_cast<uint32_t>(value);
+    uint32_t result = 0;
+    uint32_t bit = 1u << 30u;
+    while (bit > remainder) {
+        bit >>= 2u;
+    }
+    while (bit != 0u) {
+        if (remainder >= result + bit) {
+            remainder -= result + bit;
+            result = (result >> 1u) + bit;
+        } else {
+            result >>= 1u;
+        }
+        bit >>= 2u;
+    }
+    return result;
 }
 
 inline uint32_t complex_magnitude(int32_t real, int32_t imaginary) {
@@ -1520,10 +1597,13 @@ inline uint32_t complex_magnitude(int32_t real, int32_t imaginary) {
     );
 }
 
-inline void fixed_fft_256(
+// In-place radix-2 FFT: bit-reverse inputs, then run butterfly stages.
+// The forward transform divides by two at every stage (1/256 overall);
+// the inverse is unscaled.
+inline void fixed_fft_256_reorder(
     int32_t *real,
     int32_t *imaginary,
-    bool inverse
+    bool real_input
 ) {
     uint32_t reversed = 0;
     for (uint32_t index = 1; index < VOICE_FFT_SIZE; ++index) {
@@ -1537,36 +1617,56 @@ inline void fixed_fft_256(
             const int32_t real_value = real[index];
             real[index] = real[reversed];
             real[reversed] = real_value;
-            const int32_t imaginary_value = imaginary[index];
-            imaginary[index] = imaginary[reversed];
-            imaginary[reversed] = imaginary_value;
+            if (!real_input) {
+                const int32_t imaginary_value = imaginary[index];
+                imaginary[index] = imaginary[reversed];
+                imaginary[reversed] = imaginary_value;
+            }
         }
     }
+}
 
-    for (uint32_t width = 2; width <= VOICE_FFT_SIZE; width <<= 1u) {
+inline void fixed_fft_256_stages(
+    int32_t *real,
+    int32_t *imaginary,
+    bool inverse,
+    uint32_t first_width
+) {
+    for (uint32_t width = first_width; width <= VOICE_FFT_SIZE; width <<= 1u) {
         const uint32_t half_width = width >> 1u;
         const uint32_t twiddle_step = VOICE_FFT_SIZE / width;
-        for (uint32_t block = 0; block < VOICE_FFT_SIZE; block += width) {
-            for (uint32_t offset = 0; offset < half_width; ++offset) {
-                const uint32_t twiddle_index = offset * twiddle_step;
-                const int32_t twiddle_real = SINE_TABLE_Q15[
-                    (twiddle_index + 64u) & 255u
-                ];
-                const int32_t table_imaginary =
-                    SINE_TABLE_Q15[twiddle_index & 255u];
-                const int32_t twiddle_imaginary = inverse
-                    ? table_imaginary
-                    : -table_imaginary;
+        for (uint32_t offset = 0; offset < half_width; ++offset) {
+            const uint32_t twiddle_index = offset * twiddle_step;
+            const int32_t twiddle_real = SINE_TABLE_Q15[
+                (twiddle_index + 64u) & 255u
+            ];
+            const int32_t table_imaginary =
+                SINE_TABLE_Q15[twiddle_index & 255u];
+            const int32_t twiddle_imaginary = inverse
+                ? table_imaginary
+                : -table_imaginary;
+            for (uint32_t block = 0; block < VOICE_FFT_SIZE; block += width) {
                 const uint32_t even = block + offset;
                 const uint32_t odd = even + half_width;
-                const int32_t rotated_real =
-                    multiply_q15_wide(real[odd], twiddle_real) -
-                    multiply_q15_wide(
-                        imaginary[odd], twiddle_imaginary
-                    );
-                const int32_t rotated_imaginary =
-                    multiply_q15_wide(real[odd], twiddle_imaginary) +
-                    multiply_q15_wide(imaginary[odd], twiddle_real);
+                int32_t rotated_real;
+                int32_t rotated_imaginary;
+                if (twiddle_index == 0u) {
+                    rotated_real = multiply_q15_wide(real[odd], twiddle_real);
+                    rotated_imaginary =
+                        multiply_q15_wide(imaginary[odd], twiddle_real);
+                } else if (twiddle_index == VOICE_FFT_SIZE / 4u) {
+                    rotated_real =
+                        -multiply_q15_wide(imaginary[odd], twiddle_imaginary);
+                    rotated_imaginary =
+                        multiply_q15_wide(real[odd], twiddle_imaginary);
+                } else {
+                    rotated_real =
+                        multiply_q15_wide(real[odd], twiddle_real) -
+                        multiply_q15_wide(imaginary[odd], twiddle_imaginary);
+                    rotated_imaginary =
+                        multiply_q15_wide(real[odd], twiddle_imaginary) +
+                        multiply_q15_wide(imaginary[odd], twiddle_real);
+                }
                 const int32_t even_real = real[even];
                 const int32_t even_imaginary = imaginary[even];
                 if (inverse) {
@@ -1588,6 +1688,51 @@ inline void fixed_fft_256(
     }
 }
 
+inline void fixed_fft_256(
+    int32_t *real,
+    int32_t *imaginary,
+    bool inverse
+) {
+    fixed_fft_256_reorder(real, imaginary, false);
+    fixed_fft_256_stages(real, imaginary, inverse, 2u);
+}
+
+// Specialize the first two stages for real input. The caller must provide
+// an initially zero imaginary array; later stages populate its nonzero bins.
+inline void fixed_fft_256_real_input(
+    int32_t *real,
+    int32_t *imaginary,
+    bool inverse
+) {
+    fixed_fft_256_reorder(real, imaginary, true);
+    for (uint32_t block = 0; block < VOICE_FFT_SIZE; block += 2u) {
+        const int32_t even = real[block];
+        const int32_t rotated = multiply_q15_wide(real[block + 1u], 32767);
+        real[block] = inverse ? even + rotated : (even + rotated) / 2;
+        real[block + 1u] = inverse ? even - rotated : (even - rotated) / 2;
+    }
+    for (uint32_t block = 0; block < VOICE_FFT_SIZE; block += 4u) {
+        const int32_t even = real[block];
+        const int32_t rotated = multiply_q15_wide(real[block + 2u], 32767);
+        real[block] = inverse ? even + rotated : (even + rotated) / 2;
+        real[block + 2u] = inverse ? even - rotated : (even - rotated) / 2;
+
+        const int32_t other_even = real[block + 1u];
+        const int32_t rotated_imaginary = multiply_q15_wide(
+            real[block + 3u], inverse ? 32767 : -32767
+        );
+        real[block + 1u] = inverse ? other_even : other_even / 2;
+        real[block + 3u] = real[block + 1u];
+        imaginary[block + 1u] =
+            inverse ? rotated_imaginary : rotated_imaginary / 2;
+        imaginary[block + 3u] =
+            inverse ? -rotated_imaginary : -rotated_imaginary / 2;
+    }
+    fixed_fft_256_stages(real, imaginary, inverse, 8u);
+}
+
+// Reset streaming counters, learned noise and output accumulation when
+// changing effects. mix_q15 is reset to zero and must be set by the caller.
 inline void spectral_effect_reset(
     SpectralEffect &state,
     SpectralEffectType type
@@ -1597,6 +1742,7 @@ inline void spectral_effect_reset(
     state.samples_since_frame = 0;
     state.frame_hop = VOICE_FFT_HOP;
     state.window_size = VOICE_FFT_SIZE;
+    state.cached_window_size = 0;
     state.mix_q15 = 0;
     state.mutation_blend_q15 = 0;
     state.noise_reduction_q8 = Q8_ONE;
@@ -1614,6 +1760,8 @@ inline void spectral_effect_reset(
     }
 }
 
+// SOLA accepts stretch ratios from 1.0 to 1.5 in Q15, with a correlation
+// search of at most 32 samples. The dry path is delayed by one frame.
 inline void time_stretch_init(TimeStretch &state, uint16_t mix_q15) {
     state.input_samples = 0;
     state.output_samples = 0;
@@ -1676,32 +1824,34 @@ inline void time_stretch_generate_frame(TimeStretch &state) {
         search_maximum = latest_start;
     }
 
+    // Choose the available input frame that best matches the existing
+    // overlap, then blend it into the output with a triangular window.
     const uint64_t output_start = state.output_samples + 1u;
     uint64_t best_start = target_start;
     int64_t best_correlation = INT64_MIN;
+    for (uint32_t sample = 0; sample < SOLA_HOP_SIZE; ++sample) {
+        const uint32_t output_index = static_cast<uint32_t>(
+            (output_start + sample) & (SOLA_OUTPUT_LENGTH - 1u)
+        );
+        const uint32_t weight = state.overlap_weight[output_index];
+        state.previous_samples[sample] = weight == 0u
+            ? 0
+            : static_cast<int32_t>(
+                static_cast<int64_t>(state.overlap_add[output_index]) *
+                Q15_ONE / weight
+            );
+    }
     for (uint64_t candidate = search_minimum;
          candidate <= search_maximum;
          ++candidate) {
         int64_t correlation = 0;
         for (uint32_t sample = 0; sample < SOLA_HOP_SIZE; ++sample) {
-            const uint32_t output_index = static_cast<uint32_t>(
-                (output_start + sample) & (SOLA_OUTPUT_LENGTH - 1u)
-            );
-            const uint32_t weight = state.overlap_weight[output_index];
-            if (weight == 0u) {
-                continue;
-            }
-            const int32_t previous_sample = static_cast<int32_t>(
-                static_cast<int64_t>(
-                    state.overlap_add[output_index]
-                ) * Q15_ONE / weight
-            );
             const int16_t input_sample = state.input_history[
                 (candidate + sample) &
                 (SOLA_INPUT_HISTORY_LENGTH - 1u)
             ];
             correlation +=
-                static_cast<int64_t>(input_sample) * previous_sample;
+                static_cast<int64_t>(input_sample) * state.previous_samples[sample];
         }
         if (correlation > best_correlation) {
             best_correlation = correlation;
@@ -1743,13 +1893,8 @@ inline int16_t time_stretch_process(TimeStretch &state, int16_t input) {
         state.output_samples & (SOLA_OUTPUT_LENGTH - 1u)
     );
     const uint32_t weight = state.overlap_weight[output_index];
-    const int16_t wet = weight == 0u
-        ? 0
-        : static_cast<int16_t>(clamp_sample(
-            static_cast<int32_t>(
-                state.overlap_add[output_index] * Q15_ONE / weight
-            )
-        ));
+    const int16_t wet =
+        normalize_overlap_sample(state.overlap_add[output_index], weight);
     state.overlap_add[output_index] = 0;
     state.overlap_weight[output_index] = 0;
 
@@ -1764,6 +1909,7 @@ inline int16_t time_stretch_process(TimeStretch &state, int16_t input) {
     return mix_samples(dry, wet, state.mix_q15);
 }
 
+// Center a periodic Hann window within the fixed-size FFT frame.
 inline uint32_t spectral_window_q15(
     const SpectralEffect &state,
     uint32_t sample
@@ -1792,31 +1938,23 @@ inline void spectral_effect_set_type(
     }
 }
 
-inline void spectral_effect_update_noise_profile(
+// Learn the first quiet frame directly, then smooth subsequent estimates.
+inline void spectral_effect_update_noise_bin(
     SpectralEffect &state,
-    uint32_t mean_absolute_input
+    uint32_t bin,
+    uint32_t magnitude
 ) {
-    if (mean_absolute_input > state.noise_threshold) {
-        return;
-    }
-    for (uint32_t bin = 0; bin < VOICE_FFT_BINS; ++bin) {
-        const uint32_t magnitude = complex_magnitude(
-            state.real[bin],
-            state.imaginary[bin]
+    if (!state.noise_profile_ready) {
+        state.noise_profile[bin] = magnitude;
+    } else {
+        const int32_t difference =
+            static_cast<int32_t>(magnitude) -
+            static_cast<int32_t>(state.noise_profile[bin]);
+        state.noise_profile[bin] = static_cast<uint32_t>(
+            static_cast<int32_t>(state.noise_profile[bin]) +
+            difference / 8
         );
-        if (!state.noise_profile_ready) {
-            state.noise_profile[bin] = magnitude;
-        } else {
-            const int32_t difference =
-                static_cast<int32_t>(magnitude) -
-                static_cast<int32_t>(state.noise_profile[bin]);
-            state.noise_profile[bin] = static_cast<uint32_t>(
-                static_cast<int32_t>(state.noise_profile[bin]) +
-                difference / 8
-            );
-        }
     }
-    state.noise_profile_ready = true;
 }
 
 inline uint32_t next_random_u32(SpectralEffect &state) {
@@ -1828,10 +1966,23 @@ inline uint32_t next_random_u32(SpectralEffect &state) {
     return value;
 }
 
+// Analyze a windowed frame, modify its spectrum, then window and overlap-add
+// the inverse transform. Weights accumulate the product of both windows.
 inline void spectral_effect_process_frame(
     SpectralEffect &state,
     uint32_t current_sample
 ) {
+    const uint16_t window_size =
+        state.window_size == 0u || state.window_size > VOICE_FFT_SIZE
+            ? VOICE_FFT_SIZE
+            : state.window_size;
+    if (state.cached_window_size != window_size) {
+        for (uint32_t sample = 0; sample < VOICE_FFT_SIZE; ++sample) {
+            state.window[sample] =
+                static_cast<uint16_t>(spectral_window_q15(state, sample));
+        }
+        state.cached_window_size = window_size;
+    }
     const uint32_t frame_start =
         current_sample + 1u - VOICE_FFT_SIZE;
     uint32_t absolute_input = 0;
@@ -1843,7 +1994,7 @@ inline void spectral_effect_process_frame(
         absolute_input += input_sample < 0
             ? static_cast<uint32_t>(-static_cast<int32_t>(input_sample))
             : static_cast<uint32_t>(input_sample);
-        const uint32_t window = spectral_window_q15(state, sample);
+        const uint32_t window = state.window[sample];
         state.real[sample] = multiply_q15(input_sample, window);
         state.imaginary[sample] = 0;
 
@@ -1861,7 +2012,11 @@ inline void spectral_effect_process_frame(
             state.auxiliary_imaginary[sample] = 0;
         }
     }
-    fixed_fft_256(state.real, state.imaginary, false);
+    if (state.type == SpectralEffectType::Robotization) {
+        fixed_fft_256_real_input(state.real, state.imaginary, false);
+    } else {
+        fixed_fft_256(state.real, state.imaginary, false);
+    }
     if (state.type == SpectralEffectType::Mutation) {
         fixed_fft_256(
             state.auxiliary_real,
@@ -1870,12 +2025,13 @@ inline void spectral_effect_process_frame(
         );
     }
 
-    if (state.type == SpectralEffectType::Denoising) {
-        spectral_effect_update_noise_profile(
-            state, absolute_input / VOICE_FFT_SIZE
-        );
-    }
+    // Learn noise only when the frame's mean absolute level is low enough.
+    const bool update_noise_profile =
+        state.type == SpectralEffectType::Denoising &&
+        absolute_input / VOICE_FFT_SIZE <= state.noise_threshold;
 
+    // Robotization removes phase; mutation blends delayed magnitudes;
+    // denoising attenuates learned noise; whisperization rotates phases.
     if (state.type == SpectralEffectType::Robotization) {
         for (uint32_t bin = 0; bin < VOICE_FFT_BINS; ++bin) {
             const uint32_t magnitude = complex_magnitude(
@@ -1924,10 +2080,13 @@ inline void spectral_effect_process_frame(
                     );
                 }
             } else if (state.type == SpectralEffectType::Denoising &&
-                       state.noise_profile_ready) {
+                       (state.noise_profile_ready || update_noise_profile)) {
                 const uint32_t magnitude = complex_magnitude(
                     state.real[bin], state.imaginary[bin]
                 );
+                if (update_noise_profile) {
+                    spectral_effect_update_noise_bin(state, bin, magnitude);
+                }
                 const uint32_t noise_level =
                     state.noise_profile[bin] *
                     state.noise_reduction_q8 / Q8_ONE;
@@ -1969,6 +2128,7 @@ inline void spectral_effect_process_frame(
                     );
             }
 
+            // Restore conjugate symmetry so the inverse remains real-valued.
             if (bin == 0u || bin == VOICE_FFT_SIZE / 2u) {
                 state.imaginary[bin] = 0;
             } else {
@@ -1978,14 +2138,21 @@ inline void spectral_effect_process_frame(
             }
         }
     }
+    if (update_noise_profile) {
+        state.noise_profile_ready = true;
+    }
 
-    fixed_fft_256(state.real, state.imaginary, true);
+    if (state.type == SpectralEffectType::Robotization) {
+        fixed_fft_256_real_input(state.real, state.imaginary, true);
+    } else {
+        fixed_fft_256(state.real, state.imaginary, true);
+    }
     const uint32_t output_start = current_sample + 1u;
     for (uint32_t sample = 0; sample < VOICE_FFT_SIZE; ++sample) {
         const int16_t frame_sample = static_cast<int16_t>(
             clamp_sample(state.real[sample])
         );
-        const uint32_t window = spectral_window_q15(state, sample);
+        const uint32_t window = state.window[sample];
         const uint32_t output_index =
             (output_start + sample) & (VOICE_OUTPUT_LENGTH - 1u);
         state.overlap_add[output_index] +=
@@ -1995,9 +2162,14 @@ inline void spectral_effect_process_frame(
     }
 }
 
+// Process one sample per call. Active effects delay the dry path by one FFT
+// frame to align it with the wet output; None bypasses without that delay.
+// The callback overload allows callers to supply their own frame processor.
+template <typename FrameProcessor>
 inline int16_t spectral_effect_process(
     SpectralEffect &state,
-    int16_t input
+    int16_t input,
+    FrameProcessor process_frame
 ) {
     if (state.type == SpectralEffectType::None) {
         return input;
@@ -2013,20 +2185,15 @@ inline int16_t spectral_effect_process(
     ++state.samples_since_frame;
     if (state.sample_count >= VOICE_FFT_SIZE &&
         state.samples_since_frame >= state.frame_hop) {
-        spectral_effect_process_frame(state, current_sample);
+        process_frame(state, current_sample);
         state.samples_since_frame = 0;
     }
 
     const uint32_t output_index =
         current_sample & (VOICE_OUTPUT_LENGTH - 1u);
     const uint32_t weight = state.overlap_weight[output_index];
-    const int16_t wet = weight == 0u
-        ? 0
-        : static_cast<int16_t>(clamp_sample(
-            static_cast<int32_t>(
-                state.overlap_add[output_index] * Q15_ONE / weight
-            )
-        ));
+    const int16_t wet =
+        normalize_overlap_sample(state.overlap_add[output_index], weight);
     state.overlap_add[output_index] = 0;
     state.overlap_weight[output_index] = 0;
     const int16_t dry = current_sample >= VOICE_FFT_SIZE
@@ -2036,6 +2203,15 @@ inline int16_t spectral_effect_process(
         ]
         : 0;
     return mix_samples(dry, wet, state.mix_q15);
+}
+
+inline int16_t spectral_effect_process(SpectralEffect &state, int16_t input) {
+    return spectral_effect_process(
+        state, input,
+        [](SpectralEffect &frame_state, uint32_t current_sample) {
+            spectral_effect_process_frame(frame_state, current_sample);
+        }
+    );
 }
 
 }  // namespace audio_effects
