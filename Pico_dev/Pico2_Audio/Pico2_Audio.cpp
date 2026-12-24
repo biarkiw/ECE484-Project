@@ -13,10 +13,14 @@
 #include "pico/time.h"
 #include "hardware/dma.h"
 #include "hardware/adc.h"
+#include "hardware/clocks.h"
 #include "hardware/i2c.h"
 #include "hardware/irq.h"
 #include "hardware/pio.h"
 #include "pcm1860_i2s_rx.pio.h"
+#include "pcm1860_i2s_clock.pio.h"
+#include "pcm1860_mclk.pio.h"
+#include "audio_effects.h"
 #include <string.h>
 
 #define SINE_WAVE_TABLE_LEN 2048
@@ -27,11 +31,15 @@
 #define PCM1860_DOUT_GPIO 11
 #define PCM1860_BCLK_GPIO 12
 #define PCM1860_LRCLK_GPIO 13
+#define PCM1860_MCLK_GPIO 14
 #define PCM1860_RX_PIO pio1
 #define PCM1860_RX_PIO_SM 0
+#define PCM1860_CLOCK_PIO_SM 1
+#define PCM1860_MCLK_PIO_SM 2
 #define PCM1860_RX_DMA_CHANNEL 2
 #define PCM1860_RX_RING_WORDS 512
 #define PCM1860_RX_RING_SIZE_BITS 11
+#define PCM1860_SYSTEM_CLOCK_KHZ 144000
 #define DAC_SCK_PIN 5
 // Strap the PCM5101A DEEMPH, FLT, and FMT pins low for no de-emphasis and I2S format.
 #define LCD_SDA_PIN 16
@@ -66,6 +74,8 @@ static repeating_timer_t lcd_timer;
 static int16_t sine_wave_table[SINE_WAVE_TABLE_LEN];
 alignas(1u << PCM1860_RX_RING_SIZE_BITS)
 uint32_t pcm1860_i2s_rx_ring[PCM1860_RX_RING_WORDS];
+static uint32_t pcm1860_rx_read_index;
+static bool pcm1860_rx_read_initialized;
 
 static void __isr pcm1860_rx_dma_irq_handler() {
     if (dma_irqn_get_channel_status(1, PCM1860_RX_DMA_CHANNEL)) {
@@ -306,6 +316,34 @@ static void queue_sine_buffer(
     give_audio_buffer(audio_pool, buffer);
 }
 
+static void queue_pcm1860_buffer(audio_buffer_pool_t *audio_pool) {
+    const uintptr_t ring_address = (uintptr_t)pcm1860_i2s_rx_ring;
+    const uintptr_t write_address =
+        (uintptr_t)dma_hw->ch[PCM1860_RX_DMA_CHANNEL].write_addr;
+    uint32_t write_index =
+        (uint32_t)((write_address - ring_address) / sizeof(uint32_t))
+        & (PCM1860_RX_RING_WORDS - 1u);
+
+    if (!pcm1860_rx_read_initialized) {
+        pcm1860_rx_read_index =
+            (write_index - 256u) & (PCM1860_RX_RING_WORDS - 1u);
+        pcm1860_rx_read_initialized = true;
+    }
+
+    audio_buffer_t *buffer = take_audio_buffer(audio_pool, true);
+    int16_t *samples = (int16_t *)buffer->buffer->bytes;
+    for (uint i = 0; i < buffer->max_sample_count; ++i) {
+        uint32_t word =
+            pcm1860_i2s_rx_ring[
+                pcm1860_rx_read_index & (PCM1860_RX_RING_WORDS - 1u)
+            ];
+        samples[i] = (int16_t)(word >> 16);
+        ++pcm1860_rx_read_index;
+    }
+    buffer->sample_count = buffer->max_sample_count;
+    give_audio_buffer(audio_pool, buffer);
+}
+
 static audio_buffer_pool_t *init_audio() {
     static audio_format_t audio_format = {
         .sample_freq = AUDIO_SAMPLE_RATE,
@@ -356,6 +394,7 @@ static void set_pcm1860_control_pins(uint8_t value) {
 }
 
 static void init_pcm1860_i2s_rx() {
+    // MD6:MD5:MD2 = 001 selects single-ended VINL2/VINR2.
     for (uint gpio = PCM1860_CONTROL_GPIO_FIRST;
          gpio < PCM1860_CONTROL_GPIO_FIRST + 3;
          ++gpio) {
@@ -364,7 +403,7 @@ static void init_pcm1860_i2s_rx() {
         gpio_set_dir(gpio, GPIO_OUT);
     }
 
-    set_pcm1860_control_pins(0);
+    set_pcm1860_control_pins(0x1);
 
     gpio_init(PCM1860_INTERRUPT_GPIO);
     gpio_set_dir(PCM1860_INTERRUPT_GPIO, GPIO_IN);
@@ -381,22 +420,83 @@ static void init_pcm1860_i2s_rx() {
         &pcm1860_i2s_rx_program
     );
 
-    const uint input_pins[] = {
-        PCM1860_DOUT_GPIO,
-        PCM1860_BCLK_GPIO,
-        PCM1860_LRCLK_GPIO,
-    };
-    for (uint gpio : input_pins) {
-        pio_gpio_init(PCM1860_RX_PIO, gpio);
-        gpio_set_dir(gpio, GPIO_IN);
-    }
+    pio_gpio_init(PCM1860_RX_PIO, PCM1860_DOUT_GPIO);
+    pio_gpio_init(PCM1860_RX_PIO, PCM1860_BCLK_GPIO);
+    pio_gpio_init(PCM1860_RX_PIO, PCM1860_LRCLK_GPIO);
 
     pio_sm_config config =
         pcm1860_i2s_rx_program_get_default_config(offset);
     sm_config_set_in_pins(&config, PCM1860_DOUT_GPIO);
-    sm_config_set_in_shift(&config, true, true, 32);
+    sm_config_set_in_shift(&config, false, true, 32);
     sm_config_set_fifo_join(&config, PIO_FIFO_JOIN_RX);
     pio_sm_init(PCM1860_RX_PIO, PCM1860_RX_PIO_SM, offset, &config);
+    pio_sm_set_consecutive_pindirs(
+        PCM1860_RX_PIO,
+        PCM1860_RX_PIO_SM,
+        PCM1860_DOUT_GPIO,
+        1,
+        false
+    );
+
+    pio_sm_claim(PCM1860_RX_PIO, PCM1860_CLOCK_PIO_SM);
+    uint clock_offset = pio_add_program(
+        PCM1860_RX_PIO,
+        &pcm1860_i2s_clock_program
+    );
+    pio_sm_config clock_config =
+        pcm1860_i2s_clock_program_get_default_config(clock_offset);
+    sm_config_set_sideset(&clock_config, 2, false, false);
+    sm_config_set_sideset_pins(&clock_config, PCM1860_BCLK_GPIO);
+    sm_config_set_clkdiv(
+        &clock_config,
+        (float)clock_get_hz(clk_sys) / (AUDIO_SAMPLE_RATE * 128.0f)
+    );
+    pio_sm_init(
+        PCM1860_RX_PIO,
+        PCM1860_CLOCK_PIO_SM,
+        clock_offset,
+        &clock_config
+    );
+    pio_sm_set_pins_with_mask(
+        PCM1860_RX_PIO,
+        PCM1860_CLOCK_PIO_SM,
+        0,
+        (1u << PCM1860_BCLK_GPIO) | (1u << PCM1860_LRCLK_GPIO)
+    );
+    pio_sm_set_consecutive_pindirs(
+        PCM1860_RX_PIO,
+        PCM1860_CLOCK_PIO_SM,
+        PCM1860_BCLK_GPIO,
+        2,
+        true
+    );
+
+    pio_sm_claim(PCM1860_RX_PIO, PCM1860_MCLK_PIO_SM);
+    uint mclk_offset = pio_add_program(
+        PCM1860_RX_PIO,
+        &pcm1860_mclk_program
+    );
+    pio_sm_config mclk_config =
+        pcm1860_mclk_program_get_default_config(mclk_offset);
+    sm_config_set_set_pins(&mclk_config, PCM1860_MCLK_GPIO, 1);
+    sm_config_set_clkdiv(
+        &mclk_config,
+        (float)clock_get_hz(clk_sys) / (AUDIO_SAMPLE_RATE * 512.0f)
+    );
+    pio_gpio_init(PCM1860_RX_PIO, PCM1860_MCLK_GPIO);
+    pio_sm_init(
+        PCM1860_RX_PIO,
+        PCM1860_MCLK_PIO_SM,
+        mclk_offset,
+        &mclk_config
+    );
+    pio_sm_set_consecutive_pindirs(
+        PCM1860_RX_PIO,
+        PCM1860_MCLK_PIO_SM,
+        PCM1860_MCLK_GPIO,
+        1,
+        true
+    );
 
     dma_channel_claim(PCM1860_RX_DMA_CHANNEL);
     dma_channel_config dma_config =
@@ -426,13 +526,21 @@ static void init_pcm1860_i2s_rx() {
         true
     );
 
-    pio_sm_set_enabled(PCM1860_RX_PIO, PCM1860_RX_PIO_SM, true);
+    pio_enable_sm_mask_in_sync(
+        PCM1860_RX_PIO,
+        (1u << PCM1860_RX_PIO_SM) |
+        (1u << PCM1860_CLOCK_PIO_SM) |
+        (1u << PCM1860_MCLK_PIO_SM)
+    );
 }
 
 
 
 int main()
 {
+    if (!set_sys_clock_khz(PCM1860_SYSTEM_CLOCK_KHZ, true)) {
+        panic("Unable to set 144-MHz clock for PCM1860 I2S.\n");
+    }
     stdio_init_all();
     init_sine_wave();
     init_dac_sck_low();
@@ -457,6 +565,9 @@ int main()
 
     uint32_t phase = 0;
     uint32_t SineFreq = 0;
+    uint32_t sine_frequency_hz = 0;
+    uint32_t sine_phase_step = 0;
+
     while (true) {
         poll_potentiometers();
         process_button_events();
@@ -465,8 +576,8 @@ int main()
         
             switch (LCD_Menu[0]) {
             case 0:
-                SineFreq = (uint32_t)Pot1 * 5u;
-                lcd_write_lines("Current Frequency", SineFreq);
+                //SineFreq = (uint32_t)Pot1 * 5u;
+                lcd_write_lines("Current Frequency", "SineFreq");
                 
                 break;
             case 1:
@@ -477,15 +588,44 @@ int main()
                 break;
             case 3:
                 lcd_write_lines("Array State", LCD_Menu[1]);
-                SineFreq = ((uint32_t)LCD_Menu[1] * 500)+500;
+                //SineFreq = ((uint32_t)LCD_Menu[1] * 500)+500;
+                /*sine_frequency_hz = SineFreq;
+                sine_phase_step =(uint32_t)(((uint64_t)sine_frequency_hz << 32) / AUDIO_SAMPLE_RATE);
+                queue_sine_buffer(audio_pool, &phase, sine_phase_step);*/
+            
                 break;
+
             default:
                 break;
             }
         }
-        uint32_t sine_frequency_hz = SineFreq;
+
+        switch (LCD_Menu[0]) {
+            case 0:
+                queue_pcm1860_buffer(audio_pool);
+                break;
+            case 1:
+                SineFreq = (uint32_t)Pot2 * 5u;
+                break;
+            case 2:
+                SineFreq = (uint32_t)Pot3 * 5u;
+                break;
+            case 3:
+                
+                SineFreq = ((uint32_t)LCD_Menu[1] * 500)+500;
+                sine_frequency_hz = SineFreq;
+                sine_phase_step =(uint32_t)(((uint64_t)sine_frequency_hz << 32) / AUDIO_SAMPLE_RATE);
+                queue_sine_buffer(audio_pool, &phase, sine_phase_step);
+            
+                break;
+
+            default:
+                break;
+            }
+
+        /*uint32_t sine_frequency_hz = SineFreq;
         uint32_t sine_phase_step =
             (uint32_t)(((uint64_t)sine_frequency_hz << 32) / AUDIO_SAMPLE_RATE);
-        queue_sine_buffer(audio_pool, &phase, sine_phase_step);
+        queue_sine_buffer(audio_pool, &phase, sine_phase_step); */
     }
 }
