@@ -41,7 +41,26 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(Pico2_Audio Pico2_Audio.cpp)
+set(AUDIO_INPUT_SOURCE 1 CACHE STRING "Audio input: 0=ADC, 1=sine, 2=WAV playlist")
+if (NOT AUDIO_INPUT_SOURCE MATCHES "^[012]$")
+    message(FATAL_ERROR "AUDIO_INPUT_SOURCE must be 0, 1, or 2")
+endif()
+
+set(AUDIO_FILES_DIR "/run/media/biarki/OOPS/Pico2" CACHE PATH
+    "Directory containing drum1.wav, guitar1.wav, and Toms_diner.wav")
+foreach(audio_file drum1.wav guitar1.wav Toms_diner.wav)
+    if (NOT EXISTS "${AUDIO_FILES_DIR}/${audio_file}")
+        message(FATAL_ERROR "Audio file not found: ${AUDIO_FILES_DIR}/${audio_file}")
+    endif()
+endforeach()
+if (AUDIO_FILES_DIR MATCHES "[\"\n\r]")
+    message(FATAL_ERROR "AUDIO_FILES_DIR cannot contain quotes or newlines")
+endif()
+configure_file(audio_files.S.in ${CMAKE_CURRENT_BINARY_DIR}/audio_files.S @ONLY)
+set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/audio_files.S PROPERTIES
+    OBJECT_DEPENDS "${AUDIO_FILES_DIR}/drum1.wav;${AUDIO_FILES_DIR}/guitar1.wav;${AUDIO_FILES_DIR}/Toms_diner.wav")
+
+add_executable(Pico2_Audio Pico2_Audio.cpp ${CMAKE_CURRENT_BINARY_DIR}/audio_files.S)
 target_sources(Pico2_Audio PRIVATE custom_i2s/audio_i2s.c)
 
 pico_set_program_name(Pico2_Audio "Pico2_Audio")
@@ -79,6 +98,7 @@ target_link_libraries(Pico2_Audio
         )
 
 target_compile_definitions(Pico2_Audio PRIVATE
+        AUDIO_INPUT_SOURCE=${AUDIO_INPUT_SOURCE}
         PICO_AUDIO_I2S_MONO_INPUT=0
         PICO_AUDIO_I2S_MONO_OUTPUT=0
         PICO_PRINTF_SUPPORT_FLOAT=0

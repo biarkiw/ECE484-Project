@@ -20,11 +20,13 @@
 #include "pcm1860_i2s_clock.pio.h"
 // #include "pcm1860_mclk.pio.h"
 #include "audio_effects.h"
+#include "audio_clock.h"
+#include "wav_playlist.h"
 #include <string.h>
 
 #define SINE_WAVE_TABLE_LEN 2048
 #define SAMPLES_PER_BUFFER 256
-#define AUDIO_SAMPLE_RATE 48000
+#define AUDIO_SAMPLE_RATE 44100
 #define PCM1860_CONTROL_GPIO_FIRST 6
 #define PCM1860_INTERRUPT_GPIO 9
 #define PCM1860_DOUT_GPIO 11
@@ -51,7 +53,14 @@
 #define BUTTON_GPIO_FIRST 19
 #define BUTTON_COUNT 4
 
-static constexpr bool USE_PCM1860_ADC_INPUT = false;
+
+volatile uint32_t audio_input_source = 2; // 0 = PCM1860, 1 = sine wave, 2 = WAV playlist
+
+extern "C" {
+extern const uint8_t drum_wav_start[], drum_wav_end[];
+extern const uint8_t guitar_wav_start[], guitar_wav_end[];
+extern const uint8_t toms_wav_start[], toms_wav_end[];
+}
 
 struct StereoFrame {
     int16_t left;
@@ -339,17 +348,9 @@ static void init_sine_wave() {
     }
 }
 
-static void set_pio_clock_rate(pio_sm_config *config, uint32_t rate_hz) {
-    if (rate_hz == 0) {
-        panic("PIO clock rate must be nonzero\n");
-    }
-    const uint64_t scaled_clock =
-        static_cast<uint64_t>(clock_get_hz(clk_sys)) * 256u;
-#if PICO_PIO_CLKDIV_ROUND_NEAREST
-    const uint64_t divider = (scaled_clock + rate_hz / 2u) / rate_hz;
-#else
-    const uint64_t divider = scaled_clock / rate_hz;
-#endif
+static void set_pcm1860_clock_rate(pio_sm_config *config) {
+    const uint32_t divider =
+        audio_dac_clock_divider(clock_get_hz(clk_sys), AUDIO_SAMPLE_RATE) / 65u * 32u;
     if (divider < 256u || divider > (65536u * 256u)) {
         panic("PIO clock divider out of range\n");
     }
@@ -518,10 +519,7 @@ static void init_pcm1860_i2s_rx() {
     sm_config_set_sideset(&clock_config, 2, false, false);
     sm_config_set_sideset_pins(&clock_config, PCM1860_BCLK_GPIO);
     // The clock PIO uses 130 instructions per stereo frame, including setup.
-    set_pio_clock_rate(
-        &clock_config,
-        AUDIO_SAMPLE_RATE * 130u
-    );
+    set_pcm1860_clock_rate(&clock_config);
     pio_sm_init(
         PCM1860_RX_PIO,
         PCM1860_CLOCK_PIO_SM,
@@ -615,6 +613,20 @@ int main()
         panic("Unable to set 144-MHz clock for PCM1860 I2S.\n");
     }
     stdio_init_all();
+    const uint8_t *wav_starts[] = {
+        drum_wav_start, guitar_wav_start, toms_wav_start
+    };
+    const uint8_t *wav_ends[] = {
+        drum_wav_end, guitar_wav_end, toms_wav_end
+    };
+    WavClip wav_clips[3]{};
+    for (size_t i = 0; i < 3; ++i) {
+        const size_t size = (uintptr_t)wav_ends[i] - (uintptr_t)wav_starts[i];
+        if (!wav_parse(wav_starts[i], size, AUDIO_SAMPLE_RATE, &wav_clips[i])) {
+            panic("Invalid embedded WAV file %u\n", (unsigned)i);
+        }
+    }
+    WavPlaylist wav_playlist{wav_clips, 3, 0, 0};
     init_sine_wave();
     init_dac_sck_low();
     audio_buffer_pool_t *audio_pool = init_audio();
@@ -753,14 +765,23 @@ int main()
         96 * audio_effects::Q8_ONE
     );
 
-    // Replace this input reader with an ADC reader to change the effect source.
     auto audio_input = [&]() {
-        if (USE_PCM1860_ADC_INPUT) {
-            return read_pcm1860_input_frame();
+        switch (audio_input_source) {
+            case 0:
+                return read_pcm1860_input_frame();
+            case 1: {
+                const int16_t sample = sine_wave_table[phase >> (32 - 11)];
+                phase += sine_phase_step;
+                return StereoFrame{sample, sample};
+            }
+            case 2: {
+                const WavFrame frame = wav_playlist_next(&wav_playlist);
+                return StereoFrame{frame.left, frame.right};
+            }
+            default:
+                panic("Invalid audio input source: %lu\n",
+                      (unsigned long)audio_input_source);
         }
-        const int16_t sample = sine_wave_table[phase >> (32 - 11)];
-        phase += sine_phase_step;
-        return StereoFrame{sample, sample};
     };
 
     int16_t previous_menu_position = -1;

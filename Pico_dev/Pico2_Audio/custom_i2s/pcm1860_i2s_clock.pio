@@ -1,4 +1,4 @@
-; Generate 64-BCK stereo frames at 48 kHz.
+; Generate 64-BCK stereo frames at the configured sample rate.
 ; Side-set bit 0 is BCK (GPIO12); bit 1 is LRCK (GPIO13).
 
 .program pcm1860_i2s_clock

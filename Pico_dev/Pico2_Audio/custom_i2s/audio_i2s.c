@@ -13,6 +13,7 @@
 #include "hardware/dma.h"
 #include "hardware/irq.h"
 #include "hardware/clocks.h"
+#include "audio_clock.h"
 
 
 CU_REGISTER_DEBUG_PINS(audio_timing)
@@ -104,7 +105,7 @@ static audio_buffer_pool_t *audio_i2s_consumer;
 static void update_pio_frequency(uint32_t sample_freq) {
     uint32_t system_clock_frequency = clock_get_hz(clk_sys);
     assert(system_clock_frequency < 0x40000000);
-    uint32_t divider = system_clock_frequency * 4 / sample_freq; // avoid arithmetic overflow
+    uint32_t divider = audio_dac_clock_divider(system_clock_frequency, sample_freq);
     assert(divider < 0x1000000);
     pio_sm_set_clkdiv_int_frac(audio_pio, shared_state.pio_sm, divider >> 8u, divider & 0xffu);
     pio_sm_set_clkdiv_int_frac(audio_pio, shared_state.lrclk_pio_sm, divider >> 8u, divider & 0xffu);
