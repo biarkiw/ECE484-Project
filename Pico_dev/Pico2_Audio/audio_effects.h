@@ -9,6 +9,20 @@ constexpr uint32_t MAX_DELAY_SAMPLES = 2048;
 constexpr int32_t Q15_ONE = 32768;
 constexpr int32_t Q14_ONE = 16384;
 constexpr int32_t Q8_ONE = 256;
+constexpr uint32_t ROOM_REVERB_COMB_COUNT = 4;
+constexpr uint32_t ROOM_REVERB_DIFFUSION_1_LENGTH = 347;
+constexpr uint32_t ROOM_REVERB_DIFFUSION_2_LENGTH = 113;
+constexpr uint32_t ROOM_REVERB_MAX_DIMENSION_DM = 40960;
+constexpr uint32_t TUNED_REVERB_COMB_COUNT = 4;
+constexpr uint32_t VOICE_FFT_SIZE = 256;
+constexpr uint32_t VOICE_FFT_BINS = VOICE_FFT_SIZE / 2u + 1u;
+constexpr uint32_t VOICE_FFT_HOP = 64;
+constexpr uint32_t VOICE_INPUT_HISTORY_LENGTH = 4096;
+constexpr uint32_t VOICE_OUTPUT_LENGTH = 512;
+constexpr uint32_t SOLA_FRAME_SIZE = 256;
+constexpr uint32_t SOLA_HOP_SIZE = SOLA_FRAME_SIZE / 2u;
+constexpr uint32_t SOLA_INPUT_HISTORY_LENGTH = 32768;
+constexpr uint32_t SOLA_OUTPUT_LENGTH = 512;
 // Rates use milli-hertz, delay times use microseconds, and gains use Q15/Q14.
 // Dynamics thresholds and ratios use Q8; thresholds are signed dBFS values.
 
@@ -43,6 +57,101 @@ struct Phaser {
     uint16_t mix_q15;
     int16_t previous_input[4];
     int16_t previous_output[4];
+};
+
+struct RoomReverb {
+    int32_t sample_rate_hz;
+    uint32_t length_dm;
+    uint32_t width_dm;
+    uint32_t height_dm;
+    uint32_t comb_delay[ROOM_REVERB_COMB_COUNT];
+    uint32_t comb_write_index;
+    uint32_t diffusion_1_index;
+    uint32_t diffusion_2_index;
+    uint16_t mix_q15;
+    int16_t comb_feedback_q15;
+    int16_t diffusion_feedback_q15;
+    int16_t comb_buffer[ROOM_REVERB_COMB_COUNT][MAX_DELAY_SAMPLES];
+    int16_t diffusion_1_buffer[ROOM_REVERB_DIFFUSION_1_LENGTH];
+    int16_t diffusion_2_buffer[ROOM_REVERB_DIFFUSION_2_LENGTH];
+};
+
+enum class TunedReverbType : uint8_t {
+    Plate,
+    Chamber,
+    Hall,
+    Spring
+};
+
+struct TunedReverb {
+    int32_t sample_rate_hz;
+    uint32_t comb_delay[TUNED_REVERB_COMB_COUNT];
+    uint32_t comb_write_index;
+    uint32_t diffusion_1_index;
+    uint32_t diffusion_2_index;
+    uint16_t mix_q15;
+    uint16_t damping_q15;
+    int16_t comb_feedback_q15;
+    int16_t diffusion_feedback_q15;
+    int16_t damping_state[TUNED_REVERB_COMB_COUNT];
+    int16_t comb_buffer[TUNED_REVERB_COMB_COUNT][MAX_DELAY_SAMPLES];
+    int16_t diffusion_1_buffer[ROOM_REVERB_DIFFUSION_1_LENGTH];
+    int16_t diffusion_2_buffer[ROOM_REVERB_DIFFUSION_2_LENGTH];
+};
+
+struct PitchShifter {
+    uint32_t write_index;
+    uint32_t phase_q32;
+    uint32_t phase_step_q32;
+    uint32_t minimum_delay_samples;
+    uint32_t delay_range_samples;
+    uint32_t pitch_ratio_q16;
+    uint16_t mix_q15;
+    int16_t buffer[MAX_DELAY_SAMPLES];
+};
+
+struct TimeStretch {
+    uint64_t input_samples;
+    uint64_t output_samples;
+    uint64_t analysis_position_q16;
+    uint32_t analysis_step_q16;
+    uint16_t search_range_samples;
+    uint16_t mix_q15;
+    int32_t overlap_add[SOLA_OUTPUT_LENGTH];
+    uint32_t overlap_weight[SOLA_OUTPUT_LENGTH];
+    int16_t input_history[SOLA_INPUT_HISTORY_LENGTH];
+};
+
+enum class SpectralEffectType : uint8_t {
+    None,
+    Mutation,
+    Denoising,
+    Robotization,
+    Whisperization
+};
+
+struct SpectralEffect {
+    SpectralEffectType type;
+    uint32_t sample_count;
+    uint16_t samples_since_frame;
+    uint16_t frame_hop;
+    uint16_t window_size;
+    uint16_t mix_q15;
+    uint16_t mutation_blend_q15;
+    uint16_t noise_reduction_q8;
+    uint16_t noise_threshold;
+    uint16_t whisper_phase_q15;
+    uint32_t mutation_delay_samples;
+    uint32_t random_state;
+    bool noise_profile_ready;
+    uint32_t noise_profile[VOICE_FFT_BINS];
+    int16_t input_history[VOICE_INPUT_HISTORY_LENGTH];
+    int32_t real[VOICE_FFT_SIZE];
+    int32_t imaginary[VOICE_FFT_SIZE];
+    int32_t auxiliary_real[VOICE_FFT_SIZE];
+    int32_t auxiliary_imaginary[VOICE_FFT_SIZE];
+    int32_t overlap_add[VOICE_OUTPUT_LENGTH];
+    uint32_t overlap_weight[VOICE_OUTPUT_LENGTH];
 };
 
 static constexpr int16_t SINE_TABLE_Q15[256] = {
@@ -201,6 +310,133 @@ inline void write_delay(ModulatedDelay &state, int32_t value) {
         static_cast<int16_t>(clamp_sample(value));
     state.write_index =
         (state.write_index + 1u) & (MAX_DELAY_SAMPLES - 1u);
+}
+
+inline int16_t mix_samples(
+    int16_t dry,
+    int16_t wet,
+    uint16_t mix_q15
+);
+
+inline void pitch_shifter_init(PitchShifter &state, uint16_t mix_q15) {
+    state.write_index = 0;
+    state.phase_q32 = 0;
+    state.phase_step_q32 = 0;
+    state.minimum_delay_samples = 32;
+    state.delay_range_samples = 512;
+    state.pitch_ratio_q16 = 65536;
+    state.mix_q15 = clamp_mix_q15(mix_q15);
+    for (uint32_t sample = 0; sample < MAX_DELAY_SAMPLES; ++sample) {
+        state.buffer[sample] = 0;
+    }
+}
+
+inline void pitch_shifter_set_controls(
+    PitchShifter &state,
+    int32_t semitones,
+    uint32_t delay_range_samples,
+    uint16_t mix_q15
+) {
+    static constexpr uint32_t pitch_ratio_q16[25] = {
+        32768, 34716, 36781, 38968, 41285, 43740, 46341, 49097, 52016,
+        55109, 58386, 61858, 65536, 69433, 73562, 77936, 82570, 87480,
+        92682, 98193, 104032, 110218, 116772, 123715, 131072
+    };
+    if (semitones < -12) {
+        semitones = -12;
+    } else if (semitones > 12) {
+        semitones = 12;
+    }
+    if (delay_range_samples < 64u) {
+        delay_range_samples = 64u;
+    } else if (delay_range_samples > 1536u) {
+        delay_range_samples = 1536u;
+    }
+    state.pitch_ratio_q16 =
+        pitch_ratio_q16[static_cast<uint32_t>(semitones + 12)];
+    state.delay_range_samples = delay_range_samples;
+    state.phase_step_q32 = state.pitch_ratio_q16 == 65536u
+        ? 0u
+        : static_cast<uint32_t>(
+            static_cast<uint64_t>(
+                state.pitch_ratio_q16 > 65536u
+                    ? state.pitch_ratio_q16 - 65536u
+                    : 65536u - state.pitch_ratio_q16
+            ) * 65536u / delay_range_samples
+        );
+    if (state.pitch_ratio_q16 != 65536u &&
+        state.phase_step_q32 == 0u) {
+        state.phase_step_q32 = 1u;
+    }
+    state.mix_q15 = clamp_mix_q15(mix_q15);
+}
+
+inline int16_t pitch_shifter_read(
+    const PitchShifter &state,
+    uint32_t delay_q8
+) {
+    const uint32_t whole_samples = delay_q8 / Q8_ONE;
+    const uint32_t fraction = delay_q8 % Q8_ONE;
+    const uint32_t newer_index =
+        (state.write_index - whole_samples) & (MAX_DELAY_SAMPLES - 1u);
+    const uint32_t older_index =
+        (newer_index - 1u) & (MAX_DELAY_SAMPLES - 1u);
+    const int32_t newer_weight = Q8_ONE - static_cast<int32_t>(fraction);
+    const int32_t mixed =
+        static_cast<int32_t>(state.buffer[newer_index]) * newer_weight +
+        static_cast<int32_t>(state.buffer[older_index]) *
+            static_cast<int32_t>(fraction);
+    return static_cast<int16_t>(mixed / Q8_ONE);
+}
+
+inline int16_t pitch_shifter_process(
+    PitchShifter &state,
+    int16_t input
+) {
+    if (state.pitch_ratio_q16 == 65536u) {
+        state.buffer[state.write_index] = input;
+        state.write_index =
+            (state.write_index + 1u) & (MAX_DELAY_SAMPLES - 1u);
+        return input;
+    }
+    const uint32_t phase_a = state.phase_q32 >> 16u;
+    const uint32_t phase_b = (phase_a + 32768u) & 65535u;
+    const bool pitch_up = state.pitch_ratio_q16 > 65536u;
+    const uint32_t fraction_a = pitch_up
+        ? 65535u - phase_a
+        : phase_a;
+    const uint32_t fraction_b = pitch_up
+        ? 65535u - phase_b
+        : phase_b;
+    const uint32_t delay_a_q8 =
+        state.minimum_delay_samples * Q8_ONE +
+        static_cast<uint32_t>(
+            static_cast<uint64_t>(state.delay_range_samples) *
+            fraction_a * Q8_ONE / 65535u
+        );
+    const uint32_t delay_b_q8 =
+        state.minimum_delay_samples * Q8_ONE +
+        static_cast<uint32_t>(
+            static_cast<uint64_t>(state.delay_range_samples) *
+            fraction_b * Q8_ONE / 65535u
+        );
+    const uint32_t fade_a = phase_a < 32768u
+        ? phase_a
+        : 65535u - phase_a;
+    const uint32_t fade_b = Q15_ONE - fade_a;
+    const int16_t delayed_a = pitch_shifter_read(state, delay_a_q8);
+    const int16_t delayed_b = pitch_shifter_read(state, delay_b_q8);
+    const int16_t shifted = static_cast<int16_t>(clamp_sample(
+        static_cast<int32_t>(
+            (static_cast<int64_t>(delayed_a) * fade_a +
+             static_cast<int64_t>(delayed_b) * fade_b) / Q15_ONE
+        )
+    ));
+    state.buffer[state.write_index] = input;
+    state.write_index =
+        (state.write_index + 1u) & (MAX_DELAY_SAMPLES - 1u);
+    state.phase_q32 += state.phase_step_q32;
+    return mix_samples(input, shifted, state.mix_q15);
 }
 
 inline int16_t mix_samples(
@@ -801,6 +1037,868 @@ inline int16_t noise_gate_process(
         }
     }
     return static_cast<int16_t>(multiply_q15(input, state.gain_q15));
+}
+
+inline uint32_t room_reverb_delay_samples(
+    uint32_t dimension_dm,
+    int32_t sample_rate_hz
+) {
+    if (sample_rate_hz <= 0) {
+        return 1;
+    }
+    const uint64_t round_trip_samples =
+        (2u * static_cast<uint64_t>(dimension_dm) *
+         static_cast<uint32_t>(sample_rate_hz) + 1715u) / 3430u;
+    if (round_trip_samples >= MAX_DELAY_SAMPLES) {
+        return MAX_DELAY_SAMPLES - 1u;
+    }
+    return round_trip_samples == 0
+        ? 1u
+        : static_cast<uint32_t>(round_trip_samples);
+}
+
+inline uint32_t room_reverb_max_dimension_dm(int32_t sample_rate_hz) {
+    if (sample_rate_hz <= 0) {
+        return 10;
+    }
+    const uint64_t maximum_delay_samples = MAX_DELAY_SAMPLES - 1u;
+    const uint64_t dimension_numerator =
+        maximum_delay_samples * 3430u - 1715u;
+    const uint64_t denominator =
+        2u * static_cast<uint32_t>(sample_rate_hz);
+    uint64_t maximum_dimension_dm =
+        (dimension_numerator + denominator - 1u) / denominator;
+    if (maximum_dimension_dm < 10u) {
+        maximum_dimension_dm = 10u;
+    } else if (maximum_dimension_dm > ROOM_REVERB_MAX_DIMENSION_DM) {
+        maximum_dimension_dm = ROOM_REVERB_MAX_DIMENSION_DM;
+    }
+    return static_cast<uint32_t>(maximum_dimension_dm);
+}
+
+inline uint32_t room_reverb_diagonal_dm(
+    uint32_t length_dm,
+    uint32_t width_dm,
+    uint32_t height_dm
+) {
+    const uint64_t diagonal_squared =
+        static_cast<uint64_t>(length_dm) * length_dm +
+        static_cast<uint64_t>(width_dm) * width_dm +
+        static_cast<uint64_t>(height_dm) * height_dm;
+    uint32_t lower = 0;
+    uint32_t upper = ROOM_REVERB_MAX_DIMENSION_DM * 2u;
+    while (lower + 1u < upper) {
+        const uint32_t middle = lower + (upper - lower) / 2u;
+        if (static_cast<uint64_t>(middle) * middle <= diagonal_squared) {
+            lower = middle;
+        } else {
+            upper = middle;
+        }
+    }
+    return lower;
+}
+
+inline uint32_t bounded_room_dimension_dm(uint32_t dimension_dm) {
+    if (dimension_dm == 0) {
+        return 1;
+    }
+    return dimension_dm > ROOM_REVERB_MAX_DIMENSION_DM
+        ? ROOM_REVERB_MAX_DIMENSION_DM
+        : dimension_dm;
+}
+
+inline void room_reverb_set_dimensions(
+    RoomReverb &state,
+    uint32_t length_dm,
+    uint32_t width_dm,
+    uint32_t height_dm
+) {
+    state.length_dm = bounded_room_dimension_dm(length_dm);
+    state.width_dm = bounded_room_dimension_dm(width_dm);
+    state.height_dm = bounded_room_dimension_dm(height_dm);
+    state.comb_delay[0] =
+        room_reverb_delay_samples(state.length_dm, state.sample_rate_hz);
+    state.comb_delay[1] =
+        room_reverb_delay_samples(state.width_dm, state.sample_rate_hz);
+    state.comb_delay[2] =
+        room_reverb_delay_samples(state.height_dm, state.sample_rate_hz);
+    const uint32_t diagonal_dm = room_reverb_diagonal_dm(
+        state.length_dm, state.width_dm, state.height_dm
+    );
+    state.comb_delay[3] =
+        room_reverb_delay_samples(diagonal_dm, state.sample_rate_hz);
+}
+
+inline void room_reverb_init(
+    RoomReverb &state,
+    int32_t sample_rate_hz,
+    uint32_t length_dm,
+    uint32_t width_dm,
+    uint32_t height_dm,
+    uint16_t mix_q15
+) {
+    state.sample_rate_hz = sample_rate_hz;
+    state.comb_write_index = 0;
+    state.diffusion_1_index = 0;
+    state.diffusion_2_index = 0;
+    state.mix_q15 = clamp_mix_q15(mix_q15);
+    state.comb_feedback_q15 = 23593;
+    state.diffusion_feedback_q15 = 22938;
+    for (uint32_t line = 0; line < ROOM_REVERB_COMB_COUNT; ++line) {
+        for (uint32_t sample = 0; sample < MAX_DELAY_SAMPLES; ++sample) {
+            state.comb_buffer[line][sample] = 0;
+        }
+    }
+    for (uint32_t sample = 0;
+         sample < ROOM_REVERB_DIFFUSION_1_LENGTH;
+         ++sample) {
+        state.diffusion_1_buffer[sample] = 0;
+    }
+    for (uint32_t sample = 0;
+         sample < ROOM_REVERB_DIFFUSION_2_LENGTH;
+         ++sample) {
+        state.diffusion_2_buffer[sample] = 0;
+    }
+    room_reverb_set_dimensions(
+        state, length_dm, width_dm, height_dm
+    );
+}
+
+inline int16_t room_reverb_allpass_process(
+    int16_t input,
+    int16_t *buffer,
+    uint32_t &write_index,
+    uint32_t delay_length,
+    int16_t feedback_q15
+) {
+    const int16_t delayed = buffer[write_index];
+    const int16_t output = static_cast<int16_t>(clamp_sample(
+        delayed - multiply_q15(input, feedback_q15)
+    ));
+    buffer[write_index] = static_cast<int16_t>(clamp_sample(
+        input + multiply_q15(output, feedback_q15)
+    ));
+    if (++write_index == delay_length) {
+        write_index = 0;
+    }
+    return output;
+}
+
+inline int16_t room_reverb_process(RoomReverb &state, int16_t input) {
+    int32_t comb_sum = 0;
+    for (uint32_t line = 0; line < ROOM_REVERB_COMB_COUNT; ++line) {
+        const uint32_t read_index =
+            (state.comb_write_index + MAX_DELAY_SAMPLES -
+             state.comb_delay[line]) & (MAX_DELAY_SAMPLES - 1u);
+        const int16_t delayed = state.comb_buffer[line][read_index];
+        state.comb_buffer[line][state.comb_write_index] =
+            static_cast<int16_t>(clamp_sample(
+                input + multiply_q15(delayed, state.comb_feedback_q15)
+            ));
+        comb_sum += delayed;
+    }
+    state.comb_write_index =
+        (state.comb_write_index + 1u) & (MAX_DELAY_SAMPLES - 1u);
+
+    int16_t wet = static_cast<int16_t>(
+        comb_sum / static_cast<int32_t>(ROOM_REVERB_COMB_COUNT)
+    );
+    wet = room_reverb_allpass_process(
+        wet,
+        state.diffusion_1_buffer,
+        state.diffusion_1_index,
+        ROOM_REVERB_DIFFUSION_1_LENGTH,
+        state.diffusion_feedback_q15
+    );
+    wet = room_reverb_allpass_process(
+        wet,
+        state.diffusion_2_buffer,
+        state.diffusion_2_index,
+        ROOM_REVERB_DIFFUSION_2_LENGTH,
+        state.diffusion_feedback_q15
+    );
+    return mix_samples(input, wet, state.mix_q15);
+}
+
+inline uint32_t tuned_reverb_scale_delay(
+    uint32_t delay_at_48khz,
+    int32_t sample_rate_hz
+) {
+    if (sample_rate_hz <= 0) {
+        return 1;
+    }
+    uint64_t delay_samples =
+        (static_cast<uint64_t>(delay_at_48khz) *
+         static_cast<uint32_t>(sample_rate_hz) + 24000u) / 48000u;
+    if (delay_samples == 0) {
+        delay_samples = 1;
+    } else if (delay_samples >= MAX_DELAY_SAMPLES) {
+        delay_samples = MAX_DELAY_SAMPLES - 1u;
+    }
+    return static_cast<uint32_t>(delay_samples);
+}
+
+inline void tuned_reverb_init(
+    TunedReverb &state,
+    int32_t sample_rate_hz,
+    TunedReverbType type,
+    uint16_t mix_q15
+) {
+    static constexpr uint32_t delay_tunings[4][TUNED_REVERB_COMB_COUNT] = {
+        {1423, 1543, 1613, 1747},
+        {877, 997, 1129, 1277},
+        {1789, 1867, 1931, 1999},
+        {283, 397, 557, 719}
+    };
+    const uint32_t *tuning = delay_tunings[0];
+    switch (type) {
+        case TunedReverbType::Plate:
+            tuning = delay_tunings[0];
+            state.comb_feedback_q15 = 30600;
+            state.diffusion_feedback_q15 = 29491;
+            break;
+        case TunedReverbType::Chamber:
+            tuning = delay_tunings[1];
+            state.comb_feedback_q15 = 28500;
+            state.diffusion_feedback_q15 = 24576;
+            break;
+        case TunedReverbType::Hall:
+            tuning = delay_tunings[2];
+            state.comb_feedback_q15 = 31500;
+            state.diffusion_feedback_q15 = 27853;
+            break;
+        case TunedReverbType::Spring:
+            tuning = delay_tunings[3];
+            state.comb_feedback_q15 = 30400;
+            state.diffusion_feedback_q15 = 31130;
+            break;
+        default:
+            tuning = delay_tunings[0];
+            state.comb_feedback_q15 = 30600;
+            state.diffusion_feedback_q15 = 29491;
+            break;
+    }
+
+    state.sample_rate_hz = sample_rate_hz;
+    state.comb_write_index = 0;
+    state.diffusion_1_index = 0;
+    state.diffusion_2_index = 0;
+    state.mix_q15 = clamp_mix_q15(mix_q15);
+    state.damping_q15 = 16384;
+    for (uint32_t line = 0; line < TUNED_REVERB_COMB_COUNT; ++line) {
+        state.comb_delay[line] = tuned_reverb_scale_delay(
+            tuning[line], sample_rate_hz
+        );
+        state.damping_state[line] = 0;
+        for (uint32_t sample = 0; sample < MAX_DELAY_SAMPLES; ++sample) {
+            state.comb_buffer[line][sample] = 0;
+        }
+    }
+    for (uint32_t sample = 0;
+         sample < ROOM_REVERB_DIFFUSION_1_LENGTH;
+         ++sample) {
+        state.diffusion_1_buffer[sample] = 0;
+    }
+    for (uint32_t sample = 0;
+         sample < ROOM_REVERB_DIFFUSION_2_LENGTH;
+         ++sample) {
+        state.diffusion_2_buffer[sample] = 0;
+    }
+}
+
+inline int16_t tuned_reverb_process(TunedReverb &state, int16_t input) {
+    int32_t comb_sum = 0;
+    for (uint32_t line = 0; line < TUNED_REVERB_COMB_COUNT; ++line) {
+        const uint32_t read_index =
+            (state.comb_write_index + MAX_DELAY_SAMPLES -
+             state.comb_delay[line]) & (MAX_DELAY_SAMPLES - 1u);
+        const int16_t delayed = state.comb_buffer[line][read_index];
+        const int32_t damping_difference =
+            static_cast<int32_t>(delayed) - state.damping_state[line];
+        state.damping_state[line] = static_cast<int16_t>(clamp_sample(
+            state.damping_state[line] +
+            multiply_q15(damping_difference, state.damping_q15)
+        ));
+        const int16_t damped = state.damping_state[line];
+        state.comb_buffer[line][state.comb_write_index] =
+            static_cast<int16_t>(clamp_sample(
+                input + multiply_q15(damped, state.comb_feedback_q15)
+            ));
+        comb_sum += damped;
+    }
+    state.comb_write_index =
+        (state.comb_write_index + 1u) & (MAX_DELAY_SAMPLES - 1u);
+
+    int16_t wet = static_cast<int16_t>(
+        comb_sum / static_cast<int32_t>(TUNED_REVERB_COMB_COUNT)
+    );
+    wet = room_reverb_allpass_process(
+        wet,
+        state.diffusion_1_buffer,
+        state.diffusion_1_index,
+        ROOM_REVERB_DIFFUSION_1_LENGTH,
+        state.diffusion_feedback_q15
+    );
+    wet = room_reverb_allpass_process(
+        wet,
+        state.diffusion_2_buffer,
+        state.diffusion_2_index,
+        ROOM_REVERB_DIFFUSION_2_LENGTH,
+        state.diffusion_feedback_q15
+    );
+    return mix_samples(input, wet, state.mix_q15);
+}
+
+inline int32_t multiply_q15_wide(int32_t value, int32_t coefficient) {
+    const int64_t product =
+        static_cast<int64_t>(value) * coefficient;
+    return static_cast<int32_t>(
+        product >= 0
+            ? (product + 16384) / Q15_ONE
+            : (product - 16384) / Q15_ONE
+    );
+}
+
+inline uint32_t integer_sqrt(uint64_t value) {
+    uint32_t lower = 0;
+    uint32_t upper = 65536u;
+    while (lower + 1u < upper) {
+        const uint32_t middle = lower + (upper - lower) / 2u;
+        if (static_cast<uint64_t>(middle) * middle <= value) {
+            lower = middle;
+        } else {
+            upper = middle;
+        }
+    }
+    return lower;
+}
+
+inline uint32_t complex_magnitude(int32_t real, int32_t imaginary) {
+    const int64_t real_wide = real;
+    const int64_t imaginary_wide = imaginary;
+    return integer_sqrt(
+        static_cast<uint64_t>(
+            real_wide * real_wide + imaginary_wide * imaginary_wide
+        )
+    );
+}
+
+inline void fixed_fft_256(
+    int32_t *real,
+    int32_t *imaginary,
+    bool inverse
+) {
+    uint32_t reversed = 0;
+    for (uint32_t index = 1; index < VOICE_FFT_SIZE; ++index) {
+        uint32_t bit = VOICE_FFT_SIZE >> 1u;
+        while ((reversed & bit) != 0u) {
+            reversed ^= bit;
+            bit >>= 1u;
+        }
+        reversed ^= bit;
+        if (index < reversed) {
+            const int32_t real_value = real[index];
+            real[index] = real[reversed];
+            real[reversed] = real_value;
+            const int32_t imaginary_value = imaginary[index];
+            imaginary[index] = imaginary[reversed];
+            imaginary[reversed] = imaginary_value;
+        }
+    }
+
+    for (uint32_t width = 2; width <= VOICE_FFT_SIZE; width <<= 1u) {
+        const uint32_t half_width = width >> 1u;
+        const uint32_t twiddle_step = VOICE_FFT_SIZE / width;
+        for (uint32_t block = 0; block < VOICE_FFT_SIZE; block += width) {
+            for (uint32_t offset = 0; offset < half_width; ++offset) {
+                const uint32_t twiddle_index = offset * twiddle_step;
+                const int32_t twiddle_real = SINE_TABLE_Q15[
+                    (twiddle_index + 64u) & 255u
+                ];
+                const int32_t table_imaginary =
+                    SINE_TABLE_Q15[twiddle_index & 255u];
+                const int32_t twiddle_imaginary = inverse
+                    ? table_imaginary
+                    : -table_imaginary;
+                const uint32_t even = block + offset;
+                const uint32_t odd = even + half_width;
+                const int32_t rotated_real =
+                    multiply_q15_wide(real[odd], twiddle_real) -
+                    multiply_q15_wide(
+                        imaginary[odd], twiddle_imaginary
+                    );
+                const int32_t rotated_imaginary =
+                    multiply_q15_wide(real[odd], twiddle_imaginary) +
+                    multiply_q15_wide(imaginary[odd], twiddle_real);
+                const int32_t even_real = real[even];
+                const int32_t even_imaginary = imaginary[even];
+                if (inverse) {
+                    real[even] = even_real + rotated_real;
+                    imaginary[even] = even_imaginary + rotated_imaginary;
+                    real[odd] = even_real - rotated_real;
+                    imaginary[odd] =
+                        even_imaginary - rotated_imaginary;
+                } else {
+                    real[even] = (even_real + rotated_real) / 2;
+                    imaginary[even] =
+                        (even_imaginary + rotated_imaginary) / 2;
+                    real[odd] = (even_real - rotated_real) / 2;
+                    imaginary[odd] =
+                        (even_imaginary - rotated_imaginary) / 2;
+                }
+            }
+        }
+    }
+}
+
+inline void spectral_effect_reset(
+    SpectralEffect &state,
+    SpectralEffectType type
+) {
+    state.type = type;
+    state.sample_count = 0;
+    state.samples_since_frame = 0;
+    state.frame_hop = VOICE_FFT_HOP;
+    state.window_size = VOICE_FFT_SIZE;
+    state.mix_q15 = 0;
+    state.mutation_blend_q15 = 0;
+    state.noise_reduction_q8 = Q8_ONE;
+    state.noise_threshold = 1024;
+    state.whisper_phase_q15 = 0;
+    state.mutation_delay_samples = VOICE_FFT_SIZE * 2u;
+    state.random_state = 0xA341316Cu;
+    state.noise_profile_ready = false;
+    for (uint32_t bin = 0; bin < VOICE_FFT_BINS; ++bin) {
+        state.noise_profile[bin] = 0;
+    }
+    for (uint32_t sample = 0; sample < VOICE_OUTPUT_LENGTH; ++sample) {
+        state.overlap_add[sample] = 0;
+        state.overlap_weight[sample] = 0;
+    }
+}
+
+inline void time_stretch_init(TimeStretch &state, uint16_t mix_q15) {
+    state.input_samples = 0;
+    state.output_samples = 0;
+    state.analysis_position_q16 = 0;
+    state.analysis_step_q16 = SOLA_HOP_SIZE * 65536u;
+    state.search_range_samples = 16;
+    state.mix_q15 = clamp_mix_q15(mix_q15);
+    for (uint32_t sample = 0; sample < SOLA_OUTPUT_LENGTH; ++sample) {
+        state.overlap_add[sample] = 0;
+        state.overlap_weight[sample] = 0;
+    }
+}
+
+inline void time_stretch_set_controls(
+    TimeStretch &state,
+    uint16_t stretch_ratio_q15,
+    uint16_t search_range_samples,
+    uint16_t mix_q15
+) {
+    if (stretch_ratio_q15 < Q15_ONE) {
+        stretch_ratio_q15 = Q15_ONE;
+    } else if (stretch_ratio_q15 > 49152u) {
+        stretch_ratio_q15 = 49152u;
+    }
+    if (search_range_samples > 32u) {
+        search_range_samples = 32u;
+    }
+    state.analysis_step_q16 = static_cast<uint32_t>(
+        (static_cast<uint64_t>(SOLA_HOP_SIZE) * Q15_ONE * 65536u) /
+        stretch_ratio_q15
+    );
+    state.search_range_samples = search_range_samples;
+    state.mix_q15 = clamp_mix_q15(mix_q15);
+}
+
+inline void time_stretch_generate_frame(TimeStretch &state) {
+    const uint64_t latest_start =
+        state.input_samples - SOLA_FRAME_SIZE;
+    const uint64_t oldest_start =
+        state.input_samples > SOLA_INPUT_HISTORY_LENGTH
+            ? state.input_samples - SOLA_INPUT_HISTORY_LENGTH
+            : 0u;
+    uint64_t target_start = state.analysis_position_q16 >> 16u;
+    // Clamp to the available history so the streaming output stays bounded.
+    if (target_start < oldest_start) {
+        target_start = oldest_start;
+    } else if (target_start > latest_start) {
+        target_start = latest_start;
+    }
+    uint64_t search_minimum =
+        target_start > state.search_range_samples
+            ? target_start - state.search_range_samples
+            : 0u;
+    if (search_minimum < oldest_start) {
+        search_minimum = oldest_start;
+    }
+    uint64_t search_maximum =
+        target_start + state.search_range_samples;
+    if (search_maximum > latest_start) {
+        search_maximum = latest_start;
+    }
+
+    const uint64_t output_start = state.output_samples + 1u;
+    uint64_t best_start = target_start;
+    int64_t best_correlation = INT64_MIN;
+    for (uint64_t candidate = search_minimum;
+         candidate <= search_maximum;
+         ++candidate) {
+        int64_t correlation = 0;
+        for (uint32_t sample = 0; sample < SOLA_HOP_SIZE; ++sample) {
+            const uint32_t output_index = static_cast<uint32_t>(
+                (output_start + sample) & (SOLA_OUTPUT_LENGTH - 1u)
+            );
+            const uint32_t weight = state.overlap_weight[output_index];
+            if (weight == 0u) {
+                continue;
+            }
+            const int32_t previous_sample = static_cast<int32_t>(
+                static_cast<int64_t>(
+                    state.overlap_add[output_index]
+                ) * Q15_ONE / weight
+            );
+            const int16_t input_sample = state.input_history[
+                (candidate + sample) &
+                (SOLA_INPUT_HISTORY_LENGTH - 1u)
+            ];
+            correlation +=
+                static_cast<int64_t>(input_sample) * previous_sample;
+        }
+        if (correlation > best_correlation) {
+            best_correlation = correlation;
+            best_start = candidate;
+        }
+    }
+
+    for (uint32_t sample = 0; sample < SOLA_FRAME_SIZE; ++sample) {
+        const uint32_t window_q15 = sample < SOLA_HOP_SIZE
+            ? sample * Q15_ONE / SOLA_HOP_SIZE
+            : (SOLA_FRAME_SIZE - sample) * Q15_ONE / SOLA_HOP_SIZE;
+        const int16_t input_sample = state.input_history[
+            (best_start + sample) &
+            (SOLA_INPUT_HISTORY_LENGTH - 1u)
+        ];
+        const uint32_t output_index = static_cast<uint32_t>(
+            (output_start + sample) & (SOLA_OUTPUT_LENGTH - 1u)
+        );
+        state.overlap_add[output_index] +=
+            multiply_q15(input_sample, window_q15);
+        state.overlap_weight[output_index] += window_q15;
+    }
+    state.analysis_position_q16 =
+        (best_start << 16u) + state.analysis_step_q16;
+}
+
+inline int16_t time_stretch_process(TimeStretch &state, int16_t input) {
+    const uint64_t input_index = state.input_samples;
+    state.input_history[
+        input_index & (SOLA_INPUT_HISTORY_LENGTH - 1u)
+    ] = input;
+    ++state.input_samples;
+    if (state.input_samples >= SOLA_FRAME_SIZE &&
+        state.output_samples % SOLA_HOP_SIZE == SOLA_HOP_SIZE - 1u) {
+        time_stretch_generate_frame(state);
+    }
+
+    const uint32_t output_index = static_cast<uint32_t>(
+        state.output_samples & (SOLA_OUTPUT_LENGTH - 1u)
+    );
+    const uint32_t weight = state.overlap_weight[output_index];
+    const int16_t wet = weight == 0u
+        ? 0
+        : static_cast<int16_t>(clamp_sample(
+            static_cast<int32_t>(
+                state.overlap_add[output_index] * Q15_ONE / weight
+            )
+        ));
+    state.overlap_add[output_index] = 0;
+    state.overlap_weight[output_index] = 0;
+
+    int16_t dry = 0;
+    if (state.output_samples >= SOLA_FRAME_SIZE) {
+        dry = state.input_history[
+            (state.output_samples - SOLA_FRAME_SIZE) &
+            (SOLA_INPUT_HISTORY_LENGTH - 1u)
+        ];
+    }
+    ++state.output_samples;
+    return mix_samples(dry, wet, state.mix_q15);
+}
+
+inline uint32_t spectral_window_q15(
+    const SpectralEffect &state,
+    uint32_t sample
+) {
+    uint32_t window_size = state.window_size;
+    if (window_size == 0u || window_size > VOICE_FFT_SIZE) {
+        window_size = VOICE_FFT_SIZE;
+    }
+    const uint32_t window_start = (VOICE_FFT_SIZE - window_size) / 2u;
+    if (sample < window_start ||
+        sample >= window_start + window_size) {
+        return 0;
+    }
+    const uint32_t phase =
+        (sample - window_start) * VOICE_FFT_SIZE / window_size;
+    const int32_t cosine = SINE_TABLE_Q15[(phase + 64u) & 255u];
+    return static_cast<uint32_t>((Q15_ONE - cosine) / 2);
+}
+
+inline void spectral_effect_set_type(
+    SpectralEffect &state,
+    SpectralEffectType type
+) {
+    if (state.type != type) {
+        spectral_effect_reset(state, type);
+    }
+}
+
+inline void spectral_effect_update_noise_profile(
+    SpectralEffect &state,
+    uint32_t mean_absolute_input
+) {
+    if (mean_absolute_input > state.noise_threshold) {
+        return;
+    }
+    for (uint32_t bin = 0; bin < VOICE_FFT_BINS; ++bin) {
+        const uint32_t magnitude = complex_magnitude(
+            state.real[bin],
+            state.imaginary[bin]
+        );
+        if (!state.noise_profile_ready) {
+            state.noise_profile[bin] = magnitude;
+        } else {
+            const int32_t difference =
+                static_cast<int32_t>(magnitude) -
+                static_cast<int32_t>(state.noise_profile[bin]);
+            state.noise_profile[bin] = static_cast<uint32_t>(
+                static_cast<int32_t>(state.noise_profile[bin]) +
+                difference / 8
+            );
+        }
+    }
+    state.noise_profile_ready = true;
+}
+
+inline uint32_t next_random_u32(SpectralEffect &state) {
+    uint32_t value = state.random_state;
+    value ^= value << 13u;
+    value ^= value >> 17u;
+    value ^= value << 5u;
+    state.random_state = value;
+    return value;
+}
+
+inline void spectral_effect_process_frame(
+    SpectralEffect &state,
+    uint32_t current_sample
+) {
+    const uint32_t frame_start =
+        current_sample + 1u - VOICE_FFT_SIZE;
+    uint32_t absolute_input = 0;
+    for (uint32_t sample = 0; sample < VOICE_FFT_SIZE; ++sample) {
+        const int16_t input_sample = state.input_history[
+            (frame_start + sample) &
+            (VOICE_INPUT_HISTORY_LENGTH - 1u)
+        ];
+        absolute_input += input_sample < 0
+            ? static_cast<uint32_t>(-static_cast<int32_t>(input_sample))
+            : static_cast<uint32_t>(input_sample);
+        const uint32_t window = spectral_window_q15(state, sample);
+        state.real[sample] = multiply_q15(input_sample, window);
+        state.imaginary[sample] = 0;
+
+        if (state.type == SpectralEffectType::Mutation) {
+            int16_t delayed_sample = 0;
+            if (frame_start + sample >= state.mutation_delay_samples) {
+                delayed_sample = state.input_history[
+                    (frame_start + sample -
+                     state.mutation_delay_samples) &
+                    (VOICE_INPUT_HISTORY_LENGTH - 1u)
+                ];
+            }
+            state.auxiliary_real[sample] =
+                multiply_q15(delayed_sample, window);
+            state.auxiliary_imaginary[sample] = 0;
+        }
+    }
+    fixed_fft_256(state.real, state.imaginary, false);
+    if (state.type == SpectralEffectType::Mutation) {
+        fixed_fft_256(
+            state.auxiliary_real,
+            state.auxiliary_imaginary,
+            false
+        );
+    }
+
+    if (state.type == SpectralEffectType::Denoising) {
+        spectral_effect_update_noise_profile(
+            state, absolute_input / VOICE_FFT_SIZE
+        );
+    }
+
+    if (state.type == SpectralEffectType::Robotization) {
+        for (uint32_t bin = 0; bin < VOICE_FFT_BINS; ++bin) {
+            const uint32_t magnitude = complex_magnitude(
+                state.real[bin],
+                state.imaginary[bin]
+            );
+            state.real[bin] = static_cast<int32_t>(magnitude);
+            state.imaginary[bin] = 0;
+            if (bin != 0u && bin != VOICE_FFT_SIZE / 2u) {
+                state.real[VOICE_FFT_SIZE - bin] =
+                    static_cast<int32_t>(magnitude);
+                state.imaginary[VOICE_FFT_SIZE - bin] = 0;
+            }
+        }
+    } else {
+        for (uint32_t bin = 0; bin < VOICE_FFT_BINS; ++bin) {
+            if (state.type == SpectralEffectType::Mutation) {
+                const int32_t current_magnitude =
+                    static_cast<int32_t>(complex_magnitude(
+                        state.real[bin], state.imaginary[bin]
+                    ));
+                const int32_t delayed_magnitude =
+                    static_cast<int32_t>(complex_magnitude(
+                        state.auxiliary_real[bin],
+                        state.auxiliary_imaginary[bin]
+                    ));
+                int32_t target_magnitude = current_magnitude +
+                    multiply_q15_wide(
+                        delayed_magnitude - current_magnitude,
+                        state.mutation_blend_q15
+                    );
+                if (target_magnitude < 0) {
+                    target_magnitude = 0;
+                }
+                if (current_magnitude == 0) {
+                    state.real[bin] = target_magnitude;
+                    state.imaginary[bin] = 0;
+                } else {
+                    state.real[bin] = static_cast<int32_t>(
+                        static_cast<int64_t>(state.real[bin]) *
+                        target_magnitude / current_magnitude
+                    );
+                    state.imaginary[bin] = static_cast<int32_t>(
+                        static_cast<int64_t>(state.imaginary[bin]) *
+                        target_magnitude / current_magnitude
+                    );
+                }
+            } else if (state.type == SpectralEffectType::Denoising &&
+                       state.noise_profile_ready) {
+                const uint32_t magnitude = complex_magnitude(
+                    state.real[bin], state.imaginary[bin]
+                );
+                const uint32_t noise_level =
+                    state.noise_profile[bin] *
+                    state.noise_reduction_q8 / Q8_ONE;
+                const uint32_t denominator = magnitude + noise_level;
+                const uint32_t gain_q15 = denominator == 0u
+                    ? Q15_ONE
+                    : static_cast<uint32_t>(
+                        static_cast<uint64_t>(magnitude) * Q15_ONE /
+                        denominator
+                    );
+                state.real[bin] =
+                    multiply_q15_wide(state.real[bin], gain_q15);
+                state.imaginary[bin] =
+                    multiply_q15_wide(state.imaginary[bin], gain_q15);
+            } else if (state.type == SpectralEffectType::Whisperization) {
+                const uint32_t random_index =
+                    (next_random_u32(state) >> 24u) *
+                    state.whisper_phase_q15 / Q15_ONE;
+                const int32_t rotation_real =
+                    SINE_TABLE_Q15[(random_index + 64u) & 255u];
+                const int32_t rotation_imaginary =
+                    SINE_TABLE_Q15[random_index & 255u];
+                const int32_t original_real = state.real[bin];
+                const int32_t original_imaginary =
+                    state.imaginary[bin];
+                state.real[bin] =
+                    multiply_q15_wide(
+                        original_real, rotation_real
+                    ) -
+                    multiply_q15_wide(
+                        original_imaginary, rotation_imaginary
+                    );
+                state.imaginary[bin] =
+                    multiply_q15_wide(
+                        original_real, rotation_imaginary
+                    ) +
+                    multiply_q15_wide(
+                        original_imaginary, rotation_real
+                    );
+            }
+
+            if (bin == 0u || bin == VOICE_FFT_SIZE / 2u) {
+                state.imaginary[bin] = 0;
+            } else {
+                state.real[VOICE_FFT_SIZE - bin] = state.real[bin];
+                state.imaginary[VOICE_FFT_SIZE - bin] =
+                    -state.imaginary[bin];
+            }
+        }
+    }
+
+    fixed_fft_256(state.real, state.imaginary, true);
+    const uint32_t output_start = current_sample + 1u;
+    for (uint32_t sample = 0; sample < VOICE_FFT_SIZE; ++sample) {
+        const int16_t frame_sample = static_cast<int16_t>(
+            clamp_sample(state.real[sample])
+        );
+        const uint32_t window = spectral_window_q15(state, sample);
+        const uint32_t output_index =
+            (output_start + sample) & (VOICE_OUTPUT_LENGTH - 1u);
+        state.overlap_add[output_index] +=
+            multiply_q15(frame_sample, window);
+        state.overlap_weight[output_index] +=
+            multiply_q15(window, window);
+    }
+}
+
+inline int16_t spectral_effect_process(
+    SpectralEffect &state,
+    int16_t input
+) {
+    if (state.type == SpectralEffectType::None) {
+        return input;
+    }
+    const uint32_t current_sample = state.sample_count;
+    state.input_history[
+        current_sample & (VOICE_INPUT_HISTORY_LENGTH - 1u)
+    ] = input;
+    ++state.sample_count;
+    if (state.frame_hop == 0u) {
+        state.frame_hop = VOICE_FFT_HOP;
+    }
+    ++state.samples_since_frame;
+    if (state.sample_count >= VOICE_FFT_SIZE &&
+        state.samples_since_frame >= state.frame_hop) {
+        spectral_effect_process_frame(state, current_sample);
+        state.samples_since_frame = 0;
+    }
+
+    const uint32_t output_index =
+        current_sample & (VOICE_OUTPUT_LENGTH - 1u);
+    const uint32_t weight = state.overlap_weight[output_index];
+    const int16_t wet = weight == 0u
+        ? 0
+        : static_cast<int16_t>(clamp_sample(
+            static_cast<int32_t>(
+                state.overlap_add[output_index] * Q15_ONE / weight
+            )
+        ));
+    state.overlap_add[output_index] = 0;
+    state.overlap_weight[output_index] = 0;
+    const int16_t dry = current_sample >= VOICE_FFT_SIZE
+        ? state.input_history[
+            (current_sample - VOICE_FFT_SIZE) &
+            (VOICE_INPUT_HISTORY_LENGTH - 1u)
+        ]
+        : 0;
+    return mix_samples(dry, wet, state.mix_q15);
 }
 
 }  // namespace audio_effects
