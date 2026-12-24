@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <math.h>
 
 #define PICO_AUDIO_I2S_DATA_PIN 3
 #define PICO_AUDIO_I2S_BCLK_PIN 4
@@ -335,11 +334,30 @@ static void init_dac_sck_low() {
 }
 
 static void init_sine_wave() {
-    const float angle_step =
-        2.0f * 3.14159265358979323846f / SINE_WAVE_TABLE_LEN;
     for (uint i = 0; i < SINE_WAVE_TABLE_LEN; ++i) {
-        sine_wave_table[i] = (int16_t)(32767.0f * sinf(i * angle_step));
+        sine_wave_table[i] = audio_effects::sine_q15_2048(i);
     }
+}
+
+static void set_pio_clock_rate(pio_sm_config *config, uint32_t rate_hz) {
+    if (rate_hz == 0) {
+        panic("PIO clock rate must be nonzero\n");
+    }
+    const uint64_t scaled_clock =
+        static_cast<uint64_t>(clock_get_hz(clk_sys)) * 256u;
+#if PICO_PIO_CLKDIV_ROUND_NEAREST
+    const uint64_t divider = (scaled_clock + rate_hz / 2u) / rate_hz;
+#else
+    const uint64_t divider = scaled_clock / rate_hz;
+#endif
+    if (divider < 256u || divider > (65536u * 256u)) {
+        panic("PIO clock divider out of range\n");
+    }
+    sm_config_set_clkdiv_int_frac8(
+        config,
+        static_cast<uint32_t>((divider >> 8u) & 0xffffu),
+        static_cast<uint8_t>(divider & 0xffu)
+    );
 }
 
 template <typename InputReader, typename EffectProcessor>
@@ -499,9 +517,10 @@ static void init_pcm1860_i2s_rx() {
         pcm1860_i2s_clock_program_get_default_config(clock_offset);
     sm_config_set_sideset(&clock_config, 2, false, false);
     sm_config_set_sideset_pins(&clock_config, PCM1860_BCLK_GPIO);
-    sm_config_set_clkdiv(
+    // The clock PIO uses 130 instructions per stereo frame, including setup.
+    set_pio_clock_rate(
         &clock_config,
-        (float)clock_get_hz(clk_sys) / (AUDIO_SAMPLE_RATE * 128.0f)
+        AUDIO_SAMPLE_RATE * 130u
     );
     pio_sm_init(
         PCM1860_RX_PIO,
@@ -532,9 +551,9 @@ static void init_pcm1860_i2s_rx() {
     pio_sm_config mclk_config =
         pcm1860_mclk_program_get_default_config(mclk_offset);
     sm_config_set_set_pins(&mclk_config, PCM1860_MCLK_GPIO, 1);
-    sm_config_set_clkdiv(
+    set_pio_clock_rate(
         &mclk_config,
-        (float)clock_get_hz(clk_sys) / (AUDIO_SAMPLE_RATE * 512.0f)
+        AUDIO_SAMPLE_RATE * 512u
     );
     pio_gpio_init(PCM1860_RX_PIO, PCM1860_MCLK_GPIO);
     pio_sm_init(

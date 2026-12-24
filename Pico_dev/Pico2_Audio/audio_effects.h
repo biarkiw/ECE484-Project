@@ -189,6 +189,15 @@ static constexpr int16_t SINE_TABLE_Q15[256] = {
     -6393, -5602, -4808, -4011, -3212, -2410, -1608, -804,
 };
 
+inline int16_t sine_q15_2048(uint32_t index) {
+    const uint32_t table_index = (index >> 3u) & 255u;
+    const int32_t first = SINE_TABLE_Q15[table_index];
+    const int32_t second = SINE_TABLE_Q15[(table_index + 1u) & 255u];
+    return static_cast<int16_t>(
+        first + (second - first) * static_cast<int32_t>(index & 7u) / 8
+    );
+}
+
 inline uint32_t phase_step(uint32_t rate_millihz, int32_t sample_rate_hz) {
     if (sample_rate_hz <= 0) {
         return 0;

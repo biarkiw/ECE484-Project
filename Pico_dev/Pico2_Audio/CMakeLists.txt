@@ -18,6 +18,10 @@ endif()
 set(sdkVersion 2.3.1)
 set(toolchainVersion RISCV_PICO_2_3_1_0)
 set(picotoolVersion 2.3.1)
+set(PICO_PLATFORM rp2350-riscv CACHE STRING "Pico platform")
+if (NOT PICO_PLATFORM STREQUAL "rp2350-riscv")
+    message(FATAL_ERROR "Pico2_Audio requires PICO_PLATFORM=rp2350-riscv")
+endif()
 set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
 if (EXISTS ${picoVscode})
     include(${picoVscode})
@@ -77,6 +81,7 @@ target_link_libraries(Pico2_Audio
 target_compile_definitions(Pico2_Audio PRIVATE
         PICO_AUDIO_I2S_MONO_INPUT=0
         PICO_AUDIO_I2S_MONO_OUTPUT=0
+        PICO_PRINTF_SUPPORT_FLOAT=0
 )
 
 pico_add_extra_outputs(Pico2_Audio)
