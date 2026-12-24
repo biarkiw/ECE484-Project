@@ -1,0 +1,13 @@
+{
+    "configurations": [
+        {
+            "name": "Pico",
+            "compilerPath": "${userHome}/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-g++",
+            "compileCommands": "${workspaceFolder}/build-main/compile_commands.json",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-arm"
+        }
+    ],
+    "version": 4
+}

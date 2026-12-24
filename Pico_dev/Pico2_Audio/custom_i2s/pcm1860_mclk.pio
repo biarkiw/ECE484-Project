@@ -1,0 +1,7 @@
+; Generate a 256-fs master clock on GPIO14.
+
+.program pcm1860_mclk
+.wrap_target
+    set pins, 1
+    set pins, 0
+.wrap

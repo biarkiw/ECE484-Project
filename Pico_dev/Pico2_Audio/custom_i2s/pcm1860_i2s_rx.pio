@@ -1,0 +1,33 @@
+; Capture both 32-bit I2S slots from the PCM1860, left first.
+; GPIO13 is LRCK, GPIO12 is BCK, and GPIO11 is DOUT.
+; The first BCK cycle after each LRCK transition is the I2S framing delay.
+
+.program pcm1860_i2s_rx
+.wrap_target
+    wait 1 gpio 13
+    wait 0 gpio 13
+    wait 0 gpio 12
+    wait 1 gpio 12
+    wait 0 gpio 12
+    wait 1 gpio 12
+    in pins, 1
+    set x, 30
+left_bitloop:
+    wait 0 gpio 12
+    wait 1 gpio 12
+    in pins, 1
+    jmp x-- left_bitloop
+
+    wait 1 gpio 13
+    wait 0 gpio 12
+    wait 1 gpio 12
+    wait 0 gpio 12
+    wait 1 gpio 12
+    in pins, 1
+    set x, 30
+right_bitloop:
+    wait 0 gpio 12
+    wait 1 gpio 12
+    in pins, 1
+    jmp x-- right_bitloop
+.wrap
