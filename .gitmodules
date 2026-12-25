@@ -1,0 +1,3 @@
+[submodule "Pico_dev/Pico1_Audio/build/_deps/pico_extras-src"]
+	path = Pico_dev/Pico1_Audio/build/_deps/pico_extras-src
+	url = https://github.com/raspberrypi/pico-extras.git
