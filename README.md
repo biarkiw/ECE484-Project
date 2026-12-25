@@ -1,6 +1,31 @@
 # ECE484-Project
 Project files for the ECE 484 project, along with the hardware design files for the RPi Pico DSP Hat
 
+Folder Structure:
+- KiCAD_Lib
+- Pico_dev
+  - Pico1_Audio
+  - Pico2_Audio
+- PiPICO_AudioHat
+
+## KiCAD_Lib
+
+Contains a number of sub folders for various part footprints and models used in the KiCAD project
+
+## PiPICO_AudioHat
+
+KiCAD project folder, contains the schematic capture and PCB design for the project.
+
+Known issues:
+- U5 Pin 2 and C47 are connect through the GNDA Net, this prevents the charge pump circuit from working
+- DNP's not updated
+
+## Pico1 Audio
+
+Simple project originally used to test the RPi Pico 2 output the DAC, it has
+been repurposed to generate a steady output sine wave that can be used for
+testing the ADC.
+
 ## Pico2 Audio
 
 `Pico_dev/Pico2_Audio` targets the RP2350 Arm cores and uses single-precision
@@ -17,25 +42,26 @@ cmake -S Pico_dev/Pico2_Audio -B Pico_dev/Pico2_Audio/build-main -G Ninja -DCMAK
 cmake --build Pico_dev/Pico2_Audio/build-main
 ```
 
+Build from Pico2_Audio:
+```sh
+cmake -S . -B build-main -DCMAKE_BUILD_TYPE=Release
+cmake --build build-main
+```
+
+
 The commands use Ninja, matching the VS Code configuration. Existing RISC-V or
 non-Ninja build directories cannot be reused for this build; use the directory
 above or another newly configured directory.
 
 The floating-point path is not bit-exact. Its host comparison currently fails
 the 20 dB fixed-versus-float difference-SNR threshold for robotization at hop
-235 and window 127; neither audio quality nor target performance has been
-validated on hardware.
+235 and window 127.
 
-The audio input is selected at build time with `AUDIO_INPUT_SOURCE`: `0` is
-the PCM1860 ADC, `1` is the sine wave (the default), and `2` is the WAV
-playlist. Set the value with CMake, for example:
+The audio input is selected by setting with `audio_input_source` on line 68 
+of Pico2_Audio: `0` is the PCM1860 ADC, `1` is the sine wave (the default), 
+and `2` is the WAV playlist. Set the value with CMake, for example:
 
-```sh
-cmake -S Pico_dev/Pico2_Audio -B Pico_dev/Pico2_Audio/build-main -G Ninja \
-  -DAUDIO_INPUT_SOURCE=2 \
-  -DAUDIO_FILES_DIR=/home/biarki/Documents/UVic/ECE484/audio-32000
-cmake --build Pico_dev/Pico2_Audio/build-main
-```
+
 
 The build embeds `drum1.wav`, `guitar1.wav`, and `Toms_diner.wav` unchanged
 in the firmware, in that playback order, even when another input is selected.
@@ -47,18 +73,6 @@ are synchronized to approximately 31,991.1 Hz (nominally 32 kHz). Existing
 build directories retain their cached `AUDIO_FILES_DIR` and must be
 reconfigured to point to the 32 kHz copies.
 
-To create those copies without overwriting the originals:
-
-```sh
-mkdir -p /home/biarki/Documents/UVic/ECE484/audio-32000
-for file in drum1.wav guitar1.wav Toms_diner.wav; do
-  ffmpeg -n -i "/home/biarki/Documents/UVic/ECE484/audio/$file" \
-    -c:a pcm_s16le -ar 32000 "/home/biarki/Documents/UVic/ECE484/audio-32000/$file"
-done
-```
-
-Effect implementations and control ranges are unchanged. Sample-based delays
-and FFT windows therefore span more time at the lower sample rate.
 
 Core 0 processes both audio channels. Core 1 handles the UI and prepares
 64-frame stereo input blocks in an eight-block queue. A core-1 timer services
